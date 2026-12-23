@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Little Hero Survival</title>
-<meta name="claude:search" content="Playable mobile survival game in the style of Vampire Survivors. Drag one finger to move a tiny yellow hero who shoots automatically, collect green XP to grow, then press one button to shrink and turn that size into an explosion. A map of ten garden stages with survive, hunt, dig, defend and boss goals, three stars each, coins and lasting upgrades, plus an endless mode. Horde survival, bullet heaven, roguelike prototype.">
+<meta name="claude:search" content="Playable mobile survival game in the style of Vampire Survivors. Drag one finger to move a tiny yellow hero who shoots automatically, collect green XP to grow, then press one button to spend that size on a power: acorn roll, frost, bees, lightning or a whirlwind. Four heroes and five powers to unlock, upgrades that merge, a new daily challenge every day. A map of ten garden stages with survive, hunt, dig, defend and boss goals, three stars each, coins and lasting upgrades, plus an endless mode. Horde survival, bullet heaven, roguelike prototype.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#4a2a2c">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -54,21 +54,22 @@ h1,h2,p,ul,dl,dd{margin:0;padding:0}
   background:var(--cream);color:var(--ink);font-weight:700;font-size:15px;line-height:1.35;text-align:center;text-shadow:none;opacity:0;transform:translateY(-8px);transition:.18s}
 #toast.on{opacity:1;transform:none}
 
-/* აფეთქების ღილაკი: რგოლი აჩვენებს დაგროვილ ზომას */
-#burst{--p:0;--ring:#a98a7d;--core:#7a5a5a;position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:max(30px,env(safe-area-inset-bottom,0px));
+/* ძალის ღილაკი: რგოლი აჩვენებს დაგროვილ ზომას */
+#power{--p:0;--ring:#a98a7d;--core:#7a5a5a;position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:max(30px,env(safe-area-inset-bottom,0px));
   width:114px;height:114px;padding:0;border:4px solid var(--ink);border-radius:50%;color:var(--cream);touch-action:none;
   background:radial-gradient(closest-side,var(--core) 79%,var(--ink) 80%,var(--ink) 83%,transparent 84%),conic-gradient(var(--ring) calc(var(--p)*1%),#4b2733 0);
   box-shadow:0 6px 0 var(--ink)}
-#burst::before{content:"";position:absolute;inset:-16px;border-radius:50%}
-#burst::after{content:"";position:absolute;inset:-2px;border-radius:50%;transform:rotate(216deg);background:linear-gradient(var(--cream),var(--cream)) 50% 0/4px 15px no-repeat}
-#burst b{display:block;font:400 27px/1 var(--num)}
-#burst span{display:block;font-weight:700;font-size:13px;line-height:1.3}
-#burst.on{--ring:#ffb02e;--core:#ffd23f;color:var(--ink)}
-#burst.big{--ring:#fff3dc;--core:#ff9a2e}
-#burst.full{animation:beat .6s infinite alternate}
-#burst:active,#burst.hit{transform:translateY(4px) scale(.95);box-shadow:0 2px 0 var(--ink)}
-#burst.no{animation:no .22s}
-body.left #burst{right:auto;left:max(18px,env(safe-area-inset-left,0px))}
+#power::before{content:"";position:absolute;inset:-16px;border-radius:50%}
+#power::after{content:"";position:absolute;inset:-2px;border-radius:50%;transform:rotate(216deg);background:linear-gradient(var(--cream),var(--cream)) 50% 0/4px 15px no-repeat}
+#power canvas{display:block;width:52px;height:52px;margin:0 auto -1px;opacity:.5}
+#power b{display:block;font:400 19px/1 var(--num)}
+#power.on canvas{opacity:1}
+#power.on{--ring:#ffb02e;--core:#ffd23f;color:var(--ink)}
+#power.big{--ring:#fff3dc;--core:#ff9a2e}
+#power.full{animation:beat .6s infinite alternate}
+#power:active,#power.hit{transform:translateY(4px) scale(.95);box-shadow:0 2px 0 var(--ink)}
+#power.no{animation:no .22s}
+body.left #power{right:auto;left:max(18px,env(safe-area-inset-left,0px))}
 @keyframes beat{to{transform:scale(1.07)}}
 @keyframes no{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 
@@ -76,10 +77,19 @@ body.left #burst{right:auto;left:max(18px,env(safe-area-inset-left,0px))}
 .screen{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;gap:14px;padding:20px 16px;overflow-y:auto;touch-action:pan-y;background:rgba(36,14,26,.66)}
 .screen::before,.screen::after{content:"";flex:1 0 0}
 #level::before{flex-grow:2}
-#menu{background:none;padding:clamp(52px,8vh,76px) 16px clamp(18px,3.6vh,44px)}
+#menu{background:none;padding:clamp(60px,8.4vh,84px) 16px clamp(18px,3.4vh,40px)}
 #menu::before,#menu::after{display:none}
 #menu .grow{flex:1 0 24px}
-.purse{position:absolute;top:12px;right:12px;padding:5px 12px 5px 8px;border:3px solid var(--ink);border-radius:16px;background:var(--panel)}
+.purse{position:absolute;top:12px;right:12px;height:46px;display:flex;align-items:center;gap:12px;padding:0 13px 0 9px;border:3px solid var(--ink);border-radius:16px;background:var(--panel)}
+.gear{position:absolute;top:12px;left:12px;background:var(--panel)}
+.gear svg{stroke-width:4.600}
+.tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.tile{position:relative;display:grid;justify-items:center;padding:5px 0 7px;border:3px solid var(--ink);border-radius:17px;background:var(--cream);color:var(--ink);font-weight:800;font-size:clamp(10px,2.95vw,13px);line-height:1.2;box-shadow:0 5px 0 var(--ink)}
+.tile canvas{width:42px;height:42px;display:block}
+.tile:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+#toMap{min-height:74px;font-size:31px;line-height:1.02;box-shadow:inset 0 5px 0 rgba(255,255,255,.5),0 7px 0 var(--ink)}
+#toMap small{display:block;margin-top:4px;font:800 14px/1.2 Nunito,sans-serif;color:#6b3a10}
+#toMap:active{box-shadow:inset 0 5px 0 rgba(255,255,255,.5),0 2px 0 var(--ink)}
 .btns{display:grid;gap:12px;width:min(400px,100%)}
 .row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px}
 .row .alt{padding:6px 4px;font-size:15px}
@@ -90,9 +100,9 @@ body.left #burst{right:auto;left:max(18px,env(safe-area-inset-left,0px))}
 .star.off{fill:#3a1d29}
 
 /* ზედა ზოლი, რუკა, მაღაზია */
-#map,#shop{padding:0;gap:0;overflow:hidden}
+#map,#shop,#powers{padding:0;gap:0;overflow:hidden}
 #map{background:none}
-#map::before,#map::after,#shop::before,#shop::after{display:none}
+#map::before,#map::after,#shop::before,#shop::after,#powers::before,#powers::after{display:none}
 .bar{flex:none;width:100%;display:flex;align-items:center;gap:12px;padding:9px 14px 9px 10px;background:var(--panel);border-bottom:4px solid var(--ink);z-index:1}
 .bar h2{flex:1;text-align:start;font-size:25px}
 .back{flex:none;width:46px;height:46px;padding:9px;border:3px solid var(--ink);border-radius:14px;background:#6d3f4c}
@@ -125,6 +135,25 @@ body.left #burst{right:auto;left:max(18px,env(safe-area-inset-left,0px))}
 .perk.poor .price{background:#d9c4ae;color:#7d6a63}
 .perk.full .price{background:none;border-color:transparent;color:#7d6a63}
 .perk.no{animation:no .22s}
+.card.pw div{padding-right:10px}
+.pw .price{padding:8px 10px;font-size:15px;background:#d9c4ae}
+.pw .price svg{width:19px;height:19px}
+.pw .price .lock{width:15px;height:15px;fill:var(--ink)}
+.pw.on{background:#fff}
+.pw.on .price{background:var(--hero)}
+.pw.shut{background:#cdb6a4}
+.pw.shut canvas{filter:grayscale(1) brightness(.75)}
+.load{display:flex;align-items:center;gap:10px;min-height:54px;padding:4px 12px;text-align:start;font-weight:800;font-size:15.5px;line-height:1.2}
+.load canvas{width:42px;height:42px;flex:none}
+.row .load{padding:4px 8px;gap:7px;font-size:14.500px}
+.row .load canvas{width:38px;height:38px}
+.load small{display:block;font-size:12.5px;font-weight:700;color:#e2c3b4}
+.load em{margin-left:auto;font-style:normal;font-size:13.5px;color:var(--hero)}
+.news{border-color:var(--ink);background:var(--hero);color:var(--ink)}
+.news small{color:#6b4a2a}
+.news em{color:var(--ink)}
+.dot{position:relative}
+.dot::after{content:"";position:absolute;top:-6px;right:-4px;width:17px;height:17px;border:3px solid var(--ink);border-radius:50%;background:var(--danger)}
 #earned{display:flex;justify-content:center;align-items:center;gap:7px;font:400 21px/1 var(--num)}
 #earned svg{width:26px;height:26px}
 h3{margin:4px 0 0;font:400 19px/1.2 var(--num)}
@@ -151,9 +180,21 @@ h3{margin:4px 0 0;font:400 19px/1.2 var(--num)}
 @keyframes pop{0%{transform:translateY(.5em) scale(0)}100%{transform:translateY(var(--y)) rotate(var(--r))}}
 @keyframes wink{0%,100%{transform:none}40%,60%{transform:scaleY(.1)}}
 
-h1{font:400 min(13.4vw,11vh,92px)/.95 var(--num);text-align:center;
-  text-shadow:3px 0 0 var(--ink),-3px 0 0 var(--ink),0 3px 0 var(--ink),0 -3px 0 var(--ink),2px 2px 0 var(--ink),-2px 2px 0 var(--ink),2px -2px 0 var(--ink),-2px -2px 0 var(--ink),0 9px 0 var(--ink)}
-h1 span{display:block}
+h1{font:400 min(13.6vw,7.7vh,80px)/1 var(--num);display:grid;justify-items:center;pointer-events:none}
+h1 span,h1 i{display:block;font-style:normal}
+.t1{font-size:.66em;transform:translateX(-1.18em) rotate(-6deg);position:relative;z-index:1;
+  text-shadow:.07em 0 0 var(--ink),-.07em 0 0 var(--ink),0 .07em 0 var(--ink),0 -.07em 0 var(--ink),.05em .05em 0 var(--ink),-.05em .05em 0 var(--ink),.05em -.05em 0 var(--ink),-.05em -.05em 0 var(--ink),0 .16em 0 var(--ink)}
+.t2{display:flex!important;font-size:1.95em;line-height:.86;margin-top:-.12em;color:#ffd23f;
+  text-shadow:0 .035em 0 #f3962a,.045em .01em 0 var(--ink),-.045em .01em 0 var(--ink),0 -.045em 0 var(--ink),.032em -.032em 0 var(--ink),-.032em -.032em 0 var(--ink),.045em .06em 0 var(--ink),-.045em .06em 0 var(--ink),0 .1em 0 var(--ink),.03em .09em 0 var(--ink),-.03em .09em 0 var(--ink)}
+.t2 i{position:relative}
+.t2 i:nth-child(odd){transform:rotate(-3deg)}
+.t2 i:nth-child(even){transform:translateY(.02em) rotate(3deg)}
+.t2 svg{position:absolute;left:50%;top:-.03em;width:.7em;margin-left:-.35em;transform:rotate(9deg);overflow:visible}
+.t3{position:relative;margin-top:.02em;padding:.16em .75em .2em;font-size:.54em;line-height:1;border:.12em solid var(--ink);border-radius:.3em;background:#3f7fe8;transform:rotate(-2deg);text-shadow:0 .08em 0 var(--ink);box-shadow:inset 0 .13em 0 rgba(255,255,255,.28),0 .17em 0 var(--ink)}
+@keyframes drop{0%{transform:translateY(-70vh)}70%{transform:translateY(.12em)}100%{transform:none}}
+@keyframes lift{0%{transform:translateY(60vh)}75%{transform:translateY(-8px)}100%{transform:none}}
+#menu.in h1{animation:drop .6s cubic-bezier(.3,.9,.4,1) both}
+#menu.in .btns{animation:lift .6s .08s cubic-bezier(.3,.9,.4,1) both}
 h2{font:400 33px/1.15 var(--num);text-align:center}
 .how{list-style:none;display:grid;gap:7px;width:min(400px,100%);font-size:15px;line-height:1.35}
 .how li{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:center}
@@ -172,6 +213,10 @@ h2{font:400 33px/1.15 var(--num);text-align:center}
 .card div{padding:11px 14px 12px}
 .card b{display:block;font:400 19px/1.2 var(--num)}
 .card p{font-size:14.5px;line-height:1.35;margin:4px 0 8px}
+.card small{display:block;margin-top:6px;font-size:12.500px;font-weight:800;color:#a2461a}
+.card.merge{background:#ffd23f}
+.card.merge canvas{background:#e2452f}
+.tag{display:inline-block;padding:2px 9px 3px;border-radius:9px;background:var(--ink);color:var(--cream);font-size:12.500px;font-weight:800}
 .pips{display:flex;gap:5px}
 .pips i{width:20px;height:7px;border-radius:4px;background:#d9c4ae}
 .pips i.has{background:var(--ink)}
@@ -189,7 +234,9 @@ h2{font:400 33px/1.15 var(--num);text-align:center}
   #cards{grid-template-columns:repeat(3,minmax(0,1fr));width:min(820px,100%)}
   .card{grid-template-columns:1fr;grid-template-rows:58px 1fr}
   .card canvas{width:100%;height:58px}
-  h1{font-size:15vh}
+  h1{font-size:9.4vh}
+  #menu{padding-block:10px 14px}
+  #menu .btns{width:min(760px,100%);grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}
   .screen{gap:8px;padding-block:12px}
   .box{gap:8px;padding:12px 18px}
   #stats{grid-template-columns:1fr 1fr;column-gap:22px}
@@ -206,7 +253,7 @@ h2{font:400 33px/1.15 var(--num);text-align:center}
   .goals svg{width:26px;height:26px}
   .how{gap:3px;font-size:14.5px;line-height:1.28}
 }
-@media (prefers-reduced-motion:reduce){#burst.full,#burst.no,.node.cur,.perk.no,#splash svg,#splash g,#studio i{animation:none}#splash.out{opacity:0;clip-path:none;transition:opacity .3s}#toast{transition:none}}
+@media (prefers-reduced-motion:reduce){#power.full,#power.no,.node.cur,.perk.no,#splash svg,#splash g,#studio i,#menu.in h1,#menu.in .btns{animation:none}#splash.out{opacity:0;clip-path:none;transition:opacity .3s}#toast{transition:none}}
 </style>
 </head>
 <body>
@@ -224,27 +271,29 @@ h2{font:400 33px/1.15 var(--num);text-align:center}
   </div>
   <div id="toast" role="status"></div>
 </div>
-<button id="burst" hidden aria-label="Blast"><b>0%</b><span>Blast</span></button>
+<button id="power" hidden><canvas width="156" height="156"></canvas><b>0%</b></button>
 
 <section id="menu" class="screen">
-  <div class="purse tally"><svg class="coin" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="5" fill="#ffd97a" stroke-width="1.8"/></svg><span class="coins">0</span></div>
-  <h1><span>Little Hero</span><span>Survival</span></h1>
+  <button id="toSettings" class="back gear" aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5.800"/><path d="M12 5V.8M12 19v4.200M5 12H.8M19 12h4.200M7 7 4.100 4.100M17 17l2.900 2.900M7 17l-2.900 2.900M17 7l2.900-2.900" stroke-linecap="butt"/></svg></button>
+  <div class="purse"><span class="tally"><svg class="star" viewBox="0 0 24 24" aria-label="Stars"><path d="M12 2l3 6.600 7.200.8-5.300 4.900 1.500 7.100L12 17.800l-6.400 3.600 1.500-7.100L1.800 9.400 9 8.600z"/></svg><span class="starsum"></span></span><span class="tally"><svg class="coin" viewBox="0 0 24 24" aria-label="Coins"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="5" fill="#ffd97a" stroke-width="1.8"/></svg><span class="coins">0</span></span></div>
+  <h1 aria-label="Little Hero Survival"><span class="t1">Little</span><span class="t2"><i>H</i><i>e</i><i>r</i><i class="o">o<svg viewBox="-62 -98 124 96" aria-hidden="true"><path d="M0-70C1-82 5-88 12-92" fill="none" stroke="#2a1220" stroke-width="17"/><path d="M0-70C1-82 5-88 12-92" fill="none" stroke="#9a5f2c" stroke-width="6"/><path d="M-54-18C-54-53-28-71 0-71S54-53 54-18C35-8-35-8-54-18z" fill="#d08c4a"/><path d="M20-66C44-56 54-40 54-18 40-11 10-9-10-10 24-18 34-40 20-66z" fill="#a7662f"/><path d="M-38-14-8-70M-14-11 18-68M12-10 42-54M38-14 8-70M14-11-18-68M-12-10-42-54" fill="none" stroke="#5e3018" stroke-opacity=".5" stroke-width="3"/><path d="M-54-18C-54-53-28-71 0-71S54-53 54-18C35-8-35-8-54-18z" fill="none" stroke="#2a1220" stroke-width="9"/></svg></i></span><span class="t3">Survival</span></h1>
   <div class="grow"></div>
   <div class="btns">
-    <button id="toMap" class="main">Play</button>
-    <div class="row">
-      <button id="toShop" class="alt">Upgrades</button>
-      <button id="toEndless" class="alt">Endless</button>
-      <button id="toSettings" class="alt">Settings</button>
+    <button id="toMap" class="main">Play<small id="where"></small></button>
+    <div class="tiles">
+      <button id="toHeroes" class="tile"><canvas width="120" height="120"></canvas>Heroes</button>
+      <button id="toPowers" class="tile"><canvas width="120" height="120"></canvas>Powers</button>
+      <button id="toShop" class="tile"><canvas data-icon="might" width="120" height="120"></canvas>Upgrades</button>
+      <button id="toDaily" class="tile"><canvas data-icon="daily" width="120" height="120"></canvas>Daily</button>
+      <button id="toEndless" class="tile"><canvas data-icon="endless" width="120" height="120"></canvas>Endless</button>
     </div>
   </div>
 </section>
-
 <section id="map" class="screen" hidden>
   <header class="bar">
     <button class="back" data-go="menu" aria-label="Back to menu"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8"/></svg></button>
     <h2>Garden</h2>
-    <div class="tally"><svg class="star" viewBox="0 0 24 24" aria-label="Stars"><path d="M12 2l3 6.600 7.200.8-5.300 4.900 1.500 7.100L12 17.800l-6.400 3.600 1.500-7.100L1.800 9.400 9 8.600z"/></svg><span id="starSum"></span></div>
+    <div class="tally"><svg class="star" viewBox="0 0 24 24" aria-label="Stars"><path d="M12 2l3 6.600 7.200.8-5.300 4.900 1.500 7.100L12 17.800l-6.400 3.600 1.500-7.100L1.800 9.400 9 8.600z"/></svg><span class="starsum"></span></div>
     <div class="tally"><svg class="coin" viewBox="0 0 24 24" aria-label="Coins"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="5" fill="#ffd97a" stroke-width="1.8"/></svg><span class="coins">0</span></div>
   </header>
   <div id="trailBox"><div id="trail"></div></div>
@@ -255,8 +304,9 @@ h2{font:400 33px/1.15 var(--num);text-align:center}
     <div><p id="briefNo" class="sub"></p><h2 id="briefName"></h2></div>
     <p id="briefGoal"></p>
     <ul id="briefStars" class="goals"></ul>
+    <div class="row"><button id="briefHero" class="alt load"></button><button id="briefPower" class="alt load"></button></div>
     <button id="go" class="main">Start</button>
-    <button class="alt" data-go="map">Back</button>
+    <button id="briefBack" class="alt">Back</button>
   </div>
 </section>
 
@@ -269,17 +319,26 @@ h2{font:400 33px/1.15 var(--num);text-align:center}
   <div id="perks" class="list"></div>
 </section>
 
+<section id="powers" class="screen" hidden>
+  <header class="bar">
+    <button id="powersBack" class="back" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8"/></svg></button>
+    <h2 id="pickTitle">Powers</h2>
+    <div class="tally"><svg class="star" viewBox="0 0 24 24" aria-label="Stars"><path d="M12 2l3 6.600 7.200.8-5.300 4.900 1.500 7.100L12 17.800l-6.400 3.600 1.500-7.100L1.800 9.400 9 8.600z"/></svg><span class="starsum"></span></div>
+  </header>
+  <div id="powerList" class="list"></div>
+</section>
+
 <section id="settings" class="screen" hidden>
   <div class="box">
     <h2>Settings</h2>
-    <button class="alt" data-opt="sound"></button>
+    <div class="row"><button class="alt" data-opt="sound"></button><button class="alt" data-opt="music"></button></div>
     <button class="alt" data-opt="buzz"></button>
     <button class="alt" data-opt="hand"></button>
     <h3>How to play</h3>
     <ul class="how">
       <li><canvas data-icon="drag" width="102" height="102"></canvas><span>Drag your thumb to move. Your hero shoots on its own.</span></li>
       <li><canvas data-icon="gem" width="102" height="102"></canvas><span>Collect green XP to grow bigger and stronger.</span></li>
-      <li><canvas data-icon="blast" width="102" height="102"></canvas><span>Tap Blast to turn your size into an explosion.</span></li>
+      <li><canvas data-icon="roll" width="102" height="102"></canvas><span>Tap the power button to spend your size on a power.</span></li>
     </ul>
     <button id="wipe" class="alt">Reset progress</button>
     <button class="main" data-go="menu">Done</button>
@@ -295,7 +354,7 @@ h2{font:400 33px/1.15 var(--num);text-align:center}
   <div class="box">
     <h2>Paused</h2>
     <button id="resume" class="main">Resume</button>
-    <button class="alt" data-opt="sound"></button>
+    <div class="row"><button class="alt" data-opt="sound"></button><button class="alt" data-opt="music"></button></div>
     <button class="alt" data-opt="hand"></button>
     <div class="row"><button id="restart" class="alt">Restart</button><button id="quit" class="alt">Quit</button></div>
   </div>
@@ -308,6 +367,7 @@ h2{font:400 33px/1.15 var(--num);text-align:center}
     <ul id="endStars" class="goals"></ul>
     <dl id="stats"></dl>
     <p id="earned"></p>
+    <button id="news" class="alt load news" hidden></button>
     <button id="next" class="main"></button>
     <div class="row"><button id="again" class="alt">Replay</button><button id="endShop" class="alt">Upgrades</button><button id="leave" class="alt"></button></div>
   </div>
@@ -350,15 +410,23 @@ const BAL = {
   hero:  { hearts: 5, r: [13, 38], speed: [170, 90], safe: 1.1, pickup: 44 },   // [პატარა, დიდი]
   size:  { perXp: [.022, .012],   // რამდენით იზრდება ერთ XP-ზე: დონის დასაწყისში და ბოლოს (1 = მაქსიმალური ზომა)
            big: .6,      // აქედან თელავს ლორწოს და ამსხვრევს ფარს
-           min: .25,     // ამაზე პატარა ვერ აფეთქდება
+           min: .25,     // ამაზე პატარა ძალას ვერ იყენებს
            stomp: .028,  // ზომის ხარჯი ერთი ლორწოს გათელვაზე
            ram: .05,     // ზომის ხარჯი ფართან შეჯახებაზე
            bump: .2 },   // რამდენ ზომას ართმევს დიდ გმირს მორბენალი
   shot:  { every: .5, dmg: 10, bigBonus: 1.5, speed: 340, range: 250 },
-  burst: { r: [75, 215], dmg: [16, 150], safe: [.3, .85], dash: 1.5 },
+  power: {            // ძალები: [25%-იანი ზომით, სრული ზომით]
+    safe: [.3, .85], dash: 1.5,   // გამოყენების შემდეგ ხელშეუხებლობა (წმ) და აჩქარება
+    boss: .4,                     // ბოსს ძალა ნაკლებად აზიანებს
+    roll:  { time: [1.1, 2.7], r: [22, 40], dmg: [45, 190], v: 330 },
+    frost: { time: [2.6, 4.4], r: [150, 320], dmg: [3, 10], crack: [16, 95] },   // crack: დარტყმა ლღობისას
+    bees:  { time: [4, 6.5], n: [3, 6], dmg: [10, 19] },
+    bolt:  { n: [8, 34], jump: 185, dmg: [60, 220] },
+    wind:  { time: [2.4, 4.6], r: [95, 185], dmg: [4, 14] },
+  },
   dig:   { r: 52, time: [3.2, 1.5] },   // რკოს ამოთხრა: დიდი გმირი უფრო სწრაფად თხრის
   petals: 12,                           // გვირილის სიცოცხლე
-  coins: { win: 20, perStage: 5, kills: 10, star: 30 },   // მონეტები: მოგება, დონის ნომერი, ყოველ 10 მტერზე 1, ახალი ვარსკვლავი
+  coins: { win: 20, perStage: 5, kills: 10, star: 30, daily: 100 },   // მონეტები: მოგება, დონის ნომერი, ყოველ 10 მტერზე 1, ახალი ვარსკვლავი, დღის გამოწვევა
 };
 const KIND = {
   slime:  { r: 13, hp: 12,   v: 40, xp: 1 },    // ლორწო
@@ -376,14 +444,14 @@ const KIND = {
    hp      მტრების სიცოცხლის მამრავლი
    runner, shield   მათი წილი: [დასაწყისში, ბოლოს, რომელი წამიდან]
    events  [წამი, რა, რამდენი]
-   star    მესამე ვარსკვლავის გამოწვევა: blast, time, petals ან kills */
+   star    მესამე ვარსკვლავის გამოწვევა: combo, time, petals ან kills */
 const STAGES = [
-  { id: 'g1', name: 'First Steps', goal: 'survive', time: 45, rate: [1.4, 2.6], hp: 1, events: [[26, 'siege', 14]], star: ['blast', 8] },
-  { id: 'g2', name: 'Slime Season', goal: 'hunt', n: 130, time: 90, rate: [1.8, 3.6], hp: 1, events: [[24, 'siege', 18], [46, 'siege', 24]], star: ['blast', 14] },
+  { id: 'g1', name: 'First Steps', goal: 'survive', time: 45, rate: [1.4, 2.6], hp: 1, events: [[26, 'siege', 14]], star: ['combo', 8] },
+  { id: 'g2', name: 'Slime Season', goal: 'hunt', n: 130, time: 90, rate: [1.8, 3.6], hp: 1, events: [[24, 'siege', 18], [46, 'siege', 24]], star: ['combo', 14] },
   { id: 'g3', name: 'Buried Acorns', goal: 'collect', n: 6, time: 90, rate: [1.7, 3.6], hp: 1, runner: [.1, .18], star: ['time', 40] },
   { id: 'g4', name: 'Save the Daisy', goal: 'defend', time: 75, rate: [1.3, 2.8], hp: 1, runner: [.06, .12], star: ['petals', 8] },
   { id: 'g5', name: 'Giant Trouble', goal: 'boss', boss: 'giant', n: 1, time: 130, rate: [1.6, 3], hp: 1.1, runner: [.06, .14], events: [[10, 'giant']], star: ['time', 60] },
-  { id: 'g6', name: 'Shield Wall', goal: 'hunt', kind: 'shield', n: 20, time: 120, rate: [2.2, 5.4], hp: 1.2, runner: [.04, .1], shield: [.14, .2], events: [[34, 'siege', 24], [64, 'siege', 28]], star: ['blast', 18] },
+  { id: 'g6', name: 'Shield Wall', goal: 'hunt', kind: 'shield', n: 20, time: 120, rate: [2.2, 5.4], hp: 1.2, runner: [.04, .1], shield: [.14, .2], events: [[34, 'siege', 24], [64, 'siege', 28]], star: ['combo', 18] },
   { id: 'g7', name: 'Rush Hour', goal: 'survive', time: 100, rate: [2, 4.8], hp: 1.1, runner: [.18, .28], events: [[35, 'siege', 26], [70, 'siege', 32]], star: ['kills', 320] },
   { id: 'g8', name: 'Deep Roots', goal: 'collect', n: 10, time: 140, rate: [2.2, 6], hp: 1.25, runner: [.14, .22], shield: [.04, .1], star: ['time', 70] },
   { id: 'g9', name: 'Last Petal', goal: 'defend', time: 100, rate: [1.5, 2.9], hp: 1.05, runner: [.08, .16], shield: [.01, .03, 40], star: ['petals', 6] },
@@ -392,7 +460,7 @@ const STAGES = [
 const ENDLESS = { id: 'endless', name: 'Endless', goal: 'endless', time: 180, rate: [1.3, 9.5], hp: 1, runner: [.12, .22, 34], shield: [.06, .11, 72],
   events: [[48, 'siege', 24], [100, 'siege', 34], [128, 'giant'], [156, 'siege', 44]] };   // time აქ სირთულის ზრდის ტემპია
 const STAR = {
-  blast:  { text: n => `Defeat ${n} enemies with one blast`, ok: n => G.top >= n },
+  combo:  { text: n => `Defeat ${n} enemies with one power`, ok: n => G.top >= n },
   time:   { text: n => `Finish in under ${mmss(n)}`, ok: n => G.t < n },
   petals: { text: n => `Keep at least ${n} petals`, ok: n => G.petals >= n },
   kills:  { text: n => `Defeat ${n} enemies`, ok: n => G.kills >= n },
@@ -404,16 +472,57 @@ const PERK = {
   power:  { name: 'Sharp Seeds', icon: 'rapid', max: 5, text: 'Shots hit 6% harder.' },
   speed:  { name: 'Quick Feet', icon: 'speed', max: 5, text: 'Run 3% faster.' },
   growth: { name: 'Big Appetite', icon: 'gem', max: 5, text: 'Grow 5% faster.' },
-  blast:  { name: 'Wide Blast', icon: 'blast', max: 5, text: 'Blast 4% wider.' },
+  might:  { name: 'Power Training', icon: 'might', max: 5, text: 'Powers 5% stronger.' },
+};
+/* ძალები: ღილაკი დაგროვილ ზომას არჩეულ ძალაში ხარჯავს. stars: რამდენი ვარსკვლავი ხსნის */
+const POWER = {
+  roll:  { name: 'Acorn Roll', stars: 0, text: 'Curl up and roll over everything in your way.' },
+  frost: { name: 'Morning Frost', stars: 3, text: 'Freeze enemies, then run them over.' },
+  bees:  { name: 'Bee Swarm', stars: 7, text: 'Bees hunt enemies down and break shields.' },
+  bolt:  { name: 'Lightning', stars: 12, text: 'Lightning jumps from enemy to enemy.' },
+  wind:  { name: 'Whirlwind', stars: 18, text: 'A whirlwind lifts enemies off the ground.' },
 };
 const UP = {
   blade:  { name: 'Orbiting Swords', max: 5, text: l => `${l + 1} swords circle you. The bigger you are, the wider they reach.` },
   rapid:  { name: 'Rapid Fire', max: 5, text: l => l === 3 || l === 5 ? 'One more shot each time, and you fire faster.' : 'Fire faster. You shoot quickest while small.' },
-  fire:   { name: 'Fire Trail', max: 5, text: l => l === 1 ? 'Your path burns, and each blast lights a ring of fire.' : 'The trail burns longer and hotter.' },
-  blast:  { name: 'Mighty Blast', max: 5, text: () => 'Blast radius +13%, damage +30%.' },
+  fire:   { name: 'Fire Trail', max: 5, text: l => l === 1 ? 'Your path burns, and each power lights a ring of fire.' : 'The trail burns longer and hotter.' },
+  might:  { name: 'Mighty Powers', max: 5, text: () => 'Your power hits 25% harder, reaches farther and lasts longer.' },
   magnet: { name: 'Magnet', max: 3, text: () => 'Pull in XP from farther away and grow faster.' },
   heart:  { name: 'Extra Heart', max: 3, text: () => '+1 heart and a full heal.' },
 };
+
+/* შერწყმა: როცა ორივე გაძლიერება მე-2 დონეზეა, ბარათებში ახალი იარაღი ჩნდება */
+const MERGE = {
+  blaze:  { of: ['blade', 'fire'], name: 'Blazing Swords', text: 'Swords burn, hit twice as hard and drop flames.' },
+  homing: { of: ['rapid', 'magnet'], name: 'Homing Seeds', text: 'Seeds chase enemies and fly through one more.' },
+  pull:   { of: ['might', 'magnet'], name: 'Grand Pull', text: 'Your power first drags nearby enemies to you.' },
+  guard:  { of: ['blade', 'heart'], name: 'Guardian Swords', text: 'Every 25 enemies cut by swords heal a heart.' },
+};
+/* გმირები. stage: რომელი ეტაპის გავლა ხსნის */
+const HERO = {
+  acorn:    { name: 'Acorn', text: 'Steady and tough. No tricks.' },
+  mushroom: { name: 'Mushroom', stage: 'g5', hearts: -1, text: 'Each power leaves a poison cloud. 1 heart less.' },
+  snail:    { name: 'Snail', stage: 'g8', speed: .9, text: 'When big, its shell takes the hits. A bit slower.' },
+  ladybug:  { name: 'Ladybug', stage: 'g10', hearts: -1, text: 'Flies over enemies after each power. 1 heart less.' },
+};
+/* დღის გამოწვევა: ყოველდღე ახალი წესი */
+const MODS = [
+  { k: 'swarm', name: 'Swarm', text: 'Twice as many enemies, half as tough.' },
+  { k: 'solo', name: 'One Heart', text: 'You have a single heart.' },
+  { k: 'quick', name: 'Speed Rush', text: 'Enemies move 30% faster.' },
+  { k: 'bare', name: 'No Seeds', text: 'Your hero cannot shoot. You start with swords.' },
+  { k: 'giants', name: 'Twin Giants', text: 'Two giants join the fight.' },
+  { k: 'feast', name: 'Growth Spurt', text: 'You grow twice as fast, and so do the crowds.' },
+];
+const dayNo = () => { const d = new Date(); return floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5); };
+function dailyStage(n = dayNo()) {
+  const mod = MODS[n % MODS.length], goal = ['survive', 'hunt', 'collect', 'defend'][(n + floor(n / MODS.length)) % 4], guard = goal === 'defend', more = mod.k === 'swarm' ? 1.8 : mod.k === 'feast' ? 1.45 : 1;
+  if (goal === 'defend' && (mod.k === 'giants' || mod.k === 'bare') || goal === 'collect' && mod.k === 'solo') return { ...dailyStage(n + 6), day: n };   // ეს წყვილები თითქმის გაუვალია
+  const ease = { solo: .65, bare: guard ? .55 : .85, giants: guard ? .7 : .85, quick: guard ? .75 : 1 }[mod.k] || 1;   // მძიმე წესებთან მტერი ნაკლებია
+  const events = [...(guard || mod.k === 'solo' ? [] : [[22, 'siege', 18], [44, 'siege', 24]]), ...(mod.k === 'giants' ? [[8, 'giant'], [30, 'giant']] : [])].sort((a, b) => a[0] - b[0]);
+  return { id: 'daily', day: n, name: mod.name, mod: mod.k, goal, ...{ survive: { time: 60 }, hunt: { n: round(100 * more), time: 90 }, collect: { n: 5, time: 90 }, defend: { time: 60 } }[goal],
+    rate: (guard ? [1.3, 2.5] : [1.7, 3.5]).map(r => r * more * ease), hp: mod.k === 'swarm' ? .5 : 1, runner: [.06, .13], shield: guard ? null : [0, .04, 25], events };
+}
 
 /* ═════════ დამხმარეები ═════════ */
 const { min, max, abs, hypot, sin, cos, atan2, random, floor, round, sqrt, exp, PI } = Math;
@@ -429,25 +538,33 @@ const store = {
   get(k) { try { return localStorage.getItem('lh.' + k); } catch { return null; } },
   set(k, v) { try { localStorage.setItem('lh.' + k, v); } catch { /* მეხსიერება მიუწვდომელია */ } },
 };
-const save = { stars: {}, coins: 0, up: {} };   // პროგრესი ამ ტელეფონზე ინახება
-try { const s = JSON.parse(store.get('save')); if (s) { Object.assign(save.stars, s.stars); save.coins = s.coins | 0; Object.assign(save.up, s.up); } } catch { /* დაზიანებული ჩანაწერი */ }
+const blank = () => ({ stars: {}, coins: 0, up: {}, power: 'roll', met: 1, hero: 'acorn', metHero: 1, daily: 0 });   // met: რამდენი ძალა უკვე ნახა მოთამაშემ; daily: ბოლოს მოგებული დღე
+const save = blank();   // პროგრესი ამ ტელეფონზე ინახება
+try { const s = JSON.parse(store.get('save')); if (s) Object.assign(save, s, { coins: s.coins | 0 }); } catch { /* დაზიანებული ჩანაწერი */ }
+if (save.up.blast) { save.up.might = save.up.blast; delete save.up.blast; }   // ძველი ვერსიის გაძლიერება
 const keep = () => store.set('save', JSON.stringify(save));
 const perk = k => save.up[k] || 0;
+const starSum = () => STAGES.reduce((n, s) => { const b = save.stars[s.id] || 0; return n + (b & 1) + (b >> 1 & 1) + (b >> 2 & 1); }, 0);
+const opened = () => { const n = starSum(); return Object.keys(POWER).filter(k => n >= POWER[k].stars); };
+const heroes = () => Object.keys(HERO).filter(k => !HERO[k].stage || (save.stars[HERO[k].stage] || 0) & 1);
+const hero = () => heroes().includes(save.hero) ? save.hero : 'acorn';
+const power = () => opened().includes(save.power) ? save.power : 'roll';
 let calmHand = store.get('buzz') === '0';
 const buzz = ms => { if (!calmHand) try { navigator.vibrate?.(ms); } catch { /* ვიბრაცია არ არის */ } };
 
 /* ═════════ მდგომარეობა ═════════ */
-let G, H, U, E, S, X, F, P, W, T;   // თამაში, გმირი, გაძლიერებები, მტრები, ჭურვები, XP, ცეცხლი, ნაწილაკები, ტალღები, ტექსტები
-let camX = 0, camY = 0, clock = 0, waveId = 0, toastAt = 0;
+let G, H, U, E, S, X, F, P, W, T, C;   // თამაში, გმირი, გაძლიერებები, მტრები, ჭურვები, XP, ცეცხლი, ნაწილაკები, ტალღები, ტექსტები, მოქმედი ძალები
+let camX = 0, camY = 0, clock = 0, toastAt = 0;
 const view = { w: 390, h: 780, z: 1 };
 const seen = new Set();
 
 const prog = () => G.t / G.st.time;
 function reset(st = ENDLESS) {
-  G = { mode: 'menu', st, events: (st.events || []).slice(), n: 0, petals: BAL.petals, petalCd: 0, acorn: null, t: 0, kills: 0, lvl: 1, xp: 0, need: BAL.need(1), spawn: 0, shake: 0, slow: 0, ramp: 0, bursts: [], top: 0, offer: [], lock: 0 };
-  H = { x: 0, y: 0, vx: 0, vy: 0, s: 0, vs: 0, r: BAL.hero.r[0], hp: BAL.hero.hearts + perk('heart'), max: BAL.hero.hearts + perk('heart'), face: 1, cd: .4, safe: 0, dash: 0, ouch: 0, gulp: 0, trail: 0, step: 0 };
-  U = { blade: 0, rapid: 0, fire: 0, blast: 0, magnet: 0, heart: 0 };
-  E = []; S = []; X = []; F = []; P = []; W = []; T = [];
+  const who = hero(), hearts = st.mod === 'solo' ? 1 : BAL.hero.hearts + perk('heart') + (HERO[who].hearts || 0);
+  G = { who, cut: 0, mode: 'menu', st, events: (st.events || []).slice(), n: 0, petals: BAL.petals, petalCd: 0, acorn: null, t: 0, kills: 0, lvl: 1, xp: 0, need: BAL.need(1), spawn: 0, shake: 0, slow: 0, ramp: 0, casts: [], top: 0, offer: [], lock: 0 };
+  H = { x: 0, y: 0, vx: 0, vy: 0, s: 0, vs: 0, r: BAL.hero.r[0], hp: hearts, max: hearts, face: 1, cd: .4, safe: 0, dash: 0, ouch: 0, gulp: 0, trail: 0, step: 0, roll: 0, ball: null, fly: 0 };
+  U = { blade: st.mod === 'bare' ? 2 : 0, rapid: 0, fire: 0, might: 0, magnet: 0, heart: 0, blaze: 0, homing: 0, pull: 0, guard: 0 };
+  E = []; S = []; X = []; F = []; P = []; W = []; T = []; C = [];
   camX = camY = 0;
 }
 
@@ -480,7 +597,7 @@ const DIR = { ArrowLeft: [-1, 0], KeyA: [-1, 0], ArrowRight: [1, 0], KeyD: [1, 0
 addEventListener('keydown', e => {
   if (DIR[e.code]) { keys.add(e.code); if (G.mode === 'play') e.preventDefault(); }
   if (e.repeat) return;
-  if (e.code === 'Space' && G.mode === 'play') { e.preventDefault(); burst(); }
+  if (e.code === 'Space' && G.mode === 'play') { e.preventDefault(); cast(); }
   else if (e.code === 'Escape' || e.code === 'KeyP') { if (G.mode === 'play') pause(); else if (G.mode === 'pause') resume(); }
   else if (G.mode === 'level' && /^(Digit|Numpad)[123]$/.test(e.code)) pick(+e.code.slice(-1) - 1);
 });
@@ -504,9 +621,9 @@ function wish() {
 function spawn(kind, x, y, o = {}) {
   const k = KIND[kind], r = k.r * (kind === 'slime' ? rand(.92, 1.25) : 1), boss = !!k.land;
   const hp = k.hp * (1 + G.t / 60 * BAL.grow) * G.st.hp * (o.hp || 1);
-  E.push({ kind, x, y, r, k: r / k.r, hp, hp0: hp, xp: k.xp, v: k.v * rand(.88, 1.14) * (1 + G.t * .0016),
+  E.push({ kind, x, y, r, k: r / k.r, hp, hp0: hp, xp: k.xp, v: k.v * rand(.88, 1.14) * (1 + G.t * .0016) * (G.st.mod === 'quick' ? 1.3 : 1),
     ph: rand(0, TAU), hz: rand(6, 9), pal: floor(random() * 3), face: 1, flash: 0, kx: 0, ky: 0,
-    st: 0, tm: 0, cd: rand(.5, 1.5), ax: 0, ay: 0, z: 0, shield: kind === 'shield', clank: 0, bl: 0, wv: 0,
+    st: 0, tm: 0, cd: rand(.5, 1.5), ax: 0, ay: 0, z: 0, shield: kind === 'shield', clank: 0, bl: 0, ice: 0, iceBy: null, air: 0, hit: 0,
     boss, land: k.land, daisy: G.st.goal === 'defend' && !boss && kind !== 'runner' && random() < .65,
     born: o.born || 0, born0: o.born || 1, dead: false });
 }
@@ -534,12 +651,12 @@ function director(dt) {
     if (st.goal === 'endless' && !G.events.length) G.events.push([at + 24, 'siege', 46], [at + 52, 'giant']);   // უსასრულო რეჟიმი აღარ ჩერდება
   }
 }
-function siege(n, quiet) {   // ლორწოს რგოლი: გაძვერი, გათელე ან ააფეთქე
+function siege(n, quiet) {   // ლორწოს რგოლი: გაძვერი, გათელე ან ძალა გამოიყენე
   for (let i = 0; i < n; i++) {
     const a = i / n * TAU + rand(-.03, .03);
     spawn('slime', H.x + cos(a) * 225, H.y + sin(a) * 225, { hp: .75, born: rand(.5, .9) });
   }
-  if (!quiet) say('Surrounded! Slip out or blast!', 2.4);
+  if (!quiet) say('Surrounded! Slip out or use your power!', 2.4);
   sfx.warn();
 }
 function bossIn(kind) {
@@ -589,14 +706,15 @@ function goalLine() {
 function hurt(e, dmg, src, kx = 0, ky = 0) {
   if (e.dead || e.born > 0) return;
   if (e.shield) {
-    if (src !== 'wave' && H.s < BAL.size.big) {   // ფარი იჭერს
+    if (src !== 'power' && H.s < BAL.size.big && e.ice <= 0) {   // ფარი იჭერს
       e.clank = .14; puff(e.x, e.y, '#dfeef2', 2, 90); sfx.clank();
-      tip('shield', 'Only a big hero or a blast can break shields');
+      tip('shield', 'Only a big hero or a power can break shields');
       return;
     }
     e.shield = false; sfx.crack(); puff(e.x, e.y, '#dfeef2', 9, 190);
-    if (src !== 'wave') dmg *= .4;
+    if (src !== 'power') dmg *= .4;
   }
+  if (e.ice > 0 && src !== 'power' && !e.boss) dmg *= 2.5;   // გაყინული მყიფეა
   e.hp -= dmg; e.flash = .08;
   const m = e.boss ? .03 : e.kind === 'shield' ? .4 : 1;
   e.kx += kx * m; e.ky += ky * m;
@@ -608,7 +726,9 @@ function kill(e, src) {
   if (G.st.goal === 'hunt' && (!G.st.kind || G.st.kind === e.kind) || G.st.goal === 'boss' && e.kind === G.st.boss) G.n++;
   const c = SPLAT[e.kind]; puff(e.x, e.y, c[e.pal % c.length], e.boss ? 40 : 5, e.boss ? 300 : 130);
   sfx.pop();
-  const pull = src === 'wave';
+  if (src === 'blade' && U.guard && ++G.cut >= 25) { G.cut = 0; if (H.hp < H.max) { H.hp++; sfx.heal(); puff(H.x, H.y, '#ff86ad', 8, 120); } }
+  const c0 = by || (e.ice > 0 ? e.iceBy : null), pull = !!c0;   // ძალით დამარცხებულის XP თვითონ მოფრინავს
+  if (c0) { c0.kills++; G.top = max(G.top, c0.kills); }
   if (e.boss) {
     for (let i = 0; i < 14; i++) gem(e.x + rand(-50, 50), e.y + rand(-50, 50), 3, pull);
     gem(e.x, e.y, 0, false);
@@ -633,6 +753,9 @@ function puff(x, y, c, n, v) {
 /* ═════════ გმირი ═════════ */
 function hitHero() {
   if (H.safe > 0) return;
+  if (G.who === 'snail' && H.s >= BAL.size.big) {   // ნიჟარა დარტყმას იღებს, მაგრამ ზომა იკარგება
+    H.s -= .35; H.safe = 1; sfx.clank(); buzz(30); G.shake = max(G.shake, 4); puff(H.x, H.y, '#ffd3a6', 8, 150); tip('shell', 'The shell took the hit, but you shrank'); return;
+  }
   H.hp--; H.safe = BAL.hero.safe; H.ouch = .55;
   G.slow = .07; G.shake = max(G.shake, 7);
   for (const e of E) {
@@ -643,20 +766,111 @@ function hitHero() {
   $('ouch').className = 'on'; setTimeout(() => $('ouch').className = '', 60);
   if (H.hp <= 0) finish(false, 'hearts');
 }
-const blastR = s => mix(BAL.burst.r, s) * (1 + .13 * U.blast) * (1 + .04 * perk('blast'));
-function burst() {
+/* ═════════ ძალები ═════════ */
+let by = null;   // რომელი ძალა აზიანებს ახლა: მისი დამარცხებულები ცალკე ითვლება
+const sizeK = s => clamp((s - BAL.size.min) / (1 - BAL.size.min), 0, 1);
+const hard = () => (1 + .25 * U.might) * (1 + .05 * perk('might'));    // დარტყმა
+const wide = () => (1 + .1 * U.might) * (1 + .025 * perk('might'));    // მანძილი და ხანგრძლივობა
+const reach = s => power() === 'frost' || power() === 'wind' ? mix(BAL.power[power()].r, sizeK(s)) * wide() : 0;
+function strike(c, e, dmg, kx = 0, ky = 0) { by = c; hurt(e, dmg * (e.boss ? BAL.power.boss : 1), 'power', kx, ky); by = null; }
+function cast() {
   if (G.mode !== 'play') return;
-  const s = H.s, b = $('burst');
-  if (s < BAL.size.min) { b.classList.remove('no'); void b.offsetWidth; b.classList.add('no'); sfx.no(); return; }
-  const R = blastR(s), D = mix(BAL.burst.dmg, s * s) * (1 + .3 * U.blast);
-  W.push({ x: H.x, y: H.y, r: H.r * .5, R, D, id: ++waveId, kills: 0, live: true });
-  G.bursts.push(s);
-  H.s = 0; H.dash = mix(BAL.burst.safe, s); H.safe = max(H.safe, H.dash);
-  G.slow = .05 + .07 * s; G.shake = max(G.shake, 5 + 11 * s);
-  for (const q of X) if (hypot(q.x - H.x, q.y - H.y) < R) { q.pull = true; q.v = -160; }
-  if (U.fire) for (let i = 0, n = 8 + 2 * U.fire; i < n; i++) { const a = i / n * TAU; flame(H.x + cos(a) * R * .55, H.y + sin(a) * R * .55); }
-  puff(H.x, H.y, '#ffd23f', 10 + 14 * s | 0, 200 + 200 * s);
-  sfx.burst(s); buzz(30 + 60 * s | 0);
+  const s = H.s, b = $('power');
+  if (s < BAL.size.min || H.roll > 0) { b.classList.remove('no'); void b.offsetWidth; b.classList.add('no'); sfx.no(); return; }
+  const kind = power(), B = BAL.power[kind], k = sizeK(s), v = hypot(H.vx, H.vy);
+  const c = { kind, k, t: 0, life: B.time ? mix(B.time, k) * wide() : 9, dmg: mix(B.dmg, k) * hard(), kills: 0, x: H.x, y: H.y,
+    dx: v > 20 ? H.vx / v : H.face, dy: v > 20 ? H.vy / v : 0, r: B.r ? mix(B.r, k) * (kind === 'roll' ? 1 : wide()) : 0 };
+  G.casts.push(s); C.push(c);
+  H.s = 0; H.dash = mix(BAL.power.safe, s); H.safe = max(H.safe, H.dash);
+  G.slow = .05; G.shake = max(G.shake, 2 + 3 * s);
+  for (const q of X) if (hypot(q.x - H.x, q.y - H.y) < 90 + 130 * k) { q.pull = true; q.v = -160; }
+  if (U.fire) for (let i = 0, n = 8 + 2 * U.fire; i < n; i++) { const a = i / n * TAU; flame(H.x + cos(a) * 80, H.y + sin(a) * 80); }
+  if (U.pull) for (const e of E) { const dx = e.x - H.x, dy = e.y - H.y, d = hypot(dx, dy) || 1; if (!e.boss && !e.dead && e.born <= 0 && d > 60 && d < 270) { const f = (d - 50) * 5.5; e.kx -= dx / d * f; e.ky -= dy / d * f; } }
+  START[kind](c, B);
+  if (G.who === 'mushroom') C.push({ kind: 'spores', k, t: 0, life: 4.2, dmg: (5 + 7 * k) * hard(), kills: 0, x: H.x, y: H.y, r: 62 + 58 * k, tick: 0 });
+  if (G.who === 'ladybug') { H.fly = 2 + (kind === 'roll' ? c.life : 0); H.safe = max(H.safe, H.fly + .35); }
+  buzz(25 + 35 * s | 0);
+}
+const START = {
+  roll(c) { H.roll = c.life; H.ball = c; c.spin = 0; H.safe = max(H.safe, c.life + .5); puff(H.x, H.y, '#d08c4a', 10, 170); sfx.roll(c.life); },
+  frost(c, B) { c.ring = H.r; c.seen = new Set(); c.crack = mix(B.crack, c.k) * hard(); c.wait = U.pull ? .28 : 0; W.push({ x: c.x, y: c.y, r: H.r, R: c.r, ice: true }); sfx.frost(); },
+  bees(c, B) {
+    const n = round(mix(B.n, c.k) * wide());
+    c.bees = Array.from({ length: n }, (_, i) => { const a = i / n * TAU; return { x: H.x, y: H.y, vx: cos(a) * 260, vy: sin(a) * 260, a, rest: .12 + i * .03, e: null }; });
+    sfx.bees();
+  },
+  bolt(c, B) { c.n = round(mix(B.n, c.k) * wide()); c.next = 0; c.seen = new Map(); c.arcs = []; },
+  wind(c) { c.tick = 0; sfx.wind(c.life); },
+};
+const ACT = {
+  spores(c, dt) { if ((c.tick -= dt) > 0) return; c.tick = .3; for (const e of E) if (!e.dead && e.born <= 0 && hypot(e.x - c.x, e.y - c.y) < c.r + e.r * .6) strike(c, e, c.dmg); },
+  roll(c) { if (random() < .5) puff(H.x - c.dx * H.r, H.y - c.dy * H.r + H.r * .5, '#9a6a52', 1, 70); if (H.roll <= 0) c.life = 0; },
+  frost(c, dt) {
+    if (c.ring >= c.r || c.t < c.wait) return;
+    c.ring = min(c.r, c.ring + (c.r * 2.4 + 200) * dt);
+    for (const e of E) {
+      if (e.dead || e.born > 0 || e.z > 0 || c.seen.has(e) || hypot(e.x - c.x, e.y - c.y) > c.ring + e.r) continue;
+      c.seen.add(e); strike(c, e, c.dmg);
+      if (!e.dead) { e.ice = max(.2, c.life - c.t) * (e.boss ? .6 : 1); e.iceBy = c; e.kx = e.ky = 0; if (e.kind === 'runner') e.st = 0; }
+    }
+  },
+  bees(c, dt) {
+    const taken = new Set(c.bees.map(b => b.e));
+    for (const b of c.bees) {
+      b.rest -= dt;
+      if (b.e && (b.e.dead || b.e.born > 0 || hypot(b.e.x - H.x, b.e.y - H.y) > 430)) b.e = null;
+      if (!b.e && b.rest <= 0) {
+        let bd = 1e9;
+        for (const e of E) { if (e.dead || e.born > 0 || taken.has(e) && !e.boss || hypot(e.x - H.x, e.y - H.y) > 330) continue; const d = hypot(e.x - b.x, e.y - b.y); if (d < bd) { bd = d; b.e = e; } }
+        if (b.e) taken.add(b.e); else b.rest = .15;
+      }
+      const a = b.a + c.t * 3.4, dx = (b.e ? b.e.x : H.x + cos(a) * (H.r + 34)) - b.x, dy = (b.e ? b.e.y : H.y + sin(a) * (H.r + 26)) - b.y, d = hypot(dx, dy) || 1;
+      const v = b.e ? 450 : min(420, d * 7), q = 1 - exp(-10 * dt);
+      b.vx += (dx / d * v - b.vx) * q; b.vy += (dy / d * v - b.vy) * q; b.x += b.vx * dt; b.y += b.vy * dt;
+      if (b.e && d < b.e.r + 10) { strike(c, b.e, c.dmg, dx / d * 170, dy / d * 170); sfx.sting(); b.e = null; b.rest = .26; b.vx *= -.6; b.vy *= -.6; }
+    }
+  },
+  bolt(c, dt) {
+    for (let i = c.arcs.length; i--;) if ((c.arcs[i].l -= dt) <= 0) c.arcs.splice(i, 1);
+    c.next -= dt;
+    while (c.n > 0 && c.next <= 0) {
+      let hit = null, bd = BAL.power.bolt.jump * wide(), near = null, nd = 300;   // ჯერ წინა მტრის მეზობელი, თუ არადა გმირთან ახლოს მყოფი
+      for (const e of E) {
+        if (e.dead || e.born > 0 || (c.seen.get(e) || 0) >= (e.boss ? 5 : 1)) continue;
+        const d = hypot(e.x - c.x, e.y - c.y) - e.r, h = hypot(e.x - H.x, e.y - H.y) - e.r;
+        if (d < bd) { bd = d; hit = e; } if (h < nd) { nd = h; near = e; }
+      }
+      if (!hit && near) { hit = near; c.x = H.x; c.y = H.y; }
+      if (!hit) { c.n = 0; break; }
+      const pts = [[c.x, c.y]], m = 5; for (let i = 1; i < m; i++) pts.push([lerp(c.x, hit.x, i / m) + rand(-13, 13), lerp(c.y, hit.y, i / m) + rand(-13, 13)]); pts.push([hit.x, hit.y]);
+      c.arcs.push({ pts, l: .24 }); c.seen.set(hit, (c.seen.get(hit) || 0) + 1); c.x = hit.x; c.y = hit.y; c.n--; c.next += .032;
+      puff(hit.x, hit.y, '#fff3a8', 3, 150); sfx.zap(); strike(c, hit, c.dmg);
+    }
+    if (c.n <= 0 && !c.arcs.length) c.life = 0;
+  },
+  wind(c, dt) {
+    c.x += c.dx * 62 * dt; c.y += c.dy * 62 * dt;
+    const bite = (c.tick -= dt) <= 0; if (bite) c.tick = .22;
+    for (const e of E) {
+      if (e.dead || e.born > 0) continue;
+      const dx = e.x - c.x, dy = e.y - c.y, d = hypot(dx, dy) || 1;
+      if (d > c.r + e.r * .5) continue;
+      if (!e.boss) {
+        const pull = min(230, d * 6);
+        e.x += (-dx / d * pull - dy / d * 270) * dt; e.y += (-dy / d * pull + dx / d * 270) * dt;
+        e.air = .1; e.z = min(12 + 34 * (1 - min(1, d / c.r)), e.z + 230 * dt); if (e.kind === 'runner') { e.st = 0; e.cd = 1; }
+      }
+      if (bite) strike(c, e, c.dmg);
+    }
+  },
+};
+function powers(dt) {
+  for (let i = C.length; i--;) {
+    const c = C[i]; c.t += dt; ACT[c.kind](c, dt);
+    if (c.t < c.life) continue;
+    if (c.kills >= 4) T.push({ x: H.x, y: H.y - 46, s: '×' + c.kills, l: 1.1, big: min(1, c.kills / 40) });
+    C.splice(i, 1);
+  }
 }
 function flame(x, y) {
   if (F.length > 110) F.shift();
@@ -668,7 +882,7 @@ function nearest() {
   const small = H.s < BAL.size.big;
   for (const e of E) {
     if (e.dead || e.born > 0) continue;
-    const d = hypot(e.x - H.x, e.y - H.y) - e.r + (e.shield && small ? 130 : 0);   // პატარა ფარიანს ტყუილად არ ესვრის
+    const d = hypot(e.x - H.x, e.y - H.y) - e.r + (e.shield && small || e.ice > 0 ? 130 : 0);   // პატარა ფარიანს ტყუილად არ ესვრის
     if (d < bd) { bd = d; best = e; }
   }
   return best;
@@ -678,7 +892,7 @@ function shoot(e) {
   for (let i = 0; i < n; i++) {
     const a = a0 + (i - (n - 1) / 2) * .17;
     S.push({ x: H.x + cos(a) * H.r, y: H.y + sin(a) * H.r, vx: cos(a) * v, vy: sin(a) * v, a, l: .95, r: 5 + 6 * H.s,
-      dmg: BAL.shot.dmg * (1 + BAL.shot.bigBonus * H.s) * (1 + .06 * perk('power')), n: H.s >= BAL.size.big ? 2 : 1, last: null });
+      dmg: BAL.shot.dmg * (1 + BAL.shot.bigBonus * H.s) * (1 + .06 * perk('power')), n: (H.s >= BAL.size.big ? 2 : 1) + U.homing, last: null });
   }
   sfx.shot();
 }
@@ -691,12 +905,16 @@ function step(dt) {
   if (over !== null) return finish(over, G.st.goal === 'defend' ? 'petals' : 'time');
 
   // მოძრაობა
-  const [mx, my] = wish(), v = mix(BAL.hero.speed, h.s) * (1 + .03 * perk('speed')) * (h.dash > 0 ? BAL.burst.dash : 1), a = 1 - exp(-16 * dt);
-  h.vx += (mx * v - h.vx) * a; h.vy += (my * v - h.vy) * a;
+  const [mx, my] = wish(), v = mix(BAL.hero.speed, h.s) * (1 + .03 * perk('speed')) * (HERO[G.who].speed || 1) * (h.dash > 0 ? BAL.power.dash : h.fly > 0 ? 1.25 : 1), a = 1 - exp(-16 * dt);
+  if ((h.roll -= dt) > 0) {   // გორაობს: მხოლოდ მიმართულებას ცვლის
+    const c = h.ball, l = hypot(mx, my), q = 1 - exp(-7 * dt), w = BAL.power.roll.v;
+    if (l > .2) { c.dx += (mx / l - c.dx) * q; c.dy += (my / l - c.dy) * q; const m = hypot(c.dx, c.dy) || 1; c.dx /= m; c.dy /= m; }
+    h.vx = c.dx * w; h.vy = c.dy * w; c.spin += w * dt / c.r * (c.dx < 0 ? -1 : 1);
+  } else { h.vx += (mx * v - h.vx) * a; h.vy += (my * v - h.vy) * a; }
   h.x += h.vx * dt; h.y += h.vy * dt;
   if (abs(mx) > .15) h.face = mx < 0 ? -1 : 1;
-  h.r = mix(BAL.hero.r, h.s);
-  h.safe -= dt; h.dash -= dt; h.ouch -= dt; h.gulp -= dt;
+  h.r = h.roll > 0 ? h.ball.r : mix(BAL.hero.r, h.s);
+  h.safe -= dt; h.dash -= dt; h.fly -= dt; h.ouch -= dt; h.gulp -= dt;
   view.z = VS * lerp(1, .8, h.vs); view.w = vw / view.z; view.h = vh / view.z;
 
   const go = hypot(h.vx, h.vy) * dt;
@@ -704,13 +922,14 @@ function step(dt) {
   if (h.s >= big && (h.step += go) > 34) { h.step = 0; puff(h.x, h.y + h.r * .8, '#9a6a52', 3, 70); }
 
   // სროლა
-  if ((h.cd -= dt) <= 0) {
+  if ((h.cd -= dt) <= 0 && G.st.mod !== 'bare') {
     const e = nearest();
     if (e) { shoot(e); h.cd = BAL.shot.every * Math.pow(.86, U.rapid) * lerp(.7, 1, min(1, h.s / .35)); }
   }
 
   director(dt);
   if (G.st.goal === 'collect') dig(dt);
+  powers(dt);
 
   // მტრები
   const n = E.length, fx = view.w / 2 + 230, fy = view.h / 2 + 230;
@@ -719,6 +938,13 @@ function step(dt) {
     if (e.dead) continue;
     e.flash -= dt; e.clank -= dt; e.bl -= dt;
     if (e.born > 0) { e.born -= dt; continue; }
+    if (!e.boss && e.z > 0) { if ((e.air -= dt) <= 0) e.z = max(0, e.z - 170 * dt); continue; }   // ქარმა აიტაცა
+    if (e.ice > 0) {   // გაყინული: არ მოძრაობს, შეხებისას იმსხვრევა
+      e.ice -= dt;
+      if (e.ice <= 0) { puff(e.x, e.y, '#d8f4ff', 4, 130); strike(e.iceBy, e, e.iceBy.crack); continue; }
+      if (!e.boss && hypot(h.x - e.x, h.y - e.y) < h.r + e.r * .85) { puff(e.x, e.y, '#d8f4ff', 7, 190); sfx.shatter(); strike(e.iceBy, e, 1e6); }
+      continue;
+    }
     let dx = h.x - e.x, dy = h.y - e.y, d = hypot(dx, dy) || 1;
     if (!e.daisy && (abs(dx) > fx || abs(dy) > fy)) { [e.x, e.y] = edge(e.boss ? 80 : 34); e.st = 0; e.z = 0; continue; }
     const gx = e.daisy ? DAISY.x - e.x : dx, gy = e.daisy ? DAISY.y - e.y : dy, gd = hypot(gx, gy) || 1;   // ზოგი გმირისკენ მოდის, ზოგი გვირილისკენ
@@ -733,8 +959,9 @@ function step(dt) {
 
     // შეჯახება
     dx = h.x - e.x; dy = h.y - e.y; d = hypot(dx, dy) || 1;
-    if (e.z <= 0 && d < h.r * .74 + e.r * .8) {
-      if (h.s >= big && e.kind === 'slime') { h.s -= BAL.size.stomp; kill(e, 'stomp'); sfx.stomp(); tip('stomp', 'You are big! You crush slimes, but it costs size'); }
+    if (e.z <= 0 && (h.fly <= 0 || h.roll > 0) && d < (h.roll > 0 ? h.r + e.r * .9 : h.r * .74 + e.r * .8)) {
+      if (h.roll > 0) { if (e.hit < G.t) { e.hit = G.t + .3; sfx.stomp(); if (e.boss) G.shake = max(G.shake, 6); strike(h.ball, e, h.ball.dmg, -dx / d * 460, -dy / d * 460); } }
+      else if (h.s >= big && e.kind === 'slime') { h.s -= BAL.size.stomp; kill(e, 'stomp'); sfx.stomp(); tip('stomp', 'You are big! You crush slimes, but it costs size'); }
       else if (h.s >= big && e.kind === 'shield') { h.s -= BAL.size.ram; hurt(e, 60, 'ram', -dx / d * 420, -dy / d * 420); G.shake = max(G.shake, 4); }
       else { if (h.s >= big && e.kind === 'runner' && h.safe <= 0) h.s -= BAL.size.bump; hitHero(); }
       if (G.mode !== 'play') return;
@@ -759,6 +986,10 @@ function step(dt) {
   // ჭურვები
   for (let i = S.length; i--;) {
     const s = S[i];
+    if (U.homing) {   // მარცვალი უახლოესი მტრისკენ უხვევს
+      let e = null, bd = 170; for (const q of E) { if (q.dead || q.born > 0 || q === s.last) continue; const d = hypot(q.x - s.x, q.y - s.y) - q.r; if (d < bd) { bd = d; e = q; } }
+      if (e) { const w = atan2(e.y - s.y, e.x - s.x) - s.a, v = BAL.shot.speed; s.a += clamp(atan2(sin(w), cos(w)), -9 * dt, 9 * dt); s.vx = cos(s.a) * v; s.vy = sin(s.a) * v; }
+    }
     s.x += s.vx * dt; s.y += s.vy * dt; s.l -= dt;
     let gone = s.l <= 0;
     if (!gone) for (const e of E) {
@@ -774,13 +1005,13 @@ function step(dt) {
 
   // ხმლები
   if (U.blade) {
-    const m = U.blade + 1, R = bladeR(), dmg = (7 + 3 * U.blade) * (1 + h.s);
+    const m = U.blade + 1, R = bladeR(), dmg = (7 + 3 * U.blade) * (1 + h.s) * (1 + U.blaze);
     for (let i = 0; i < m; i++) {
       const a = G.t * 2.9 + i / m * TAU, x = h.x + cos(a) * R, y = h.y + sin(a) * R;
       for (const e of E) {
         if (e.bl > 0 || e.dead || e.born > 0) continue;
         const dx = e.x - x, dy = e.y - y, rr = e.r + 13;
-        if (dx * dx + dy * dy < rr * rr) { e.bl = .4; hurt(e, dmg, 'blade', cos(a) * 130, sin(a) * 130); }
+        if (dx * dx + dy * dy < rr * rr) { e.bl = .4; hurt(e, dmg, 'blade', cos(a) * 130, sin(a) * 130); if (U.blaze && random() < .3) flame(e.x, e.y + 6); }
       }
     }
   }
@@ -817,10 +1048,10 @@ const bladeR = () => H.r + 24 + 3 * U.blade + 30 * H.s;
 function eat(xp) {
   const was = H.s;
   G.xp += xp;
-  H.s = min(1, H.s + xp * mix(BAL.size.perXp, min(1, prog())) * (1 + .05 * perk('growth')) * (1 + .15 * U.magnet));
+  H.s = min(1, H.s + xp * mix(BAL.size.perXp, min(1, prog())) * (G.st.mod === 'feast' ? 2 : 1) * (1 + .05 * perk('growth')) * (1 + .15 * U.magnet));
   H.gulp = .12;
   sfx.gem();
-  if (was < BAL.size.min && H.s >= BAL.size.min) { sfx.ready(1); tip('burst', 'Blast is ready. Wait longer for a bigger one'); }
+  if (was < BAL.size.min && H.s >= BAL.size.min) { sfx.ready(1); tip('power', `${POWER[power()].name} is ready. The bigger you are, the stronger it gets`); }
   else if (was < BAL.size.big && H.s >= BAL.size.big) sfx.ready(1.35);
   else if (was < 1 && H.s >= 1) sfx.ready(1.8);
 }
@@ -857,15 +1088,7 @@ function fx2(dt) {   // ტალღები, ნაწილაკები, �
     const w = W[i];
     if (w.r < w.R) {
       w.r = min(w.R, w.r + (w.R * 2.4 + 200) * dt);
-      if (w.live) for (const e of E) {
-        if (e.wv === w.id || e.dead || e.born > 0) continue;
-        const dx = e.x - w.x, dy = e.y - w.y, d = hypot(dx, dy) || 1;
-        if (d > w.r + e.r) continue;
-        e.wv = w.id; const b = G.kills;
-        hurt(e, w.D, 'wave', dx / d * 330, dy / d * 330);
-        w.kills += G.kills - b > 0 ? 1 : 0;
-      }
-      if (w.r >= w.R) { w.end = .22; if (w.live) { G.top = max(G.top, w.kills); if (w.kills >= 4) T.push({ x: w.x, y: w.y - 46, s: '×' + w.kills, l: 1.1, big: min(1, w.kills / 40) }); } }
+      if (w.r >= w.R) w.end = .22;
     } else if ((w.end -= dt) <= 0) W.splice(i, 1);
   }
   for (let i = P.length; i--;) {
@@ -878,16 +1101,17 @@ function fx2(dt) {   // ტალღები, ნაწილაკები, �
 }
 
 /* ═════════ მსვლელობა ═════════ */
-const SCREENS = ['menu', 'map', 'brief', 'shop', 'settings', 'level', 'pause', 'end'];
+const SCREENS = ['menu', 'map', 'brief', 'shop', 'powers', 'settings', 'level', 'pause', 'end'];
 function show(name) {
   for (const id of SCREENS) $(id).hidden = id !== name;
   $('hud').hidden = !(!name || name === 'level' || name === 'pause');
   $('shade').hidden = G.mode === 'menu';
-  $('burst').hidden = !!name;
+  $('power').hidden = !!name;
   if (name) { $('toast').className = ''; toastAt = 0; }
 }
 function play(st) {
   reset(st); G.mode = 'play'; show(null); audioOn();
+  icon($('power').firstElementChild, power()); $('power').setAttribute('aria-label', POWER[power()].name);
   for (let i = 0; i < 6; i++) { const a = i / 6 * TAU + rand(-.3, .3); spawn('slime', cos(a) * 190, sin(a) * 210); }
   if (st.goal === 'defend') H.y = camY = 62;
   if (st === STAGES[0] || st === ENDLESS) say('Drag to move, collect XP', 3.6);
@@ -902,29 +1126,57 @@ const LOCK = '<svg class="lock" viewBox="0 0 24 24" aria-hidden="true"><path d="
 const starsOf = s => save.stars[s.id] || 0;
 const current = () => { const i = STAGES.findIndex(s => !(starsOf(s) & 1)); return i < 0 ? STAGES.length - 1 : i; };
 const starList = (s, got) => ['Clear the stage', 'Finish with 3 or more hearts', STAR[s.star[0]].text(s.star[1])].map((x, i) => `<li>${star(got >> i & 1)}<span>${x}</span></li>`).join('');
-const purse = () => document.querySelectorAll('.coins').forEach(c => c.textContent = save.coins);
+const purse = () => {
+  document.querySelectorAll('.coins').forEach(c => c.textContent = save.coins);
+  document.querySelectorAll('.starsum').forEach(c => c.textContent = `${starSum()}/${STAGES.length * 3}`);
+  $('toPowers').classList.toggle('dot', opened().length > save.met); $('toHeroes').classList.toggle('dot', heroes().length > save.metHero); $('toDaily').classList.toggle('dot', save.daily !== dayNo());
+};
 const GAP = 112, nodeAt = i => [vw / 2 + sin(i * 1.05 + .4) * min(vw * .27, 140), 84 + i * GAP];   // x, სიმაღლე ბილიკის ძირიდან
 
-function goMenu() { G.mode = 'menu'; fit = null; purse(); show('menu'); }
+function goMenu() {
+  G.mode = 'menu'; fit = null; purse(); show('menu');
+  const i = current(); $('where').textContent = starsOf(STAGES[i]) & 1 ? 'All stages cleared' : `Stage ${i + 1}: ${STAGES[i].name}`;
+  icon($('toHeroes').firstElementChild, hero()); icon($('toPowers').firstElementChild, power());
+}
 function goMap() {
   G.mode = 'map'; purse(); show('map'); drawTrail();
   const b = $('trailBox'); b.scrollTop = b.scrollHeight - nodeAt(current())[1] - b.clientHeight * .5;
 }
 function drawTrail() {
   const cur = current();
-  $('starSum').textContent = `${STAGES.reduce((n, s) => { const b = starsOf(s); return n + (b & 1) + (b >> 1 & 1) + (b >> 2 & 1); }, 0)}/${STAGES.length * 3}`;
   $('trail').style.height = nodeAt(STAGES.length - 1)[1] + 270 + 'px';
   $('trail').innerHTML = '<div class="gates"><div class="gate"><b>Toy Room</b><span>Coming soon</span></div><div class="gate"><b>Kitchen</b><span>Coming soon</span></div></div>' + STAGES.map((s, i) => {
     const [x, y] = nodeAt(i), open = i <= cur, b = starsOf(s);
     return `<button class="node${s.goal === 'boss' ? ' boss' : ''}${i === cur ? ' cur' : ''}" data-i="${i}" style="left:${x}px;bottom:${y}px" ${open ? '' : 'disabled'} aria-label="Stage ${i + 1}, ${s.name}${open ? '' : ', locked'}">${open ? i + 1 : LOCK}${open ? `<span class="set">${star(b & 1)}${star(b & 2)}${star(b & 4)}</span>` : ''}</button>`;
   }).join('');
 }
-let chosen = 0;
-function brief(i) {
-  const s = STAGES[chosen = i];
-  $('briefNo').textContent = `Stage ${i + 1}`; $('briefName').textContent = s.name; $('briefGoal').textContent = goalText(s);
-  $('briefStars').innerHTML = starList(s, starsOf(s));
-  show('brief'); $('map').hidden = false;   // რუკა უკან ჩანს
+let chosen = STAGES[0];
+function brief(i) { card(STAGES[i], `Stage ${i + 1}`); $('map').hidden = false; }   // რუკა უკან ჩანს
+function goDaily() { G.mode = 'menu'; card(dailyStage(), 'Daily challenge'); }
+const back = s => s.id === 'daily' ? goDaily() : (goMap(), brief(STAGES.indexOf(s)));
+function card(s, small) {
+  chosen = s; const mod = MODS.find(m => m.k === s.mod);
+  $('briefNo').textContent = small; $('briefName').textContent = s.name; $('briefGoal').textContent = goalText(s) + (mod ? ' ' + mod.text : '');
+  $('briefStars').innerHTML = mod ? `<li>${COIN}<span>${save.daily === s.day ? 'Reward collected. A new challenge opens tomorrow' : `Your first win today pays ${BAL.coins.daily} coins`}</span></li>` : starList(s, starsOf(s));
+  loadout($('briefHero'), hero(), 'Hero', HERO[hero()].name); loadout($('briefPower'), power(), 'Power', POWER[power()].name);
+  show('brief');
+}
+function loadout(b, ico, small, name, act) { b.innerHTML = `<canvas width="126" height="126"></canvas><span><small>${small}</small>${name}</span>${act ? `<em>${act}</em>` : ''}`; icon(b.firstElementChild, ico); }
+/* გმირისა და ძალის არჩევა ერთი და იმავე სიით */
+let pickBack = goMenu, pickKind = 'power';
+const goPowers = back => goPick('power', back), goHeroes = back => goPick('hero', back);
+function goPick(kind, back) {
+  pickKind = kind; pickBack = back; G.mode = 'menu';
+  save.met = max(save.met, kind === 'power' ? opened().length : 0); save.metHero = max(save.metHero, kind === 'hero' ? heroes().length : 0); keep(); purse();
+  $('pickTitle').textContent = kind === 'hero' ? 'Heroes' : 'Powers'; drawPicks(); show('powers'); $('powerList').scrollTop = 0;
+}
+function drawPicks() {
+  const isHero = pickKind === 'hero', open = isHero ? heroes() : opened(), now = isHero ? hero() : power();
+  $('powerList').innerHTML = Object.entries(isHero ? HERO : POWER).map(([k, p]) => {
+    const has = open.includes(k), on = k === now, no = isHero && p.stage ? STAGES.findIndex(s => s.id === p.stage) + 1 : 0;
+    return `<button class="card perk pw${on ? ' on' : has ? '' : ' shut'}" data-k="${k}" aria-label="${p.name}${has ? on ? ', in use' : '' : no ? `, opens after stage ${no}` : `, opens with ${p.stars} stars`}"><canvas width="140" height="184"></canvas><div><b>${p.name}</b><p>${p.text}</p></div><span class="price">${on ? 'In use' : has ? 'Use' : LOCK + (no ? `Stage ${no}` : star(true) + p.stars)}</span></button>`;
+  }).join('');
+  $('powerList').querySelectorAll('canvas').forEach(c => icon(c, c.parentNode.dataset.k));
 }
 let shopFrom = 'menu';
 function goShop(from) { shopFrom = from; G.mode = 'menu'; purse(); drawPerks(); show('shop'); }
@@ -944,13 +1196,18 @@ function buy(b) {
 
 function levelUp() {
   G.xp -= G.need; G.lvl++; G.need = BAL.need(G.lvl);
-  const pool = Object.keys(UP).filter(k => U[k] < UP[k].max);
-  if (!pool.length) { H.hp = min(H.max, H.hp + 1); return; }
+  const pool = Object.keys(UP).filter(k => U[k] < UP[k].max && (k !== 'rapid' || G.st.mod !== 'bare'));
+  const ripe = Object.keys(MERGE).filter(k => !U[k] && MERGE[k].of.every(p => U[p] >= 2) && (k !== 'homing' || G.st.mod !== 'bare'));   // მზადაა შესარწყმელად
+  if (!pool.length && !ripe.length) { H.hp = min(H.max, H.hp + 1); return; }
   for (let i = pool.length; i-- > 1;) { const j = floor(random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
-  G.offer = pool.slice(0, 3); G.mode = 'level'; G.lock = performance.now() + 380;   // შემთხვევითი შეხება რომ არ აირჩიოს
+  G.offer = [...ripe.slice(0, 1), ...pool].slice(0, 3); G.mode = 'level'; G.lock = performance.now() + 380;   // შემთხვევითი შეხება რომ არ აირჩიოს
   $('lvlTitle').textContent = `Level ${G.lvl}`;
-  $('cards').innerHTML = G.offer.map((k, i) => `<button class="card" data-i="${i}"><canvas width="156" height="208"></canvas><div><b>${UP[k].name}</b><p>${UP[k].text(U[k] + 1)}</p><span class="pips">${
-    Array.from({ length: UP[k].max }, (_, n) => `<i class="${n < U[k] ? 'has' : n === U[k] ? 'new' : ''}"></i>`).join('')}</span></div></button>`).join('');
+  $('cards').innerHTML = G.offer.map((k, i) => {
+    const m = MERGE[k]; if (m) return `<button class="card merge" data-i="${i}"><canvas width="156" height="208"></canvas><div><b>${m.name}</b><p>${m.text}</p><span class="tag">${UP[m.of[0]].name} + ${UP[m.of[1]].name}</span></div></button>`;
+    const mate = Object.keys(MERGE).filter(q => !U[q] && MERGE[q].of.includes(k)).map(q => MERGE[q].of.find(p => p !== k)).filter(p => U[p]);   // რასთან შეირწყმება
+    return `<button class="card" data-i="${i}"><canvas width="156" height="208"></canvas><div><b>${UP[k].name}</b><p>${UP[k].text(U[k] + 1)}</p><span class="pips">${
+      Array.from({ length: UP[k].max }, (_, n) => `<i class="${n < U[k] ? 'has' : n === U[k] ? 'new' : ''}"></i>`).join('')}</span>${mate.length ? `<small>Merges with ${UP[mate[0]].name}</small>` : ''}</div></button>`;
+  }).join('');
   $('cards').querySelectorAll('canvas').forEach((c, i) => icon(c, G.offer[i]));
   show('level'); sfx.level();
 }
@@ -965,36 +1222,41 @@ function pick(i) {
 const mmss = s => `${s / 60 | 0}:${String(floor(s % 60)).padStart(2, '0')}`;
 function finish(win, why) {
   G.mode = 'end';
-  const st = G.st, i = STAGES.indexOf(st), endless = i < 0, C = BAL.coins;
-  for (const w of W) if (w.live) G.top = max(G.top, w.kills);
-  let coins = floor(G.kills / C.kills), note = '', shown = 0;
+  const st = G.st, i = STAGES.indexOf(st), endless = st === ENDLESS, daily = st.id === 'daily', pay = BAL.coins;
+  const had = opened().length, hadHero = heroes().length; C.length = 0; H.roll = H.fly = 0;
+  let coins = floor(G.kills / pay.kills), note = '', shown = 0;
   if (endless) {
     const old = JSON.parse(store.get('best') || 'null');
     if (!old || G.t > old.t) { store.set('best', JSON.stringify({ t: G.t, k: G.kills })); if (old) note = 'New record'; }
-  } else {
-    const was = starsOf(st), got = win ? 1 | (H.hp >= 3 ? 2 : 0) | (STAR[st.star[0]].ok(st.star[1]) ? 4 : 0) : 0;
-    if (win) { coins += C.win + C.perStage * i; for (const b of [1, 2, 4]) if (got & ~was & b) coins += C.star; save.stars[st.id] = was | got; }
+  } else if (daily && win) { if (save.daily !== st.day) { save.daily = st.day; coins += pay.daily; note = 'Challenge done! A new one opens tomorrow'; } }
+  else {
+    const was = starsOf(st), got = win ? 1 | (H.hp >= 3 ? 2 : 0) | (st.star && STAR[st.star[0]].ok(st.star[1]) ? 4 : 0) : 0;
+    if (win) { coins += pay.win + pay.perStage * i; for (const b of [1, 2, 4]) if (got & ~was & b) coins += pay.star; save.stars[st.id] = was | got; }
     else note = why === 'petals' ? 'The daisy lost its last petal' : why === 'time' ? 'Time ran out' : 'Your hero ran out of hearts';
     shown = was | got;
   }
   save.coins += coins; keep();
   if (win) {
     for (const e of E) puff(e.x, e.y, SPLAT[e.kind][0], 4, 200);
-    E.length = 0; W.push({ x: H.x, y: H.y, r: H.r, R: 620, live: false }); sfx.win();
+    E.length = 0; W.push({ x: H.x, y: H.y, r: H.r, R: 620 }); sfx.win();
   } else sfx.lose();
-  const b = G.bursts, avg = b.length ? round(b.reduce((x, y) => x + y, 0) / b.length * 100) + '%' : '–';
+  const fresh = opened().slice(had).pop(), friend = heroes().slice(hadHero).pop();   // ახლად გახსნილი ძალა ან გმირი
+  $('news').hidden = !fresh && !friend;
+  if (friend) { loadout($('news'), friend, 'New hero', HERO[friend].name, 'See it'); $('news').onclick = () => goHeroes(goMap); }
+  else if (fresh) { loadout($('news'), fresh, 'New power', POWER[fresh].name, 'See it'); $('news').onclick = () => goPowers(goMap); }
+  const b = G.casts, avg = b.length ? round(b.reduce((x, y) => x + y, 0) / b.length * 100) + '%' : '–';
   $('endTitle').textContent = endless ? 'Run over' : win ? 'Stage cleared!' : 'Defeated';
   $('note').hidden = !note; $('note').textContent = note;
-  $('endStars').hidden = endless; $('endStars').innerHTML = endless ? '' : starList(st, shown);
-  $('stats').innerHTML = [[endless ? 'Survived' : 'Time', mmss(G.t)], ['Enemies defeated', G.kills], ['Most in one blast', G.top], ['Average size when blasting', avg]]
+  $('endStars').hidden = i < 0; $('endStars').innerHTML = i < 0 ? '' : starList(st, shown);
+  $('stats').innerHTML = [[endless ? 'Survived' : 'Time', mmss(G.t)], ['Enemies defeated', G.kills], ['Most with one power', G.top], ['Average size when used', avg]]
     .map(([a, v]) => `<div><dt>${a}</dt><dd>${v}</dd></div>`).join('');
   $('earned').innerHTML = `${COIN}<span>+${coins}</span>`;
-  const more = win && i + 1 < STAGES.length;
-  $('next').textContent = more ? 'Next stage' : win ? 'Back to map' : 'Try again';
-  $('next').onclick = () => { if (!win) return play(st); goMap(); if (more) brief(i + 1); };
-  $('again').hidden = !win; $('leave').textContent = endless ? 'Menu' : 'Map'; $('leave').onclick = endless ? goMenu : goMap;
-  $('endShop').onclick = () => goShop(endless ? 'menu' : 'map');
-  $('hud').hidden = $('burst').hidden = true;
+  const more = win && !daily && i + 1 < STAGES.length;
+  $('next').textContent = more ? 'Next stage' : daily && win ? 'Done' : win ? 'Back to map' : 'Try again';
+  $('next').onclick = () => { if (!win) return play(st); if (daily) return goMenu(); goMap(); if (more) brief(i + 1); };
+  $('again').hidden = !win; $('leave').textContent = i < 0 ? 'Menu' : 'Map'; $('leave').onclick = i < 0 ? goMenu : goMap;
+  $('endShop').onclick = () => goShop(i < 0 ? 'menu' : 'map');
+  $('hud').hidden = $('power').hidden = true;
   const run = G; setTimeout(() => { if (G === run && G.mode === 'end') show('end'); }, 850);
 }
 
@@ -1014,8 +1276,8 @@ function hud() {
     el.innerHTML = Array.from({ length: H.max }, (_, i) => `<svg viewBox="0 0 24 22" class="${i < H.hp ? '' : 'off'}"><path d="M12 21C5 15 1 11 1 6.500A5.600 5.600 0 0 1 12 4.500 5.600 5.600 0 0 1 23 6.500C23 11 19 15 12 21z"/></svg>`).join('');
     el.setAttribute('aria-label', `Hearts ${H.hp} / ${H.max}`);
   });
-  put1('burst', round(H.s * 100), (el, v) => {
-    el.style.setProperty('--p', v); el.firstElementChild.textContent = v + '%';
+  put1('power', round(H.s * 100), (el, v) => {
+    el.style.setProperty('--p', v); el.lastElementChild.textContent = v + '%';
     el.className = v / 100 < BAL.size.min ? '' : v >= 100 ? 'on big full' : v / 100 >= BAL.size.big ? 'on big' : 'on';
   });
   if (toastAt && clock > toastAt) { toastAt = 0; $('toast').className = ''; }
@@ -1043,17 +1305,17 @@ function sound(name, gap, fn) {
   if (n - (lastAt[name] ?? -9) < gap) return;
   lastAt[name] = n; fn(n);
 }
-function tone(n, f0, f1, d, vol, type = 'sine') {
+function tone(n, f0, f1, d, vol, type = 'sine', to = out) {
   const o = ac.createOscillator(), a = ac.createGain();
   o.type = type; o.frequency.setValueAtTime(f0, n); o.frequency.exponentialRampToValueAtTime(max(20, f1), n + d);
   a.gain.setValueAtTime(vol, n); a.gain.exponentialRampToValueAtTime(.0001, n + d);
-  o.connect(a); a.connect(out); o.start(n); o.stop(n + d + .02);
+  o.connect(a); a.connect(to); o.start(n); o.stop(n + d + .02);
 }
-function hiss(n, d, vol, f0, f1) {
+function hiss(n, d, vol, f0, f1, to = out) {
   const s = ac.createBufferSource(), f = ac.createBiquadFilter(), a = ac.createGain();
   s.buffer = noiseBuf; f.type = 'lowpass'; f.frequency.setValueAtTime(f0, n); f.frequency.exponentialRampToValueAtTime(f1, n + d);
   a.gain.setValueAtTime(vol, n); a.gain.exponentialRampToValueAtTime(.0001, n + d);
-  s.connect(f); f.connect(a); a.connect(out); s.start(n); s.stop(n + d);
+  s.connect(f); f.connect(a); a.connect(to); s.start(n); s.stop(n + d);
 }
 const sfx = {
   shot: () => sound('shot', .07, n => tone(n, 640, 330, .06, .05, 'triangle')),
@@ -1067,13 +1329,49 @@ const sfx = {
   heal: () => sound('heal', .1, n => { tone(n, 520, 540, .12, .14); tone(n + .09, 780, 800, .18, .14); }),
   no: () => sound('no', .1, n => tone(n, 180, 130, .12, .12, 'square')),
   ready: k => sound('ready', .2, n => { tone(n, 440 * k, 660 * k, .13, .13, 'triangle'); tone(n + .1, 660 * k, 990 * k, .16, .13, 'triangle'); }),
-  burst: s => sound('burst', .1, n => { hiss(n, .45 + .5 * s, .5 + .4 * s, 3800, 90); tone(n, 190, 30, .5 + .4 * s, .5 + .3 * s); tone(n, 900, 110, .22, .16, 'sawtooth'); }),
+  roll: d => sound('roll', .2, n => { hiss(n, d, .3, 700, 160); for (let i = 0; i < d * 9; i++) tone(n + i / 9, 95, 60, .09, .16); }),
+  frost: () => sound('frost', .1, n => { [1568, 2093, 2637, 3136, 4186].forEach((f, i) => tone(n + i * .045, f, f * 1.01, .3, .07, 'triangle')); hiss(n, .5, .16, 7000, 1800); }),
+  shatter: () => sound('shatter', .05, n => { tone(n, rand(2300, 3000), 1300, .1, .06, 'triangle'); hiss(n, .08, .1, 8000, 3000); }),
+  bees: () => sound('bees', .2, n => { for (let i = 0; i < 6; i++) tone(n + i * .09, 210 + 25 * (i % 2), 240, .1, .05, 'sawtooth'); }),
+  sting: () => sound('sting', .06, n => tone(n, 520, 260, .06, .06, 'sawtooth')),
+  zap: () => sound('zap', .03, n => { tone(n, rand(1500, 2100), 140, .08, .07, 'square'); hiss(n, .05, .1, 6000, 1500); }),
+  wind: d => sound('wind', .2, n => { hiss(n, d * .5, .22, 350, 1500); hiss(n + d * .4, d * .6, .22, 1500, 250); }),
   warn: () => sound('warn', .5, n => { for (let i = 0; i < 3; i++) tone(n + i * .17, 330, 300, .13, .13, 'square'); }),
   level: () => sound('level', .2, n => [523, 659, 784, 1047].forEach((f, i) => tone(n + i * .07, f, f, .2, .13, 'triangle'))),
   pick: () => sound('pick', .1, n => { tone(n, 784, 790, .09, .13, 'triangle'); tone(n + .07, 1175, 1180, .16, .13, 'triangle'); }),
   win: () => sound('win', .5, n => [523, 659, 784, 1047, 1319].forEach((f, i) => tone(n + i * .12, f, f, .4, .15, 'triangle'))),
   lose: () => sound('lose', .5, n => [392, 330, 262, 196].forEach((f, i) => tone(n + i * .16, f, f * .97, .34, .15, 'triangle'))),
 };
+
+/* მუსიკა: ოთხტაქტიანი მელოდიები, რომლებსაც ბრაუზერი თვითონ უკრავს. ნოტი MIDI ნომერია, 0 პაუზა */
+const TUNE = {
+  menu:  { bpm: 106, voice: 'triangle', chords: [[48, 4, 7], [45, 3, 7], [41, 4, 7], [43, 4, 7]], bass: 'x.....x.x...5...', arp: '0.1.2.1.0.1.2.1.', drum: 'k...h...s..hh...',
+    lead: [[76, 0, 79, 0, 84, 0, 79, 76], [72, 0, 76, 0, 81, 0, 76, 72], [77, 0, 81, 0, 84, 81, 77, 0], [79, 0, 74, 0, 79, 83, 86, 0]] },
+  stage: { bpm: 128, voice: 'triangle', chords: [[45, 3, 7], [41, 4, 7], [48, 4, 7], [43, 4, 7]], bass: 'x.x.x.xxx.x.x.5.', arp: '0.12.10.2.10.12.', drum: 'k.h.s.h.k.k.s.hh',
+    lead: [[69, 0, 72, 76, 0, 74, 72, 0], [69, 0, 72, 77, 0, 76, 72, 0], [67, 0, 72, 76, 0, 79, 76, 0], [71, 0, 74, 79, 0, 77, 74, 71]] },
+  boss:  { bpm: 148, voice: 'sawtooth', chords: [[48, 3, 7], [44, 4, 7], [41, 3, 7], [43, 4, 7]], bass: 'xxxoxxxoxxxoxxxo', arp: '0..1..2.0..1..2.', drum: 'k.hhs.hkk.hhs.hh',
+    lead: [[72, 72, 0, 75, 0, 74, 72, 0], [72, 72, 0, 75, 0, 77, 75, 0], [72, 72, 0, 77, 0, 75, 74, 0], [71, 0, 74, 0, 77, 0, 74, 71]] },
+};
+let song = '', beat = 0, beatAt = 0, band = null, tuneOff = store.get('music') === '0';
+function tune(ahead = .25) {   // ყოველ კადრზე: რამდენიმე ნოტს წინასწარ ვგეგმავთ
+  if (!ac || muted || tuneOff || G.mode === 'end') { if (song && band) band.gain.setTargetAtTime(0, ac.currentTime, .08); song = ''; return; }
+  const run = ['play', 'level', 'pause'].includes(G.mode), want = !run ? 'menu' : E.some(e => e.boss) ? 'boss' : 'stage', now = ac.currentTime;
+  if (!band || band.context !== ac) { band = ac.createGain(); band.gain.value = 0; band.connect(out); }
+  if (want !== song) { song = want; beat = 0; beatAt = now + .05; }
+  band.gain.setTargetAtTime(run && G.mode !== 'play' ? .35 : 1, now, .12);
+  const s = TUNE[song], d = 15 / s.bpm;
+  if (beatAt < now - .2) beatAt = now + .05;   // ჩანართი უკანა პლანზე იყო
+  while (beatAt < now + ahead) { strum(s, beat++, beatAt, d); beatAt += d; }
+}
+function strum(s, b, n, d) {
+  const bar = b >> 4, i = b & 15, [root, ...up] = s.chords[bar % s.chords.length], hz = m => 440 * Math.pow(2, (m - 69) / 12);
+  const note = (m, len, vol, type) => tone(n, hz(m), hz(m), len, vol, type, band);
+  if (s.bass[i] !== '.') note(root + (s.bass[i] === '5' ? 7 : s.bass[i] === 'o' ? 12 : 0), d * 2.4, .15, 'triangle');
+  if (s.arp[i] !== '.') note(root + 24 + [0, ...up][+s.arp[i]], d * 1.7, .018, 'square');
+  const m = i & 1 ? 0 : s.lead[bar % s.lead.length][i / 2];
+  if (m && (bar >> 2) % 3 < 2) note(m, d * 3.4, s.voice === 'sawtooth' ? .035 : .075, s.voice);   // ყოველ მესამე წრეზე მელოდია ისვენებს
+  if (s.drum[i] === 'k') tone(n, 150, 48, .13, .26, 'sine', band); else if (s.drum[i] === 's') hiss(n, .1, .1, 5200, 1400, band); else if (s.drum[i] === 'h') hiss(n, .03, .04, 9000, 6000, band);
+}
 
 /* ═════════ ნახატები (ერთეული = სხეულის რადიუსი, სინათლე მარცხნიდან ზემოდან) ═════════ */
 const INK = '#2a1220';
@@ -1167,18 +1465,57 @@ const hatShape = c => {
   c.beginPath(); c.moveTo(-1.08, -.36); c.bezierCurveTo(-1.08, -1.06, -.56, -1.42, 0, -1.42); c.bezierCurveTo(.56, -1.42, 1.08, -1.06, 1.08, -.36);
   c.bezierCurveTo(.7, -.16, -.7, -.16, -1.08, -.36); c.closePath();
 };
-function drawHero(c, o) {   // o: t დრო, run 0..1, face ±1, s ზომა, ouch
-  const lw = o.lw ?? .15, t = o.t, run = o.run, f = sin(t * 15) * run;
-  c.save(); c.scale(o.face, 1); c.lineJoin = c.lineCap = 'round';
-  // მოსასხამი
+const cape = (body, dark) => (c, lw, t, run) => {
   const w1 = sin(t * 8) * .1, w2 = sin(t * 8 + 1.3) * .16, L = .75 + run * .8;
-  const cape = c => { c.beginPath(); c.moveTo(.2, -.3); c.quadraticCurveTo(-.7, -.5 + w1, -.7 - L * .75, -.06 + w1 - run * .2);
+  const s = c => { c.beginPath(); c.moveTo(.2, -.3); c.quadraticCurveTo(-.7, -.5 + w1, -.7 - L * .75, -.06 + w1 - run * .2);
     c.quadraticCurveTo(-.55 - L * .5, .3 + w2, -.72 - L * .62, .74 + w2 - run * .32); c.quadraticCurveTo(-.7, .86, .1, .62); c.closePath(); };
-  cape(c); fill(c, '#ff8b2e'); c.save(); cape(c); c.clip(); ell(c, -.75 - L * .3, .78 + w2 * .6, .95, .4, -.15); fill(c, '#e2660f'); c.restore(); cape(c); line(c, lw);
+  s(c); fill(c, body); c.save(); s(c); c.clip(); ell(c, -.75 - L * .3, .78 + w2 * .6, .95, .4, -.15); fill(c, dark); c.restore(); s(c); line(c, lw);
+};
+const toadShape = c => { c.beginPath(); c.moveTo(-1.42, -.34); c.bezierCurveTo(-1.5, -1.12, -.7, -1.62, 0, -1.62); c.bezierCurveTo(.7, -1.62, 1.5, -1.12, 1.42, -.34); c.bezierCurveTo(1, -.08, -1, -.08, -1.42, -.34); c.closePath(); };
+const horns = (c, lw, t, tip, y) => { for (const [x, d] of [[-.18, -.3], [.4, .22]]) { const w = sin(t * 5 + x) * .06; c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x + d * .2, y - .4, x + d + w, y - .66); line(c, lw * 1.9); line(c, lw * .7, tip); ell(c, x + d + w, y - .7, .15); fill(c, tip); line(c, lw * .8); } };
+/* გმირების გარეგნობა: back ზურგზე, hat თავზე */
+const LOOK = {
+  acorn: { body: '#ffd23f', dark: '#f3a21b', foot: '#ef8d1d', cheek: '#ff9a4a', back: cape('#ff8b2e', '#e2660f'),
+    hat(c, lw) {
+      c.beginPath(); c.moveTo(0, -1.38); c.quadraticCurveTo(.02, -1.62, .2, -1.74); line(c, lw * 2.3); line(c, lw * .9, '#9a5f2c');
+      form(c, hatShape, '#d08c4a', '#a7662f', 0, -.22, -.7, 1.05, .8);
+      c.save(); hatShape(c); c.clip(); c.beginPath();
+      for (let i = -4; i < 6; i++) { c.moveTo(i * .36 - .5, -1.5); c.quadraticCurveTo(i * .36, -.9, i * .36 + .2, -.1); c.moveTo(i * .36 + .5, -1.5); c.quadraticCurveTo(i * .36, -.9, i * .36 - .2, -.1); }
+      line(c, .045, 'rgba(94,48,24,.55)'); c.restore();
+      ell(c, -.5, -.98, .2, .1, -.6); fill(c, '#f0bd80'); hatShape(c); line(c, lw);
+    } },
+  mushroom: { body: '#fff0da', dark: '#e2c39c', foot: '#d9a878', cheek: '#ffab8f', back: cape('#7d5bd0', '#573aa6'),
+    hat(c, lw) {
+      form(c, toadShape, '#f2513f', '#bd2c34', 0, -.3, -.86, 1.36, .92); c.save(); toadShape(c); c.clip();
+      for (const [x, y, r] of [[-.72, -.82, .27], [.12, -1.2, .3], [.86, -.7, .25], [-.02, -.42, .17], [-1.3, -.4, .2]]) { ell(c, x, y, r, r * .86); fill(c, '#fff3dc'); }
+      c.restore(); toadShape(c); line(c, lw);
+    } },
+  snail: { body: '#c9e58f', dark: '#93bf5c', foot: '#86ae52', cheek: '#ffa98a',
+    back(c, lw, t, run) {
+      c.save(); c.translate(-.86, -.12 + sin(t * 9) * .03 * run); const s = c => ell(c, 0, 0, .98, .94);
+      form(c, s, '#ec9a5e', '#b9603c', lw, -.22, -.24, .94, .9); c.beginPath(); for (let i = 0; i <= 44; i++) { const a = i / 44 * TAU * 1.7 + 2.4, r = .74 * (1 - i / 50); c.lineTo(cos(a) * r, sin(a) * r * .96); } line(c, lw * .95, '#7d3a26'); ell(c, -.42, -.52, .2, .1, -.7); fill(c, '#ffd3a6'); c.restore();
+    },
+    hat(c, lw, t) { horns(c, lw, t, '#c9e58f', -.84); } },
+  ladybug: { body: '#ffdcae', dark: '#eab27c', foot: '#4d2c40', cheek: '#ff9f86',
+    back(c, lw, t, run, up) {
+      for (const s of [1, -1]) {
+        c.save(); c.translate(-.35, -.1); c.rotate(up ? -.5 + s * .34 + sin(t * 46) * .3 : -.12 + s * .07); const w = c => { c.beginPath(); c.moveTo(.3, -.5); c.bezierCurveTo(-.6, -1.1, -1.7, -.7, -1.6, .2); c.bezierCurveTo(-1.5, .9, -.4, .9, .3, .5); c.closePath(); };
+        form(c, w, '#f2453d', '#b8262f', lw, -.5, -.3, 1.3, .86); for (const [x, y, r] of [[-.5, -.36, .19], [-1.12, -.1, .2], [-.62, .4, .18]]) { ell(c, x, y, r); fill(c, INK); } c.restore();
+      }
+    },
+    hat(c, lw, t) {
+      horns(c, lw, t, '#f2453d', -1.02); const s = c => { c.beginPath(); c.moveTo(-1.03, -.2); c.bezierCurveTo(-1.02, -.9, -.56, -1.16, 0, -1.16); c.bezierCurveTo(.56, -1.16, 1.02, -.9, 1.03, -.2); c.quadraticCurveTo(.5, -.52, 0, -.5); c.quadraticCurveTo(-.5, -.52, -1.03, -.2); c.closePath(); };
+      form(c, s, '#4d2c40', '#331a2c', lw, -.2, -.6, 1, .6); ell(c, -.48, -.84, .2, .09, -.6); fill(c, '#7d5570');
+    } },
+};
+function drawHero(c, o) {   // o: t დრო, run 0..1, face ±1, s ზომა, ouch, who რომელი გმირი, up დაფრინავს
+  const lw = o.lw ?? .15, t = o.t, run = o.run, f = sin(t * 15) * run, k = LOOK[o.who || hero()];
+  c.save(); c.scale(o.face, 1); c.lineJoin = c.lineCap = 'round';
+  k.back(c, lw, t, run, o.up);
   // ფეხები
-  for (const [x, p] of [[-.38, f], [.38, -f]]) { ell(c, x + p * .12, .95 - max(0, p) * .24, .29, .19); fill(c, '#ef8d1d'); line(c, lw * .9); }
+  for (const [x, p] of [[-.38, f], [.38, -f]]) { ell(c, x + p * .12, .95 - max(0, p) * .24, .29, .19); fill(c, k.foot); line(c, lw * .9); }
   c.translate(0, -abs(f) * .07);
-  form(c, heroShape, '#ffd23f', '#f3a21b', lw, -.2, -.2, 1.08, 1.04);
+  form(c, heroShape, k.body, k.dark, lw, -.2, -.2, 1.08, 1.04);
   // სახე
   const big = o.s >= BAL.size.big;
   for (const x of [.08, .62]) {
@@ -1186,22 +1523,14 @@ function drawHero(c, o) {   // o: t დრო, run 0..1, face ±1, s ზომ�
     if (o.blink) { c.beginPath(); c.moveTo(x - .13, .14); c.lineTo(x + .13, .14); line(c, lw * .9); continue; }
     ell(c, x, .13, .13, .2); fill(c, INK); ell(c, x + .04, .05, .05, .065); fill(c, '#fff');
   }
-  for (const x of [-.16, .84]) { ell(c, x, .42, .13, .075); fill(c, '#ff9a4a'); }
+  for (const x of [-.16, .84]) { ell(c, x, .42, .13, .075); fill(c, k.cheek); }
   if (o.ouch) { ell(c, .36, .52, .1, .12); fill(c, INK); }
   else if (big) { const m = c => { c.beginPath(); c.moveTo(.08, .42); c.lineTo(.66, .38); c.quadraticCurveTo(.6, .78, .34, .76); c.quadraticCurveTo(.14, .74, .08, .42); c.closePath(); }; m(c); fill(c, '#7a1f2e'); c.save(); m(c); c.clip(); c.fillStyle = '#fff'; c.fillRect(0, .34, .8, .15); c.restore(); m(c); line(c, lw * .7); }
   else { c.beginPath(); c.moveTo(.22, .44); c.quadraticCurveTo(.37, .58, .52, .43); line(c, lw * .75); }
-  // რკოს ქუდი
-  c.beginPath(); c.moveTo(0, -1.38); c.quadraticCurveTo(.02, -1.62, .2, -1.74); line(c, lw * 2.3); line(c, lw * .9, '#9a5f2c');
-  form(c, hatShape, '#d08c4a', '#a7662f', 0, -.22, -.7, 1.05, .8);
-  c.save(); hatShape(c); c.clip(); c.beginPath();
-  for (let i = -4; i < 6; i++) { c.moveTo(i * .36 - .5, -1.5); c.quadraticCurveTo(i * .36, -.9, i * .36 + .2, -.1); c.moveTo(i * .36 + .5, -1.5); c.quadraticCurveTo(i * .36, -.9, i * .36 - .2, -.1); }
-  line(c, .045, 'rgba(94,48,24,.55)'); c.restore();
-  ell(c, -.5, -.98, .2, .1, -.6); fill(c, '#f0bd80');
-  hatShape(c); line(c, lw);
+  k.hat(c, lw, t);
   if (big && !o.ouch) { c.beginPath(); c.moveTo(-.12, -.2); c.lineTo(.24, -.06); c.moveTo(.86, -.2); c.lineTo(.5, -.06); line(c, lw * .95); }
   c.restore();
 }
-
 function drawCrown(c, lw) {
   const s = c => poly(c, [[-.46, -.86], [-.56, -1.3], [-.26, -1.08], [.05, -1.4], [.36, -1.08], [.66, -1.3], [.56, -.86]]);
   s(c); fill(c, '#ffd23f'); c.save(); s(c); c.clip(); c.fillStyle = '#f3a21b'; c.fillRect(.12, -1.5, .7, .8); c.restore(); s(c); line(c, lw);
@@ -1239,6 +1568,59 @@ function drawGem(c, lw) {
 }
 function drawSeed(c, r) { ell(c, 0, 0, r * 1.35, r * .85); fill(c, '#fff3b0'); ell(c, r * .3, r * .24, r * .85, r * .4); fill(c, '#ffc02e'); ell(c, 0, 0, r * 1.35, r * .85); line(c, 2.1); }
 
+/* ძალების ნახატები */
+const blobs = (c, col, list) => { for (const [x, y, r] of list) { ell(c, x, y, r); fill(c, col); } };
+const BALL = {   // სხვა გმირების გორგალი: [ფერი, ჩრდილი, ნახატი]
+  mushroom: ['#fff0da', '#e2c39c', (c, lw) => {
+    const s = c => { c.beginPath(); c.moveTo(-1.2, -1.2); c.lineTo(1.2, -1.2); c.lineTo(1.2, .02); c.quadraticCurveTo(0, .3, -1.2, .02); c.closePath(); };
+    s(c); fill(c, '#f2513f'); c.save(); s(c); c.clip(); blobs(c, '#fff3dc', [[-.56, -.3, .24], [.1, -.62, .27], [.68, -.16, .22], [.04, .06, .13]]); c.restore(); s(c); line(c, lw);
+  }, true],
+  snail: ['#ec9a5e', '#b9603c', (c, lw) => { c.beginPath(); for (let i = 0; i <= 44; i++) { const a = i / 44 * TAU * 1.7 + 2.4, r = .76 * (1 - i / 50); c.lineTo(cos(a) * r, sin(a) * r); } line(c, lw * 1.1, '#7d3a26'); ell(c, -.46, -.6, .2, .1, -.7); fill(c, '#ffd3a6'); }],
+  ladybug: ['#f2453d', '#b8262f', (c, lw) => {
+    c.beginPath(); c.moveTo(0, -1); c.lineTo(0, 1); line(c, lw * .9); blobs(c, INK, [[-.5, -.12, .2], [.5, -.12, .2], [-.42, .5, .18], [.42, .5, .18]]);
+    c.beginPath(); c.moveTo(-1.2, -1.2); c.lineTo(1.2, -1.2); c.lineTo(1.2, -.62); c.quadraticCurveTo(0, -.36, -1.2, -.62); c.closePath(); fill(c, '#4d2c40'); line(c, lw);
+  }],
+};
+function drawBall(c, lw, spin, who) {   // გმირი გორგლად: ქუდი ზემოდან, სახე ქვემოდან
+  c.save(); c.rotate(spin); c.lineJoin = c.lineCap = 'round';
+  const q = BALL[who];
+  if (q) {
+    ell(c, 0, 0, 1); fill(c, q[0]); c.save(); ell(c, 0, 0, 1); c.clip(); ell(c, -.2, -.25, 1.05); c.rect(2, -2, -4, 4); c.fillStyle = q[1]; c.fill('evenodd'); q[2](c, lw); c.restore();
+    if (q[3]) for (const x of [-.32, .32]) { c.beginPath(); c.moveTo(x - .16, .56); c.quadraticCurveTo(x, .4, x + .16, .56); line(c, lw * .85); }
+    ell(c, 0, 0, 1); line(c, lw); c.restore(); return;
+  }
+  ell(c, 0, 0, 1); fill(c, '#ffd23f'); c.save(); ell(c, 0, 0, 1); c.clip(); ell(c, -.2, -.25, 1.05); c.rect(2, -2, -4, 4); c.fillStyle = '#f3a21b'; c.fill('evenodd');
+  c.beginPath(); c.moveTo(-1.2, -1.2); c.lineTo(1.2, -1.2); c.lineTo(1.2, .02); c.quadraticCurveTo(0, .3, -1.2, .02); c.closePath(); fill(c, '#d08c4a');
+  c.beginPath(); for (let i = -3; i < 5; i++) { c.moveTo(i * .36 - .4, -1.1); c.quadraticCurveTo(i * .36, -.5, i * .36 + .2, .3); c.moveTo(i * .36 + .4, -1.1); c.quadraticCurveTo(i * .36, -.5, i * .36 - .2, .3); } line(c, .05, 'rgba(94,48,24,.55)');
+  c.beginPath(); c.moveTo(1.2, .02); c.quadraticCurveTo(0, .3, -1.2, .02); line(c, lw); c.restore();
+  for (const x of [-.32, .32]) { c.beginPath(); c.moveTo(x - .16, .52); c.quadraticCurveTo(x, .36, x + .16, .52); line(c, lw * .85); }
+  ell(c, 0, 0, 1); line(c, lw); c.beginPath(); c.moveTo(0, -1); c.quadraticCurveTo(.02, -1.2, .16, -1.3); line(c, lw * 2); line(c, lw * .8, '#9a5f2c');
+  c.restore();
+}
+function drawBee(c, up) {   // ერთეული: px, სხეული დაახლოებით 20px
+  for (const s of [-1, 1]) { ell(c, s * 3 - 1, -8 - (up ? 2 : -2), 5, up ? 7 : 4.5, s * .5); fill(c, 'rgba(255,255,255,.92)'); line(c, 1.8); }
+  poly(c, [[-9, -1.5], [-14, .5], [-9, 2.5]]); fill(c, INK);
+  ell(c, 0, 0, 10, 7.4); fill(c, '#ffc92e'); c.save(); ell(c, 0, 0, 10, 7.4); c.clip(); c.fillStyle = INK; c.fillRect(-6.5, -9, 3.4, 18); c.fillRect(-.6, -9, 3.4, 18); c.restore();
+  ell(c, 0, 0, 10, 7.4); line(c, 2); ell(c, 6.2, -1, 1.5, 2); fill(c, INK);
+}
+function drawFlake(c, r) {
+  for (const [w, col] of [[.3, INK], [.15, '#c9efff']]) { c.beginPath(); for (let i = 0; i < 6; i++) { const a = i / 6 * TAU + PI / 2, x = cos(a), y = sin(a); c.moveTo(0, 0); c.lineTo(x * r, y * r); for (const s of [-.75, .75]) { c.moveTo(x * r * .56, y * r * .56); c.lineTo(x * r * .56 + cos(a + s) * r * .33, y * r * .56 + sin(a + s) * r * .33); } } line(c, r * w, col); }
+}
+function drawIce(c) {   // ყინულის ნაჭერი მტრის გარშემო, რადიუსი 1
+  const s = [[-.72, -1.02], [.2, -1.22], [.98, -.78], [1.2, .2], [.86, 1.02], [-.5, 1.1], [-1.16, .5], [-1.14, -.4]];
+  poly(c, s); fill(c, 'rgba(176,228,255,.55)'); poly(c, [[-.72, -1.02], [.2, -1.22], [-.3, -.2], [-1.14, -.4]]); fill(c, 'rgba(255,255,255,.55)'); poly(c, [[1.2, .2], [.86, 1.02], [-.5, 1.1], [.4, .5]]); fill(c, 'rgba(96,172,226,.45)'); poly(c, s); line(c, .11, '#eafaff');
+}
+function drawWind(c, r, t) {   // ერთეული: px; ძირი (0,0)-შია
+  c.lineCap = 'round';
+  for (let i = 0; i < 7; i++) {
+    const k = i / 6, w = r * (.1 + .4 * Math.pow(k, 1.2)), x = sin(t * 5 + i * .7) * r * .05, y = -r * k * .86;
+    ell(c, x, y, w, w * .34); fill(c, `rgba(226,246,240,${.3 + .05 * i})`);
+    c.beginPath(); c.ellipse(x, y, w, w * .34, 0, t * 9 + i, t * 9 + i + 3.4); line(c, max(2.4, r * .03), '#f6fffb');
+    c.beginPath(); c.ellipse(x, y, w * .98, w * .33, 0, t * 9 + i + 3.7, t * 9 + i + 5.2); line(c, max(1.6, r * .02), '#8fb9b4');
+  }
+  for (let i = 0; i < 5; i++) { const a = t * (5 + i * .4) + i * 1.3, k = .25 + i * .16, w = r * (.16 + .42 * k); c.save(); c.translate(cos(a) * w, -r * k * .8 + sin(a) * w * .34); c.rotate(a * 2); ell(c, 0, 0, r * .065, r * .034); fill(c, i % 2 ? '#7fae5c' : '#e09a3e'); line(c, 1.8); c.restore(); }
+}
+
 /* ნივთები მიწაზე: დიდი ღილი, ასანთი, სკრეპი. მათ ფონზე ჩანს, რამდენად პატარაა გმირი */
 const DECOR = [
   [70, c => { for (let i = 0; i < 12; i++) { const a = i / 12 * TAU; ell(c, cos(a) * 20, sin(a) * 20, 13, 6.4, a); fill(c, i % 2 ? '#cfb2aa' : '#b99a95'); } ell(c, 0, 0, 10.5); fill(c, '#a8733a'); ell(c, -2, -2, 7); fill(c, '#c08f4d'); }],
@@ -1255,25 +1637,38 @@ const ICON = {
   blade: c => { for (const a of [-.62, .62]) { c.save(); c.rotate(a); c.translate(0, 8); c.scale(2.5, 2.5); drawSword(c); c.restore(); } },
   rapid: c => { for (const [x, y, k] of [[-20, 17, 1.5], [1, 0, 1.9], [23, -19, 2.3]]) { c.save(); c.translate(x, y); c.rotate(-.7); c.scale(k, k); drawSeed(c, 5.4); c.restore(); } },
   fire: c => { c.translate(-2, 32); c.scale(2.7, 2.7); drawFlame(c); },
-  blast: c => { const star = (n, a, b, col) => { c.beginPath(); for (let i = 0; i < n * 2; i++) { const t = i / n * PI, r = i % 2 ? b : a; c.lineTo(sin(t) * r, -cos(t) * r); } c.closePath(); fill(c, col); }; star(10, 40, 25, '#ff8b2e'); line(c, 4); star(10, 27, 17, '#ffd23f'); ell(c, 0, 0, 9); fill(c, '#fff'); },
+  might: c => { c.rotate(-.5); c.beginPath(); c.roundRect(-30, -5, 60, 10, 4); fill(c, '#d9c8d6'); line(c, 4); for (const s of [-1, 1]) { c.beginPath(); c.roundRect(s * 22 - 7, -21, 14, 42, 5); fill(c, '#ff8b2e'); line(c, 4); c.beginPath(); c.roundRect(s * 35 - 5.5, -14, 11, 28, 4.500); fill(c, '#ffd23f'); line(c, 4); } },
+  roll: c => { c.lineCap = 'round'; c.beginPath(); for (const [x, y, w] of [[-43, -14, 13], [-47, 4, 13], [-41, 22, 11]]) { c.moveTo(x, y); c.lineTo(x + w, y); } line(c, 10); line(c, 4.5, '#fff3dc'); c.translate(11, 2); c.scale(31, 31); drawBall(c, .13, .45); },
+  frost: c => drawFlake(c, 41),
+  bees: c => { c.lineJoin = c.lineCap = 'round'; for (const [x, y, k] of [[-17, -13, 1.65], [14, 14, 2.3]]) { c.save(); c.translate(x, y); c.scale(k, k); drawBee(c, k > 2); c.restore(); } },
+  bolt: c => { poly(c, [[8, -44], [-24, 6], [-3, 6], [-10, 44], [25, -10], [4, -10], [16, -44]]); fill(c, '#ffe14d'); c.save(); c.clip(); poly(c, [[16, -44], [4, -10], [25, -10], [-10, 44], [-3, 14], [8, -2], [-8, -2]]); fill(c, '#ffb02e'); c.restore(); poly(c, [[8, -44], [-24, 6], [-3, 6], [-10, 44], [25, -10], [4, -10], [16, -44]]); line(c, 5); },
+  wind: c => { c.translate(0, 38); drawWind(c, 86, .6); },
   magnet: c => { const m = c => { c.beginPath(); c.moveTo(-29, 26); c.lineTo(-29, -4); c.arc(0, -4, 29, PI, 0); c.lineTo(29, 26); c.lineTo(12, 26); c.lineTo(12, -4); c.arc(0, -4, 12, 0, PI, true); c.lineTo(-12, 26); c.closePath(); }; m(c); fill(c, '#ff8b2e'); c.save(); m(c); c.clip(); c.fillStyle = '#fff3dc'; c.fillRect(-40, 12, 80, 20); c.restore(); m(c); line(c, 4); },
+  acorn: c => { c.translate(3, 7); c.scale(25, 25); drawHero(c, { t: 0, run: .15, face: 1, s: .3, lw: .15, who: 'acorn' }); },
+  mushroom: c => { c.translate(2, 10); c.scale(25, 25); drawHero(c, { t: 0, run: .1, face: 1, s: .3, lw: .15, who: 'mushroom' }); },
+  snail: c => { c.translate(9, 9); c.scale(25, 25); drawHero(c, { t: 0, run: 0, face: 1, s: .3, lw: .15, who: 'snail' }); },
+  ladybug: c => { c.translate(11, 11); c.scale(24, 24); drawHero(c, { t: 0, run: 0, face: 1, s: .3, lw: .155, who: 'ladybug' }); },
+  daily: c => { c.beginPath(); c.roundRect(-34, -30, 68, 66, 11); fill(c, '#fff'); c.save(); c.clip(); c.fillStyle = '#ff5a4e'; c.fillRect(-40, -34, 80, 24); c.fillStyle = '#eadfd6'; c.fillRect(-40, 27, 80, 12); c.restore(); c.beginPath(); c.roundRect(-34, -30, 68, 66, 11); line(c, 5); c.lineCap = 'round'; for (const x of [-16, 16]) { c.beginPath(); c.moveTo(x, -39); c.lineTo(x, -24); line(c, 9); line(c, 3.5, '#fff3dc'); } c.beginPath(); for (let i = 0; i < 10; i++) { const a = i / 10 * TAU - PI / 2, r = i % 2 ? 8 : 17.500; c.lineTo(cos(a) * r, 11 + sin(a) * r); } c.closePath(); c.lineJoin = 'round'; fill(c, '#ffd23f'); line(c, 4); },
+  endless: c => { c.lineCap = 'round'; const p = c => { c.beginPath(); c.moveTo(0, 0); c.bezierCurveTo(14, -24, 40, -24, 40, 0); c.bezierCurveTo(40, 24, 14, 24, 0, 0); c.bezierCurveTo(-14, -24, -40, -24, -40, 0); c.bezierCurveTo(-40, 24, -14, 24, 0, 0); }; p(c); line(c, 23); line(c, 13, '#4aa3f5'); c.beginPath(); c.moveTo(-33, -6); c.quadraticCurveTo(-28, -14, -18, -12); c.moveTo(16, -12); c.quadraticCurveTo(26, -15, 32, -8); line(c, 4, '#c9e8ff'); },
   speed: c => { c.scale(1.05, 1.05); for (const [x, col] of [[-19, '#ff8b2e'], [13, '#ffd23f']]) { poly(c, [[x - 17, -32], [x - 1, -32], [x + 22, 0], [x - 1, 32], [x - 17, 32], [x + 5, 0]]); fill(c, col); line(c, 4); } },
   heart: c => { c.scale(32, 32); drawHeart(c, .13); },
   gem: c => { c.scale(34, 34); drawGem(c, .13); },
   drag: c => { ell(c, 0, 0, 40); fill(c, 'rgba(255,243,220,.22)'); line(c, 4, '#fff3dc'); ell(c, 14, -14, 19); fill(c, '#fff3dc'); line(c, 4); },
 };
-function icon(el, name) { const c = el.getContext('2d'), k = min(el.width, el.height) / 104; c.setTransform(k, 0, 0, k, el.width / 2, el.height / 2); c.lineJoin = c.lineCap = 'round'; ICON[name](c); }
+for (const [k, m] of Object.entries(MERGE)) ICON[k] = c => { for (const [n, x, y] of [[m.of[0], -15, -17], [m.of[1], 16, 17]]) { c.save(); c.translate(x, y); c.scale(.66, .66); ICON[n](c); c.restore(); } };
+function icon(el, name) { const c = el.getContext('2d', CPU), k = min(el.width, el.height) / 104; c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, el.width, el.height); c.setTransform(k, 0, 0, k, el.width / 2, el.height / 2); c.lineJoin = c.lineCap = 'round'; ICON[name](c); }
 
 /* ═════════ წინასწარ დახატული სპრაიტები ═════════ */
 let SP = {}, sprK = 0;
+const CPU = { willReadFrequently: true };   // სპრაიტი ჩვეულებრივ მეხსიერებაში რჩება: ტელეფონმა ვიდეომეხსიერება რომ გაასუფთაოს, არ გაქრება
 const bitmap = c => {   // მზა bitmap ტელეფონზე უფრო სწრაფად იხატება, ვიდრე canvas
-  try { const o = new OffscreenCanvas(c.width, c.height); o.getContext('2d').drawImage(c, 0, 0); return o.transferToImageBitmap(); } catch { return c; }
+  try { const o = new OffscreenCanvas(c.width, c.height); o.getContext('2d', CPU).drawImage(c, 0, 0); return o.transferToImageBitmap(); } catch { return c; }
 };
 function make(size, fn, flash, h = size) {   // წერტილი (0,0) სპრაიტის ცენტრშია
   const c = document.createElement('canvas'); c.width = Math.ceil(size * sprK); c.height = Math.ceil(h * sprK);
-  const x = c.getContext('2d'); x.setTransform(sprK, 0, 0, sprK, c.width / 2, c.height / 2); x.lineJoin = x.lineCap = 'round'; fn(x);
+  const x = c.getContext('2d', CPU); x.setTransform(sprK, 0, 0, sprK, c.width / 2, c.height / 2); x.lineJoin = x.lineCap = 'round'; fn(x);
   const s = { c, w: c.width / sprK, h: c.height / sprK };
-  if (flash) { const f = document.createElement('canvas'); f.width = c.width; f.height = c.height; const y = f.getContext('2d'); y.drawImage(c, 0, 0); y.globalCompositeOperation = 'source-in'; y.fillStyle = '#fff'; y.fillRect(0, 0, f.width, f.height); s.f = bitmap(f); }
+  if (flash) { const f = document.createElement('canvas'); f.width = c.width; f.height = c.height; const y = f.getContext('2d', CPU); y.drawImage(c, 0, 0); y.globalCompositeOperation = 'source-in'; y.fillStyle = '#fff'; y.fillRect(0, 0, f.width, f.height); s.f = bitmap(f); }
   s.c = bitmap(c);
   return s;
 }
@@ -1294,6 +1689,8 @@ function buildSprites(k) {
     seed: make(22, c => drawSeed(c, 5)),
     sword: make(46, drawSword),
     flame: make(56, drawFlame),
+    bee: [0, 1].map(i => make(38, c => drawBee(c, i))),
+    ice: make(52, sc(20, drawIce)),
     shadow: make(44, c => { ell(c, 0, 0, 20, 8); fill(c, 'rgba(38,12,24,.38)'); }),
     decor: DECOR.map(([s, fn]) => make(s, c => {
       c.save(); c.translate(2.5, 3.5); fn(c); c.restore();   // ჯერ ჩრდილი, შემდეგ თავად ნივთი
@@ -1388,9 +1785,19 @@ function render(real) {
   // ცეცხლი
   for (const f of F) { if (!inside(f.x, f.y, 30)) continue; const k = min(1, f.l * 3, (f.l0 - f.l) * 8) * (1 + .13 * sin(clock * 15 + f.ph)); put(SP.flame, f.x, f.y + 6, 1.05 * k, k * (1.1 + .12 * sin(clock * 21 + f.ph))); }
 
-  // რამდენ მტერს მოწვდება აფეთქება
-  if (h.s >= BAL.size.min && G.mode !== 'end') {
-    world(); ell(g, h.x, h.y, blastR(h.s)); g.setLineDash([9, 9]); g.lineDashOffset = -clock * 14; line(g, 2, 'rgba(255,226,140,.5)'); g.setLineDash([]);
+  // გაყინული მიწა
+  for (const c of C) if (c.kind === 'frost') { world(); g.globalAlpha = min(1, (c.life - c.t) * 2.5); ell(g, c.x, c.y, c.ring); fill(g, 'rgba(196,236,255,.3)'); line(g, 3, 'rgba(236,250,255,.75)'); g.globalAlpha = 1; }
+
+  for (const c of C) if (c.kind === 'spores') {
+    world(); g.globalAlpha = min(1, c.t * 5, (c.life - c.t) * 2);
+    for (let i = 0; i < 8; i++) { const a = i / 8 * TAU + c.t * .5, r = c.r * (.44 + .05 * sin(clock * 3 + i * 2)); ell(g, c.x + cos(a) * c.r * .56, c.y + sin(a) * c.r * .56, r); fill(g, i % 2 ? 'rgba(168,112,222,.22)' : 'rgba(206,150,240,.2)'); }
+    for (let i = 0; i < 12; i++) { const a = i * 2.4 + c.t, r = c.r * (.2 + .75 * hash(i, 41)); ell(g, c.x + cos(a) * r, c.y + sin(a) * r - (clock * 14 + i * 9) % 18, 2.4 + hash(i, 42) * 2.4); fill(g, '#e3bdf7'); }
+    g.globalAlpha = 1;
+  }
+
+  // სადამდე მიწვდება ძალა
+  if (h.s >= BAL.size.min && G.mode !== 'end' && reach(1)) {
+    world(); ell(g, h.x, h.y, reach(h.s)); g.setLineDash([9, 9]); g.lineDashOffset = -clock * 14; line(g, 2, 'rgba(255,226,140,.5)'); g.setLineDash([]);
   }
 
   // XP
@@ -1408,8 +1815,8 @@ function render(real) {
 
   // ჩრდილები, შემდეგ სხეულები ზემოდან ქვემოთ
   for (const e of E) if (inside(e.x, e.y, 80)) { const k = e.r / 17 * (e.born > 0 ? 1 - e.born / e.born0 : 1) * (1 - e.z / 260); put(SP.shadow, e.x + e.r * .1, e.y + e.r * .84, k); }
-  const vr = lerp(BAL.hero.r[0], BAL.hero.r[1], h.vs);
-  put(SP.shadow, h.x + vr * .12, h.y + vr * .98, vr / 18);
+  const vr = h.roll > 0 ? h.ball.r : lerp(BAL.hero.r[0], BAL.hero.r[1], h.vs);
+  put(SP.shadow, h.x + vr * .12, h.y + vr * .98, vr / 18 * (h.fly > 0 ? .7 : 1));
   E.sort((a, b) => a.y + a.r - b.y - b.r);
   const later = [[h.y + vr, () => heroNow(vr)]];   // გმირი და გვირილა მტრებს შორის სწორ სიღრმეზე იხატება
   if (G.st.goal === 'defend') { put(SP.shadow, 2, 7, 1.5); later.push([8, () => { world(); drawDaisy(g, max(0, G.petals), clock); }]); }
@@ -1420,13 +1827,21 @@ function render(real) {
   }
   for (const [, fn] of later) fn();
 
-  if (U.blade && G.mode !== 'end') for (let i = 0, m = U.blade + 1, R = bladeR(); i < m; i++) { const a = G.t * 2.9 + i / m * TAU; put(SP.sword, h.x + cos(a) * R, h.y + sin(a) * R, 1 + .5 * h.vs, 1 + .5 * h.vs, a + PI / 2 + .35); }
+  if (U.blade && G.mode !== 'end') for (let i = 0, m = U.blade + 1, R = bladeR(); i < m; i++) { const a = G.t * 2.9 + i / m * TAU; if (U.blaze) put(SP.flame, h.x + cos(a) * R, h.y + sin(a) * R + 9, 1.25 + .4 * h.vs, 1.35 + .4 * h.vs + .15 * sin(clock * 20 + i)); put(SP.sword, h.x + cos(a) * R, h.y + sin(a) * R, 1 + .5 * h.vs, 1 + .5 * h.vs, a + PI / 2 + .35); }
   for (const s of S) put(SP.seed, s.x, s.y, s.r / 5, s.r / 5, s.a || .001);
 
-  // აფეთქების ტალღა
+  // ფუტკრები, ელვა, ქარბორბალა
+  for (const c of C) {
+    if (c.bees) for (const b of c.bees) { const s = c.life - c.t < .4 ? (c.life - c.t) / .4 : 1; put(SP.shadow, b.x, b.y + 20, .3 * s); put(SP.bee[clock * 26 + b.a * 3 & 1], b.x, b.y - 6, (b.vx < 0 ? -1 : 1) * s, s); }
+    if (c.arcs) { world(); for (const [w, col] of [[11, 'rgba(120,196,255,.5)'], [4.5, '#fffbe0']]) for (const q of c.arcs) { g.globalAlpha = min(1, q.l * 7); g.beginPath(); q.pts.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); line(g, w, col); } g.globalAlpha = 1; }
+    if (c.kind === 'wind') { const s = min(1, c.t * 5, (c.life - c.t) * 4); world(); ell(g, c.x, c.y, c.r * s); fill(g, 'rgba(226,246,240,.13)'); g.setLineDash([12, 10]); g.lineDashOffset = -clock * 90; line(g, 2.5, 'rgba(246,255,251,.55)'); g.setLineDash([]); g.save(); g.translate(c.x, c.y + c.r * .18); g.scale(s, s); drawWind(g, c.r, clock); g.restore(); }
+  }
+
+  // ტალღა: გამარჯვება ან ყინვა
   world();
   for (const w of W) {
     const k = clamp(w.r / w.R, .01, 1), a = w.r >= w.R ? w.end / .22 : 1;
+    if (w.ice) { ell(g, w.x, w.y, w.r); line(g, max(2, 14 * (1.1 - k)), `rgba(232,250,255,${.9 * a})`); continue; }
     ell(g, w.x, w.y, w.r); fill(g, `rgba(255,214,84,${.34 * (1 - k) + .1 * a})`); line(g, max(1, 16 * (1.15 - k)), `rgba(255,246,214,${.95 * a})`);
     if (w.r > 26) { ell(g, w.x, w.y, w.r * .86); line(g, max(1, 9 * (1.1 - k)), `rgba(255,150,40,${.8 * a})`); }
   }
@@ -1451,15 +1866,15 @@ function render(real) {
 function enemy(e) {
   const grow = e.born > 0 ? 1 - e.born / e.born0 : 1, hot = e.flash > 0;
   if (e.kind === 'slime') {
-    const q = sin(G.t * e.hz + e.ph), s = SP.slime[e.pal], sy = (1 + q * .12) * e.k * grow;
-    put(s, e.x, e.y + e.r * .88 - 11.44 * sy, e.face * e.k * (1 - q * .09) * (.5 + .5 * grow), sy, 0, hot ? s.f : s.c);
+    const q = e.ice > 0 ? 0 : sin(G.t * e.hz + e.ph), s = SP.slime[e.pal], sy = (1 + q * .12) * e.k * grow;
+    put(s, e.x, e.y + e.r * .88 - 11.44 * sy - e.z, e.face * e.k * (1 - q * .09) * (.5 + .5 * grow), sy, 0, hot ? s.f : s.c);
   } else if (e.kind === 'runner') {
     const s = SP.runner[e.st === 1 ? 0 : floor(clock * (e.st === 2 ? 26 : 14) + e.ph) & 3], back = e.st === 1 ? .86 : e.st === 2 ? 1.22 : 1;
     const j = e.st === 1 ? sin(clock * 60) * 1.1 : 0;
     if (e.st === 2) { g.globalAlpha = .3; for (const k of [12, 24]) put(s, e.x - e.ax * k, e.y - e.ay * k, e.face * back, 1 / back); g.globalAlpha = 1; }
-    put(s, e.x + j, e.y, e.face * back, 1 / back, 0, hot ? s.f : s.c);
+    put(s, e.x + j, e.y - e.z, e.face * back, 1 / back, 0, hot ? s.f : s.c);
   } else if (e.kind === 'shield') {
-    const b = sin(clock * 7 + e.ph) * 1.2;
+    const b = (e.ice > 0 ? 0 : sin(clock * 7 + e.ph) * 1.2) - e.z;
     put(SP.shield, e.x, e.y + b, e.face, 1, 0, hot ? SP.shield.f : SP.shield.c);
     if (e.shield) { const a = atan2(H.y - e.y, H.x - e.x), k = e.clank > 0 ? 6 : 11; put(SP.cap, e.x + cos(a) * k, e.y + 6 + max(-4, sin(a) * 7) + b, 1, 1, sin(clock * 3 + e.ph) * .1 + .001, e.clank > .07 ? SP.cap.f : SP.cap.c); }
   } else {
@@ -1468,60 +1883,97 @@ function enemy(e) {
     world(); const w = e.r * 1.4, y = e.y - e.r * (e.kind === 'king' ? 1.62 : 1.28) - e.z;
     g.beginPath(); g.roundRect(e.x - w / 2, y, w, 9, 4); fill(g, INK); g.beginPath(); g.roundRect(e.x - w / 2 + 2, y + 2, max(2, (w - 4) * e.hp / e.hp0), 5, 2); fill(g, '#ff86ad');
   }
+  if (e.ice > 0) { const k = e.r / 20 * (e.ice < .5 ? 1 + sin(clock * 60) * .03 : 1); put(SP.ice, e.x, e.y - 1, k, k); }
 }
 function heroNow(vr) {
   const h = H;
-  if (h.safe > 0 && h.ouch <= 0 && h.dash <= 0 && G.mode === 'play' && (clock * 14 | 0) & 1) return;   // ციმციმი: ხელშეუხებელია
+  if (h.safe > 0 && h.ouch <= 0 && h.dash <= 0 && h.roll <= 0 && h.fly <= 0 && G.mode === 'play' && (clock * 14 | 0) & 1) return;   // ციმციმი: ხელშეუხებელია
+  if (h.roll > 0) {
+    const c = h.ball;
+    for (const [d, a] of [[30, .16], [15, .3]]) { world(); g.globalAlpha = a; ell(g, h.x - c.dx * d, h.y - c.dy * d, vr * .94); fill(g, BALL[G.who]?.[0] || '#ffd98a'); }
+    g.globalAlpha = 1; g.setTransform(K * vr, 0, 0, K * vr, OX + h.x * K, OY + h.y * K); drawBall(g, .1, c.spin, G.who); return;
+  }
   const r = vr * (1 + (h.gulp > 0 ? .08 : 0));
-  g.setTransform(K * r, 0, 0, K * r, OX + h.x * K, OY + h.y * K);
-  drawHero(g, { t: clock, run: clamp(hypot(h.vx, h.vy) / 90, 0, 1), face: h.face, s: h.s, lw: lerp(.17, .085, h.vs), ouch: h.ouch > 0 || G.mode === 'end' && h.hp <= 0, blink: clock % 3.4 < .1 });
+  const lift = h.fly > 0 ? min(1, h.fly * 4) * (20 + sin(clock * 9) * 3) : 0;
+  g.setTransform(K * r, 0, 0, K * r, OX + h.x * K, OY + (h.y - lift) * K);
+  drawHero(g, { who: G.who, up: lift > 0, t: clock, run: clamp(hypot(h.vx, h.vy) / 90, 0, 1), face: h.face, s: h.s, lw: lerp(.17, .085, h.vs), ouch: h.ouch > 0 || G.mode === 'end' && h.hp <= 0, blink: clock % 3.4 < .1 });
 }
 
 /* საწყისი ეკრანი: პატარა გმირი უზარმაზარი ლორწოს წინაშე */
-let fit = null;   // სცენა ეტევა სათაურსა და ღილაკებს შორის
-function poster(t) {
-  const w = vw, h = vh, cx = w / 2;
-  if (!$('menu').hidden && (!fit || t > fit.at)) fit = { at: t + .4, top: $('menu').querySelector('h1').getBoundingClientRect().bottom, bot: $('menu').querySelector('.btns').getBoundingClientRect().top };
-  if (!fit) fit = { at: 0, top: h * .22, bot: h * .78 };
-  const R = max(40, min(w * .4, (fit.bot - fit.top - 26) / 2.62)), hor = fit.bot - R * .8 - 14, hr = max(10, R * .165);
-  g.setTransform(dpr, 0, 0, dpr, 0, 0); g.lineJoin = g.lineCap = 'round';
-  const sky = g.createLinearGradient(0, 0, 0, hor); sky.addColorStop(0, '#e55d4e'); sky.addColorStop(1, '#ffc27a');
-  g.fillStyle = sky; g.fillRect(0, 0, w, h);
-  ell(g, cx + R * .62, hor - R * 1.12, R * 1.18); fill(g, '#ffdb98');
-  const bloom = (x, y, r, col, core, lean) => {
+let fit = null, poked = -9;   // სცენა ეტევა სათაურსა და ღილაკებს შორის; poked: როდის შეეხნენ გიგანტს
+const FLUFF = Array.from({ length: 16 }, (_, i) => [hash(i, 21), hash(i, 22), .5 + hash(i, 23) * .8, hash(i, 24) * TAU]);
+let land = null;
+function scenery(g, w, h, R, hor, sx, sy, wide) {   // უძრავი ნაწილი ერთ სურათად იხატება: ყოველ კადრში თავიდან დახატვა ტელეფონს ამძიმებდა
+  const cx = w / 2, t = 0;
+  ell(g, sx, sy, R * 1.36); fill(g, 'rgba(255,226,150,.3)'); ell(g, sx, sy, R * 1.14); fill(g, '#ffe3a0');
+  // შორეული ბორცვები
+  const hill = (y, amp, f, col) => { g.beginPath(); g.moveTo(0, hor + 30); for (let x = 0; x <= w + 14; x += 14) g.lineTo(x, y - (sin(x * f + 2) + 1) * amp - (sin(x * f * 2.3) + 1) * amp * .35); g.lineTo(w + 14, hor + 30); g.closePath(); fill(g, col); };
+  hill(hor - R * .16, R * .2, 5.2 / w, '#f39a68'); hill(hor - R * .02, R * .13, 7.5 / w, '#e37a5c');
+  // ყვავილები
+  const bloom = (x, y, r, col, core, lit, lean) => {
     const s = sin(t * .8 + x) * r * .08; g.beginPath(); g.moveTo(x - lean, hor + 40); g.quadraticCurveTo(x - lean * 1.2, (y + hor) / 2, x + s, y); line(g, r * .2, col);
     ell(g, x - lean * .9 + r * .5, lerp(y, hor, .55), r * .6, r * .2, -.6); fill(g, col);
-    for (let i = 0; i < 11; i++) { const a = i / 11 * TAU + .2; ell(g, x + s + cos(a) * r * .66, y + sin(a) * r * .6, r * .42, r * .2, a); fill(g, col); }
-    ell(g, x + s, y, r * .34, r * .31); fill(g, core);
+    for (let i = 0; i < 11; i++) { const a = i / 11 * TAU + .2, X = x + s + cos(a) * r * .66, Y = y + sin(a) * r * .6; ell(g, X, Y, r * .42, r * .2, a); fill(g, i % 2 ? col : lit); }
+    ell(g, x + s, y, r * .34, r * .31); fill(g, core); ell(g, x + s - r * .08, y - r * .08, r * .18, r * .13); fill(g, 'rgba(255,240,200,.35)');
   };
-  bloom(cx - R * 1.62, hor - R * 1.5, R * .42, '#ec8560', '#f6a569', -R * .2); bloom(cx + R * 1.7, hor - R * 1.95, R * .4, '#ec8560', '#f6a569', R * .2);
-  if (w > h * .8) { bloom(cx - R * 2.7, hor - R * 2.1, R * .55, '#dd6c55', '#ec8a5f', -R * .2); bloom(cx + R * 2.9, hor - R * 1.4, R * .5, '#dd6c55', '#ec8a5f', R * .3); }
-  bloom(cx - R * 1.12, hor - R * 2.02, R * .5, '#b5434f', '#d9685a', -R * .55); bloom(cx + R * 1.24, hor - R * 1.2, R * .46, '#b5434f', '#d9685a', R * .4);
-
-  const small = (x, y, r, i) => { const q = sin(t * 5 + i * 1.7) * .06; g.save(); g.translate(x, y); g.scale((x > cx ? -1 : 1) * r * (1 - q), r * (1 + q)); g.translate(0, -.88); drawSlime(g, .1, PAL[i % 3], { lx: .1, ly: .1 }); g.restore(); };
-  small(cx - R * 1.32, hor + R * .04, R * .3, 1); small(cx + R * 1.3, hor + R * .02, R * .36, 2);
-  if (w > h * .8) { small(cx - R * 2.3, hor + R * .04, R * .4, 0); small(cx + R * 2.2, hor + R * .04, R * .28, 1); small(cx + R * 3, hor + R * .04, R * .42, 0); small(cx - R * 3.2, hor + R * .04, R * .3, 2); }
-
-  // მიწა
-  const gr = g.createLinearGradient(0, hor, 0, h); gr.addColorStop(0, '#84503f'); gr.addColorStop(.3, '#5d3632'); gr.addColorStop(1, '#35192a');
-  g.beginPath(); g.moveTo(0, h); for (let x = 0; x <= w + 12; x += 12) g.lineTo(x, hor + sin(x * .017 + 1) * 5 + sin(x * .05) * 2.5); g.lineTo(w, h); g.closePath(); g.fillStyle = gr; g.fill();
-  for (let i = 0; i < 22; i++) { const x = hash(i, 3) * w, k = hash(i, 9), y = hor + 16 + k * (h - hor) * .8, r = 2 + k * 7; ell(g, x, y, r * 1.3, r * .7); fill(g, i % 3 ? 'rgba(42,18,32,.35)' : 'rgba(170,112,86,.4)'); }
-
-  // გიგანტი
-  const br = sin(t * 1.8) * .02, hx = cx - R * .08, hy = hor + R * .52;
-  ell(g, cx, hor + R * .2, R * 1.16, R * .17); fill(g, 'rgba(42,18,32,.5)');
-  g.save(); g.translate(cx, hor + R * .22); g.scale(R * 1.06 * (1 - br), R * 1.06 * (1 + br)); g.translate(0, -.88); drawSlime(g, .034, PAL[3], { giant: true, lx: -.03, ly: .1, blink: t % 4.6 < .13 }); g.restore();
-  // გმირი
-  ell(g, hx + hr * .5, hy + hr * 1.35, hr * 1.9, hr * .42); fill(g, 'rgba(36,12,28,.5)');
-  g.save(); g.translate(hx, hy); g.scale(hr, hr); drawHero(g, { t: t * .8, run: .3, face: 1, s: .3, lw: .13, blink: (t + 1.4) % 3.7 < .11 }); g.restore();
+  bloom(cx - R * 1.62, hor - R * 1.34, R * .4, '#ea8260', '#f9b070', '#ef8d66', -R * .2); bloom(cx + R * 1.66, hor - R * 1.72, R * .38, '#ea8260', '#f9b070', '#ef8d66', R * .2);
+  if (wide) { bloom(cx - R * 2.7, hor - R * 1.9, R * .55, '#d86452', '#f09a62', '#e06f58', -R * .2); bloom(cx + R * 2.9, hor - R * 1.4, R * .5, '#d86452', '#f09a62', '#e06f58', R * .3); }
+  bloom(cx - R * 1.14, hor - R * 1.84, R * .47, '#b03a4b', '#ffb84d', '#bf4753', -R * .5); bloom(cx + R * 1.2, hor - R * 1.12, R * .45, '#b03a4b', '#ffb84d', '#bf4753', R * .38);
+  const gr = g.createLinearGradient(0, hor, 0, h); gr.addColorStop(0, '#9a5a42'); gr.addColorStop(.28, '#5f3633'); gr.addColorStop(1, '#2f1527');
+  const lip = x => hor + sin(x * .017 + 1) * 5 + sin(x * .05) * 2.5;
+  g.beginPath(); for (let x = 4; x < w; x += 9) { const k = hash(x | 0, 5); if (k < .5) { const b = lip(x) + 3, q = R * .05 + k * R * .16; g.moveTo(x - 2, b); g.quadraticCurveTo(x, b - q * .6, x + sin(t * 1.3 + x) * 2 + (k - .25) * 14, b - q); g.quadraticCurveTo(x + 2.5, b - q * .5, x + 3.5, b); } } fill(g, '#8d4a3e');
+  g.beginPath(); g.moveTo(0, h); for (let x = 0; x <= w + 12; x += 12) g.lineTo(x, lip(x)); g.lineTo(w + 12, h); g.closePath(); g.fillStyle = gr; g.fill();
+  for (let i = 0; i < 26; i++) { const x = hash(i, 3) * w, k = hash(i, 9), y = hor + 16 + k * (h - hor) * .8, r = 2 + k * 7; ell(g, x, y, r * 1.3, r * .7); fill(g, i % 3 ? 'rgba(42,18,32,.35)' : 'rgba(190,126,96,.4)'); }
 }
+function poster(t) {
+  const w = vw, h = vh, cx = w / 2, wide = w > h * .8;
+  if (!$('menu').hidden && (!fit || t > fit.at && $('menu').className !== 'in')) { const top = $('menu').querySelector('.t3').getBoundingClientRect().bottom, bot = $('menu').querySelector('.btns').getBoundingClientRect().top; if (bot - top > 60) fit = { at: t + .4, top, bot }; }
+  const q = fit || { top: h * .28, bot: h * .76 };
+  const R = round(max(40, min(w * .39, (q.bot - q.top - 20) / 2.42))), hor = round(q.bot - R * .74 - 14), hr = max(12, R * .185);
+  g.setTransform(dpr, 0, 0, dpr, 0, 0); g.lineJoin = g.lineCap = 'round';
+  // ცა, სხივები, მზე
+  const sky = g.createLinearGradient(0, 0, 0, hor); sky.addColorStop(0, '#d8434f'); sky.addColorStop(.55, '#ff8159'); sky.addColorStop(1, '#ffd08c');
+  g.fillStyle = sky; g.fillRect(0, 0, w, hor + 20);
+  const sx = cx + R * .5, sy = hor - R * 1.02, far = hypot(w, h);
+  g.fillStyle = 'rgba(255,226,150,.16)'; g.beginPath(); for (let i = 0; i < 12; i++) { const a = i / 12 * TAU + t * .045; g.moveTo(sx, sy); g.lineTo(sx + cos(a) * far, sy + sin(a) * far); g.lineTo(sx + cos(a + .24) * far, sy + sin(a + .24) * far); g.closePath(); } g.fill();
+  const key = [w, h, dpr, R, hor].join();
+  if (land?.key !== key) {
+    const c = document.createElement('canvas'), x = c.getContext('2d', CPU); c.width = round(w * dpr); c.height = round(h * dpr);
+    x.setTransform(dpr, 0, 0, dpr, 0, 0); x.lineJoin = x.lineCap = 'round'; scenery(x, w, h, R, hor, sx, sy, wide); land = { key, c: bitmap(c) };
+  }
+  g.drawImage(land.c, 0, 0, w, h);
+  // მოფრენილი ბუსუსები
+  for (const [a, b, k, p] of FLUFF) { const x = ((a + t * .012 * k) % 1.1 - .05) * w, y = (b * .92 + sin(t * .5 * k + p) * .03) * hor, r = 5 * k; g.save(); g.translate(x, y); g.rotate(sin(t * .7 + p) * .35); g.beginPath(); g.moveTo(0, 0); g.lineTo(0, r * 1.8); for (let i = -2; i < 3; i++) { g.moveTo(0, 0); g.lineTo(i * r * .55, -r * (1.15 - abs(i) * .18)); } line(g, 1.3, 'rgba(255,246,224,.85)'); ell(g, 0, r * 1.9, 1.3 * k, 2 * k); fill(g, 'rgba(120,48,44,.8)'); g.restore(); }
 
+  const small = (x, y, r, i) => { const j = t * 3 + i * 1.7, up = max(0, sin(j)), z = up ? 1 + up * .08 : 1 - abs(sin(j)) * .1; ell(g, x, y + r * .06, r * (1.1 - up * .2), r * .2); fill(g, 'rgba(42,18,32,.4)'); g.save(); g.translate(x, y - up * r * .5); g.scale((x > cx ? -1 : 1) * r * (2 - z), r * z); g.translate(0, -.88); drawSlime(g, .1, PAL[i % 3], { lx: .1, ly: .1 }); g.restore(); };
+  small(cx - R * 1.26, hor + R * .1, R * .28, 1); small(cx + R * 1.24, hor + R * .08, R * .34, 2);
+  if (wide) { small(cx - R * 2.3, hor + R * .12, R * .4, 0); small(cx + R * 2.2, hor + R * .1, R * .28, 1); small(cx + R * 3, hor + R * .12, R * .42, 0); small(cx - R * 3.2, hor + R * .1, R * .3, 2); }
+
+  // გიგანტი: სუნთქავს, გმირს უყურებს, შეხებაზე კანკალებს
+  const p = t - poked, jig = p < 1.1 ? sin(p * 22) * .13 * exp(-p * 4) : 0, br = sin(t * 1.8) * .022 + jig, look = sin(t * .6);
+  ell(g, cx + R * .08, hor + R * .23, R * 1.2, R * .17); fill(g, 'rgba(42,18,32,.5)');
+  g.save(); g.translate(cx, hor + R * .24); g.scale(R * 1.02 * (1 - br), R * 1.02 * (1 + br)); g.translate(0, -.88); drawSlime(g, .034, PAL[3], { giant: true, lx: -.035 + look * .025, ly: .1, blink: t % 4.6 < .13 || p < .35 }); g.restore();
+  // გმირი დიდ ღილზე დგას
+  const hop = max(0, sin(t * 2.1) * 1.6 - .9) * hr * .9, hx = cx - R * .02, hy = hor + R * .52;
+  ell(g, hx + 4, hy + hr * 1.36, hr * 2.15, hr * .62); fill(g, 'rgba(30,10,24,.5)');
+  ell(g, hx, hy + hr * 1.18, hr * 2.05, hr * .6); fill(g, '#c2456a'); line(g, 3); ell(g, hx, hy + hr * 1.0, hr * 2.05, hr * .6); fill(g, '#ff7d9f'); line(g, 3); ell(g, hx, hy + hr * 1.0, hr * 1.55, hr * .42); line(g, 2.2, '#d9527a');
+  for (const [a, b] of [[-.95, .02], [.95, .02], [-.35, .24], [.35, .24]]) { ell(g, hx + a * hr, hy + hr * (1 + b), hr * .17, hr * .08); fill(g, '#8d2f50'); }
+  ell(g, hx, hy + hr * .98, hr * (.95 - hop / hr * .2), hr * .2); fill(g, 'rgba(80,16,44,.45)');
+  g.save(); g.translate(hx, hy - hop); g.scale(hr, hr); drawHero(g, { t: t * .8, run: .3, face: 1, s: .3, lw: .13, blink: (t + 1.4) % 3.7 < .11 }); g.restore();
+  // ბალახი წინა პლანზე
+  for (const s of [-1, 1]) for (let i = 0; i < 6; i++) {
+    const x = s < 0 ? -6 + i * R * .085 : w + 6 - i * R * .085, H1 = (h - hor) * .78 + R * (.62 - i * .13), sw = sin(t * 1.1 + i + s) * 5, lean = -s * R * (.02 + i * .05);
+    g.beginPath(); g.moveTo(x - R * .06, h); g.quadraticCurveTo(x - R * .05 + lean * .3, h - H1 * .6, x + lean + sw, h - H1); g.quadraticCurveTo(x + R * .06 + lean * .4, h - H1 * .5, x + R * .07, h); g.closePath(); fill(g, i % 2 ? '#40182b' : '#31112a');
+  }
+}
 /* ═════════ ციკლი ═════════ */
 let last = 0, slowness = 1 / 60;
 function frame(now) {
   requestAnimationFrame(frame);
   const real = clamp((now - last) / 1000, 0, .05); last = now; clock += real;
   if (LH.hold) return;
+  const cover = $('splash'); if (cover && !cover.className && fit) return;   // სტუდიის ეკრანის ქვეშ ხატვა ზედმეტია
+  tune();
   if (G.mode === 'play') {
     let k = 1;
     if (G.slow > 0) { G.slow -= real; k = .1; } else if (G.ramp > 0) { G.ramp -= real; k = lerp(1, .12, clamp(G.ramp / .7, 0, 1)); }
@@ -1536,25 +1988,38 @@ function frame(now) {
 /* ═════════ ღილაკები ═════════ */
 $('toMap').onclick = () => { audioOn(); goMap(); };
 $('toShop').onclick = () => { audioOn(); goShop('menu'); };
+$('toPowers').onclick = () => { audioOn(); goPowers(goMenu); };
+$('toHeroes').onclick = () => { audioOn(); goHeroes(goMenu); };
+$('toDaily').onclick = () => { audioOn(); goDaily(); };
+$('briefPower').onclick = () => { const s = chosen; goPowers(() => back(s)); };
+$('briefHero').onclick = () => { const s = chosen; goHeroes(() => back(s)); };
+$('briefBack').onclick = () => chosen.id === 'daily' ? goMenu() : goMap();
+$('powersBack').onclick = () => pickBack();
+$('powerList').onclick = e => {
+  const b = e.target.closest('.pw'); if (!b) return;
+  if (!(pickKind === 'hero' ? heroes() : opened()).includes(b.dataset.k)) { b.classList.remove('no'); void b.offsetWidth; b.classList.add('no'); sfx.no(); return; }
+  save[pickKind] = b.dataset.k; keep(); drawPicks(); sfx.pick();
+};
 $('toEndless').onclick = () => play(ENDLESS);
 $('toSettings').onclick = () => { wipeArmed = false; options(); show('settings'); };
 document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => b.dataset.go === 'map' ? goMap() : goMenu());
 $('trail').onclick = e => { const b = e.target.closest('.node'); if (b && !b.disabled) brief(+b.dataset.i); };
-$('go').onclick = () => play(STAGES[chosen]);
+$('go').onclick = () => play(chosen);
 $('shopBack').onclick = () => shopFrom === 'map' ? goMap() : goMenu();
 $('perks').onclick = e => { const b = e.target.closest('.perk'); if (b) buy(b); };
 $('again').onclick = $('restart').onclick = () => play(G.st);
-$('quit').onclick = () => G.st === ENDLESS ? goMenu() : goMap();
+$('quit').onclick = () => STAGES.includes(G.st) ? goMap() : goMenu();
 $('resume').onclick = resume;
 $('pauseBtn').onclick = pause;
 $('cards').onclick = e => { const b = e.target.closest('.card'); if (b) pick(+b.dataset.i); };
-$('burst').addEventListener('pointerdown', e => { e.preventDefault(); $('burst').classList.add('hit'); setTimeout(() => $('burst').classList.remove('hit'), 90); burst(); });
-$('burst').addEventListener('click', e => { if (e.detail === 0) burst(); });
+$('power').addEventListener('pointerdown', e => { e.preventDefault(); $('power').classList.add('hit'); setTimeout(() => $('power').classList.remove('hit'), 90); cast(); });
+$('power').addEventListener('click', e => { if (e.detail === 0) cast(); });
 let left = store.get('left') === '1', wipeArmed = false;
 const OPT = {
   sound: { text: () => `Sound: ${muted ? 'Off' : 'On'}`, flip() { muted = !muted; store.set('mute', muted ? '1' : '0'); audioOn(); } },
+  music: { text: () => `Music: ${tuneOff ? 'Off' : 'On'}`, flip() { tuneOff = !tuneOff; store.set('music', tuneOff ? '0' : '1'); audioOn(); } },
   buzz: { text: () => `Vibration: ${calmHand ? 'Off' : 'On'}`, flip() { calmHand = !calmHand; store.set('buzz', calmHand ? '0' : '1'); buzz(40); } },
-  hand: { text: () => `Blast button: ${left ? 'Left' : 'Right'}`, flip() { left = !left; store.set('left', left ? '1' : '0'); } },
+  hand: { text: () => `Power button: ${left ? 'Left' : 'Right'}`, flip() { left = !left; store.set('left', left ? '1' : '0'); } },
 };
 function options() {
   document.querySelectorAll('[data-opt]').forEach(b => { b.textContent = OPT[b.dataset.opt].text(); if (b.dataset.opt === 'buzz') b.hidden = !navigator.vibrate; });
@@ -1563,7 +2028,7 @@ function options() {
 }
 document.querySelectorAll('[data-opt]').forEach(b => b.onclick = () => { OPT[b.dataset.opt].flip(); options(); });
 $('wipe').onclick = () => {   // წაშლას მეორე შეხება სჭირდება
-  if (wipeArmed) { save.stars = {}; save.coins = 0; save.up = {}; keep(); purse(); }
+  if (wipeArmed) { Object.assign(save, blank()); keep(); purse(); }
   wipeArmed = !wipeArmed; options();
   if (!wipeArmed) $('wipe').textContent = 'Progress erased';
 };
@@ -1572,27 +2037,30 @@ function splash() {
   const s = $('splash'); let gone = false;
   s.setAttribute('aria-label', STUDIO.join(' '));
   $('studio').innerHTML = STUDIO.map((w, n) => `<span>${[...w].map((c, i) => `<i class="${i % 2 ? 'even' : 'odd'}" style="animation-delay:${(.72 + n * .3 + i * .045).toFixed(2)}s">${c}</i>`).join('')}</span>`).join('');
-  const leave = () => { if (gone) return; gone = true; s.className = 'out'; setTimeout(() => s.remove(), 460); };
+  const leave = () => { if (gone) return; gone = true; fit = null; if (G.mode === 'menu') poster(clock); s.className = 'out'; $('menu').classList.add('in'); setTimeout(() => $('menu').classList.remove('in'), 1100); setTimeout(() => s.remove(), 460); };
   s.onpointerdown = leave;   // შეხებით გამოტოვება
   setTimeout(leave, calm ? 1600 : 2700);
 }
 
 /* ტესტირებისთვის: კონსოლიდან LH.G, LH.H ... */
-const LH = window.LH = { BAL, KIND, UP, STAGES, ENDLESS, STAR, save, play, goMap, goMenu, brief, step, burst, pick, render, finish, target, pilot: null, hold: false,
-  start: id => play(STAGES.find(s => s.id === id) || ENDLESS),
-  get G() { return G; }, get H() { return H; }, get U() { return U; }, get E() { return E; }, get X() { return X; }, get F() { return F; }, get S() { return S; }, get P() { return P; }, get view() { return view; }, get dpr() { return dpr; }, spawn, gem, siege };
+const LH = window.LH = { BAL, KIND, UP, POWER, STAGES, ENDLESS, STAR, save, play, goMap, goMenu, goPowers, goHeroes, goDaily, dailyStage, HERO, MERGE, MODS, hero, tune, brief, step, cast, power, reach, sizeK, pick, render, finish, target, pilot: null, hold: false,
+  start: id => play(id?.goal ? id : STAGES.find(s => s.id === id) || ENDLESS),
+  get G() { return G; }, get H() { return H; }, get U() { return U; }, get E() { return E; }, get X() { return X; }, get F() { return F; }, get S() { return S; }, get P() { return P; }, get C() { return C; }, get view() { return view; }, get dpr() { return dpr; }, spawn, gem, siege };
 
-reset(); resize(); options(); purse(); show('menu');
+reset(); resize(); options(); goMenu();
+document.addEventListener('click', audioOn, { once: true });
+$('menu').addEventListener('pointerdown', e => { if (e.target.closest('button')) return; audioOn(); poked = clock; sfx.stomp(); });   // გიგანტს შეიძლება შეეხო
 document.querySelectorAll('[data-icon]').forEach(c => icon(c, c.dataset.icon));
 
 /* გვერდის განახლებისას დაწყებული რაუნდი არ იკარგება */
 const hot = window.claude?.hot;
-hot?.snapshot?.(() => !['play', 'level', 'pause'].includes(G.mode) ? {} : { run: { id: G.st.id, t: G.t, n: G.n, petals: G.petals, events: G.events, kills: G.kills, lvl: G.lvl, xp: G.xp, bursts: G.bursts, top: G.top, hp: H.hp, max: H.max, s: H.s, up: U } });
+hot?.snapshot?.(() => !['play', 'level', 'pause'].includes(G.mode) ? {} : { run: { id: G.st.id, t: G.t, n: G.n, petals: G.petals, events: G.events, kills: G.kills, lvl: G.lvl, xp: G.xp, casts: G.casts, top: G.top, hp: H.hp, max: H.max, s: H.s, up: U } });
 function boot(d) {
-  const r = d?.run, st = r && [...STAGES, ENDLESS].find(s => s.id === r.id);   // ძველი ვერსიის რაუნდს ეტაპი არ აქვს: ვიწყებთ მენიუდან
+  const r = d?.run, st = r && [...STAGES, ENDLESS, dailyStage()].find(s => s.id === r.id);   // ძველი ვერსიის რაუნდს ეტაპი არ აქვს: ვიწყებთ მენიუდან
   if (st) {
     reset(st);
-    Object.assign(G, { t: r.t, n: r.n || 0, petals: r.petals ?? BAL.petals, events: r.events || [], kills: r.kills, lvl: r.lvl, xp: r.xp, need: BAL.need(r.lvl), bursts: r.bursts, top: r.top, mode: 'pause' });
+    Object.assign(G, { t: r.t, n: r.n || 0, petals: r.petals ?? BAL.petals, events: r.events || [], kills: r.kills, lvl: r.lvl, xp: r.xp, need: BAL.need(r.lvl), casts: r.casts || [], top: r.top, mode: 'pause' });
+    icon($('power').firstElementChild, power());
     Object.assign(H, { hp: r.hp, max: r.max, s: r.s, vs: r.s }); Object.assign(U, r.up);
     if (G.st.goal === 'boss' && !G.events.length) G.events.push([G.t + 1, G.st.boss]);
     $('splash').remove(); show('pause');
