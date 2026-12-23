@@ -1589,9 +1589,9 @@ document.querySelectorAll('[data-icon]').forEach(c => icon(c, c.dataset.icon));
 const hot = window.claude?.hot;
 hot?.snapshot?.(() => !['play', 'level', 'pause'].includes(G.mode) ? {} : { run: { id: G.st.id, t: G.t, n: G.n, petals: G.petals, events: G.events, kills: G.kills, lvl: G.lvl, xp: G.xp, bursts: G.bursts, top: G.top, hp: H.hp, max: H.max, s: H.s, up: U } });
 function boot(d) {
-  const r = d?.run;
-  if (r) {
-    reset(STAGES.find(s => s.id === r.id) || ENDLESS);
+  const r = d?.run, st = r && [...STAGES, ENDLESS].find(s => s.id === r.id);   // ძველი ვერსიის რაუნდს ეტაპი არ აქვს: ვიწყებთ მენიუდან
+  if (st) {
+    reset(st);
     Object.assign(G, { t: r.t, n: r.n || 0, petals: r.petals ?? BAL.petals, events: r.events || [], kills: r.kills, lvl: r.lvl, xp: r.xp, need: BAL.need(r.lvl), bursts: r.bursts, top: r.top, mode: 'pause' });
     Object.assign(H, { hp: r.hp, max: r.max, s: r.s, vs: r.s }); Object.assign(U, r.up);
     if (G.st.goal === 'boss' && !G.events.length) G.events.push([G.t + 1, G.st.boss]);
@@ -1600,6 +1600,19 @@ function boot(d) {
   requestAnimationFrame(frame);
 }
 if (hot?.ready) hot.ready(boot); else boot(hot?.data ?? {});
+
+/* ბრაუზერი გვერდს 10 წუთით იმახსოვრებს. თუ სერვერზე უფრო ახალი ვერსიაა, მენიუდან ერთხელ თავიდან ვტვირთავთ */
+function fresh() {
+  if (hot || !location.protocol.startsWith('http')) return;
+  fetch(location.pathname, { method: 'HEAD', cache: 'no-store' }).then(r => {
+    const on = r.ok && r.headers.get('last-modified');
+    if (!on || Date.parse(on) - Date.parse(document.lastModified) < 2000) return;
+    if (!['menu', 'map'].includes(G.mode) || sessionStorage.getItem('lh.fresh') === on) return;
+    sessionStorage.setItem('lh.fresh', on); location.reload();
+  }).catch(() => {});
+}
+fresh();
+document.addEventListener('visibilitychange', () => { if (!document.hidden) fresh(); });
 })();
 </script>
 </body>
