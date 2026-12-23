@@ -1,26 +1,26 @@
 <!DOCTYPE html>
-<html lang="ka">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <title>Little Hero Survival</title>
-<meta name="claude:search" content="Playable mobile survival game in Georgian, in the style of Vampire Survivors. Drag one finger to move a tiny yellow hero who shoots automatically, collect green XP to grow, then press one button to shrink and turn that size into an explosion. Three-minute rounds in a giant flowerbed against blue slimes, violet runners and bottle-cap beetles, with upgrade cards at each level. Horde survival, bullet heaven, roguelike prototype.">
+<meta name="claude:search" content="Playable mobile survival game in the style of Vampire Survivors. Drag one finger to move a tiny yellow hero who shoots automatically, collect green XP to grow, then press one button to shrink and turn that size into an explosion. Three-minute rounds in a giant flowerbed against blue slimes, violet runners and bottle-cap beetles, with upgrade cards at each level. Horde survival, bullet heaven, roguelike prototype.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#4a2a2c">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@500;700;900&family=Titan+One&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&family=Titan+One&display=swap">
 <style>
 :root{
   color-scheme:dark;
   --ink:#2a1220; --soil:#6b4136; --panel:#4b2733; --cream:#fff3dc;
   --hero:#ffd23f; --xp:#5df08a; --danger:#ff3346; --heart:#ff86ad;
-  --num:'Titan One','Noto Sans Georgian','Segoe UI',system-ui,sans-serif;
+  --num:'Titan One','Segoe UI',system-ui,sans-serif;
 }
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{height:100%}
 body{margin:0;overflow:hidden;overscroll-behavior:none;background:var(--soil);color:var(--cream);
-  font:500 16px/1.45 'Noto Sans Georgian','Segoe UI',system-ui,sans-serif;
+  font:600 16px/1.45 Nunito,'Segoe UI',system-ui,sans-serif;
   touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 canvas#view{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
 button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
@@ -80,12 +80,12 @@ body.left #burst{right:auto;left:max(18px,env(safe-area-inset-left,0px))}
 h1{font:400 min(13.4vw,11vh,92px)/.95 var(--num);text-align:center;
   text-shadow:3px 0 0 var(--ink),-3px 0 0 var(--ink),0 3px 0 var(--ink),0 -3px 0 var(--ink),2px 2px 0 var(--ink),-2px 2px 0 var(--ink),2px -2px 0 var(--ink),-2px -2px 0 var(--ink),0 9px 0 var(--ink)}
 h1 span{display:block}
-h2{font-size:30px;font-weight:900;line-height:1.15;text-align:center;text-transform:uppercase}
+h2{font:400 33px/1.15 var(--num);text-align:center}
 .how{list-style:none;display:grid;gap:7px;width:min(400px,100%);font-size:15px;line-height:1.35}
 .how li{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:center}
 .how canvas{width:34px;height:34px;display:block}
 #best{font-weight:700;font-size:15px;color:var(--hero)}
-.main{min-height:66px;width:min(400px,100%);border:4px solid var(--ink);border-radius:20px;background:var(--hero);color:var(--ink);font-weight:900;font-size:23px;text-transform:uppercase;box-shadow:0 6px 0 var(--ink)}
+.main{min-height:66px;width:min(400px,100%);border:4px solid var(--ink);border-radius:20px;background:var(--hero);color:var(--ink);font:400 27px/1 var(--num);box-shadow:0 6px 0 var(--ink)}
 .alt{min-height:52px;width:100%;border:3px solid var(--ink);border-radius:16px;background:#6d3f4c;font-weight:700;padding:6px 14px}
 .main:active,.alt:active,.card:active{transform:translateY(4px);box-shadow:0 2px 0 var(--ink)}
 .box{width:min(420px,100%);display:grid;gap:12px;padding:20px;border:4px solid var(--ink);border-radius:26px;background:var(--panel);box-shadow:0 8px 0 var(--ink)}
@@ -96,7 +96,7 @@ h2{font-size:30px;font-weight:900;line-height:1.15;text-align:center;text-transf
 .card{display:grid;grid-template-columns:78px 1fr;text-align:start;padding:0;border:4px solid var(--ink);border-radius:20px;background:var(--cream);color:var(--ink);overflow:hidden;box-shadow:0 6px 0 var(--ink);min-height:104px}
 .card canvas{width:78px;height:100%;object-fit:contain;background:#6d3f4c}
 .card div{padding:11px 14px 12px}
-.card b{display:block;font-weight:900;font-size:17px;line-height:1.2}
+.card b{display:block;font:400 19px/1.2 var(--num)}
 .card p{font-size:14.5px;line-height:1.35;margin:4px 0 8px}
 .pips{display:flex;gap:5px}
 .pips i{width:20px;height:7px;border-radius:4px;background:#d9c4ae}
@@ -126,7 +126,7 @@ h2{font-size:30px;font-weight:900;line-height:1.15;text-align:center;text-transf
 </style>
 </head>
 <body>
-<canvas id="view" role="img" aria-label="სათამაშო ველი"></canvas>
+<canvas id="view" role="img" aria-label="Game field"></canvas>
 <div id="shade" hidden></div>
 <div id="ouch"></div>
 
@@ -135,23 +135,23 @@ h2{font-size:30px;font-weight:900;line-height:1.15;text-align:center;text-transf
   <div><div id="hearts"></div><div id="lvl"></div></div>
   <div id="clock"></div>
   <div id="side">
-    <button id="pauseBtn" aria-label="პაუზა"><svg viewBox="0 0 20 20"><rect x="3" y="2" width="5" height="16" rx="1.5"/><rect x="12" y="2" width="5" height="16" rx="1.5"/></svg></button>
+    <button id="pauseBtn" aria-label="Pause"><svg viewBox="0 0 20 20"><rect x="3" y="2" width="5" height="16" rx="1.5"/><rect x="12" y="2" width="5" height="16" rx="1.5"/></svg></button>
     <div id="killBox"><svg viewBox="0 0 24 20" aria-hidden="true"><path d="M12 2c6 0 10 8 10 13 0 3-4 3.500-10 3.500S2 18 2 15C2 10 6 2 12 2z"/></svg><span id="kills">0</span></div>
   </div>
   <div id="toast" role="status"></div>
 </div>
-<button id="burst" hidden aria-label="აფეთქება"><b>0%</b><span>აფეთქება</span></button>
+<button id="burst" hidden aria-label="Blast"><b>0%</b><span>Blast</span></button>
 
 <section id="menu" class="screen">
   <h1 lang="en"><span>Little Hero</span><span>Survival</span></h1>
   <div class="grow"></div>
   <p id="best" hidden></p>
   <ul class="how">
-    <li><canvas data-icon="drag" width="102" height="102"></canvas><span>გადაასრიალე თითი: გმირი მოძრაობს და თავად ისვრის</span></li>
-    <li><canvas data-icon="gem" width="102" height="102"></canvas><span>შეაგროვე მწვანე XP: გმირი იზრდება და ძლიერდება</span></li>
-    <li><canvas data-icon="blast" width="102" height="102"></canvas><span>დააჭირე ღილაკს: ზომა აფეთქებად იქცევა</span></li>
+    <li><canvas data-icon="drag" width="102" height="102"></canvas><span>Drag your thumb to move. Your hero shoots on its own.</span></li>
+    <li><canvas data-icon="gem" width="102" height="102"></canvas><span>Collect green XP to grow bigger and stronger.</span></li>
+    <li><canvas data-icon="blast" width="102" height="102"></canvas><span>Tap Blast to turn your size into an explosion.</span></li>
   </ul>
-  <button id="play" class="main">დაწყება</button>
+  <button id="play" class="main">Play</button>
 </section>
 
 <section id="level" class="screen" hidden>
@@ -161,11 +161,11 @@ h2{font-size:30px;font-weight:900;line-height:1.15;text-align:center;text-transf
 
 <section id="pause" class="screen" hidden>
   <div class="box">
-    <h2>პაუზა</h2>
-    <button id="resume" class="main">გაგრძელება</button>
+    <h2>Paused</h2>
+    <button id="resume" class="main">Resume</button>
     <button id="sound" class="alt"></button>
     <button id="hand" class="alt"></button>
-    <button id="restart" class="alt">თავიდან დაწყება</button>
+    <button id="restart" class="alt">Restart</button>
   </div>
 </section>
 
@@ -174,7 +174,7 @@ h2{font-size:30px;font-weight:900;line-height:1.15;text-align:center;text-transf
     <h2 id="endTitle"></h2>
     <p id="note" hidden></p>
     <dl id="stats"></dl>
-    <button id="again" class="main">კიდევ ერთხელ</button>
+    <button id="again" class="main">Play again</button>
   </div>
 </section>
 
@@ -214,12 +214,12 @@ const EVENTS = [                                // რა ხდება რო
   { t: 156, run: () => siege(44) },
 ];
 const UP = {
-  blade:  { name: 'ორბიტალური ხმლები', max: 5, text: l => `${l + 1} ხმალი ტრიალებს შენ გარშემო. რაც უფრო დიდი ხარ, მით უფრო ფართო წრეზე.` },
-  rapid:  { name: 'სწრაფი სროლა', max: 5, text: l => l === 3 || l === 5 ? 'კიდევ ერთი ჭურვი და უფრო ხშირი სროლა.' : 'უფრო ხშირად ისვრი. პატარა გმირი ყველაზე სწრაფია.' },
-  fire:   { name: 'ცეცხლის კვალი', max: 5, text: l => l === 1 ? 'გავლილი გზა იწვის, აფეთქება კი ირგვლივ ცეცხლს ანთებს.' : 'კვალი უფრო დიდხანს და უფრო ძლიერად იწვის.' },
-  blast:  { name: 'მძლავრი აფეთქება', max: 5, text: () => 'აფეთქების რადიუსი +13%, ძალა +30%.' },
-  magnet: { name: 'მაგნიტი', max: 3, text: () => 'XP-ს უფრო შორიდან იზიდავ და უფრო სწრაფად იზრდები.' },
-  heart:  { name: 'დამატებითი გული', max: 3, text: () => '+1 გული და სრული აღდგენა.' },
+  blade:  { name: 'Orbiting Swords', max: 5, text: l => `${l + 1} swords circle you. The bigger you are, the wider they reach.` },
+  rapid:  { name: 'Rapid Fire', max: 5, text: l => l === 3 || l === 5 ? 'One more shot each time, and you fire faster.' : 'Fire faster. You shoot quickest while small.' },
+  fire:   { name: 'Fire Trail', max: 5, text: l => l === 1 ? 'Your path burns, and each blast lights a ring of fire.' : 'The trail burns longer and hotter.' },
+  blast:  { name: 'Mighty Blast', max: 5, text: () => 'Blast radius +13%, damage +30%.' },
+  magnet: { name: 'Magnet', max: 3, text: () => 'Pull in XP from farther away and grow faster.' },
+  heart:  { name: 'Extra Heart', max: 3, text: () => '+1 heart and a full heal.' },
 };
 
 /* ═════════ დამხმარეები ═════════ */
@@ -335,12 +335,12 @@ function siege(n) {   // ლორწოს რგოლი: გაძვერ�
     const a = i / n * TAU + rand(-.03, .03);
     spawn('slime', H.x + cos(a) * 225, H.y + sin(a) * 225, { hp: .75, born: rand(.5, .9) });
   }
-  say('ალყა! გაძვერი ან ააფეთქე', 2.4);
+  say('Surrounded! Slip out or blast!', 2.4);
   sfx.warn();
 }
 function giant() {
   spawn('giant', ...edge(70));
-  say('გიგანტი მოდის: წითელ წრეს მოერიდე', 3);
+  say('A giant is coming! Stay out of the red circle', 3);
   sfx.warn();
 }
 
@@ -349,7 +349,7 @@ function hurt(e, dmg, src, kx = 0, ky = 0) {
   if (e.shield) {
     if (src !== 'wave' && H.s < BAL.size.big) {   // ფარი იჭერს
       e.clank = .14; puff(e.x, e.y, '#dfeef2', 2, 90); sfx.clank();
-      tip('shield', 'ფარს მხოლოდ დიდი გმირი ან აფეთქება ამსხვრევს');
+      tip('shield', 'Only a big hero or a blast can break shields');
       return;
     }
     e.shield = false; sfx.crack(); puff(e.x, e.y, '#dfeef2', 9, 190);
@@ -370,7 +370,7 @@ function kill(e, src) {
     for (let i = 0; i < 14; i++) gem(e.x + rand(-50, 50), e.y + rand(-50, 50), 3, pull);
     gem(e.x, e.y, 0, false);
     for (let i = 0; i < 8; i++) spawn('slime', e.x + cos(i) * 40, e.y + sin(i) * 40, { hp: .7, born: .35 });
-    G.shake = 12; say('გიგანტი დამარცხდა!', 2.4);
+    G.shake = 12; say('Giant defeated!', 2.4);
   } else {
     gem(e.x, e.y, e.xp, pull);
     if (e.kind === 'shield' && H.hp < H.max && random() < .45) gem(e.x + 14, e.y, 0, false);
@@ -486,7 +486,7 @@ function step(dt) {
     // შეჯახება
     dx = h.x - e.x; dy = h.y - e.y; d = hypot(dx, dy) || 1;
     if (e.z <= 0 && d < h.r * .74 + e.r * .8) {
-      if (h.s >= big && e.kind === 'slime') { h.s -= BAL.size.stomp; kill(e, 'stomp'); sfx.stomp(); tip('stomp', 'დიდი ხარ: ლორწოს ფეხით თელავ, მაგრამ ზომას ხარჯავ'); }
+      if (h.s >= big && e.kind === 'slime') { h.s -= BAL.size.stomp; kill(e, 'stomp'); sfx.stomp(); tip('stomp', 'You are big! You crush slimes, but it costs size'); }
       else if (h.s >= big && e.kind === 'shield') { h.s -= BAL.size.ram; hurt(e, 60, 'ram', -dx / d * 420, -dy / d * 420); G.shake = max(G.shake, 4); }
       else { if (h.s >= big && e.kind === 'runner' && h.safe <= 0) h.s -= BAL.size.bump; hitHero(); }
       if (G.mode !== 'play') return;
@@ -572,7 +572,7 @@ function eat(xp) {
   H.s = min(1, H.s + xp * mix(BAL.size.perXp, G.t / BAL.time) * (1 + .15 * U.magnet));
   H.gulp = .12;
   sfx.gem();
-  if (was < BAL.size.min && H.s >= BAL.size.min) { sfx.ready(1); tip('burst', 'ღილაკი მზადაა. დაიცადე და აფეთქება გაძლიერდება'); }
+  if (was < BAL.size.min && H.s >= BAL.size.min) { sfx.ready(1); tip('burst', 'Blast is ready. Wait longer for a bigger one'); }
   else if (was < BAL.size.big && H.s >= BAL.size.big) sfx.ready(1.35);
   else if (was < 1 && H.s >= 1) sfx.ready(1.8);
 }
@@ -639,7 +639,7 @@ function show(name) {
 function start() {
   reset(); G.mode = 'play'; show(null); audioOn();
   for (let i = 0; i < 6; i++) { const a = i / 6 * TAU + rand(-.3, .3); spawn('slime', cos(a) * 190, sin(a) * 210); }
-  say('გადაასრიალე თითი, შეაგროვე XP', 3.6);
+  say('Drag to move, collect XP', 3.6);
 }
 function pause() { if (G.mode === 'play') { G.mode = 'pause'; show('pause'); } }
 function resume() { G.mode = 'play'; G.ramp = .7; show(null); audioOn(); }
@@ -650,7 +650,7 @@ function levelUp() {
   if (!pool.length) { H.hp = min(H.max, H.hp + 1); return; }
   for (let i = pool.length; i-- > 1;) { const j = floor(random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
   G.offer = pool.slice(0, 3); G.mode = 'level'; G.lock = performance.now() + 380;   // შემთხვევითი შეხება რომ არ აირჩიოს
-  $('lvlTitle').textContent = `დონე ${G.lvl}`;
+  $('lvlTitle').textContent = `Level ${G.lvl}`;
   $('cards').innerHTML = G.offer.map((k, i) => `<button class="card" data-i="${i}"><canvas width="156" height="208"></canvas><div><b>${UP[k].name}</b><p>${UP[k].text(U[k] + 1)}</p><span class="pips">${
     Array.from({ length: UP[k].max }, (_, n) => `<i class="${n < U[k] ? 'has' : n === U[k] ? 'new' : ''}"></i>`).join('')}</span></div></button>`).join('');
   $('cards').querySelectorAll('canvas').forEach((c, i) => icon(c, G.offer[i]));
@@ -675,9 +675,9 @@ function finish(win) {
     E.length = 0; W.push({ x: H.x, y: H.y, r: H.r, R: 620, live: false }); sfx.win();
   } else sfx.lose();
   const b = G.bursts, avg = b.length ? round(b.reduce((x, y) => x + y, 0) / b.length * 100) + '%' : '–';
-  $('endTitle').textContent = win ? 'გადარჩი!' : 'დამარცხდი';
-  $('note').hidden = !(rec && old); $('note').textContent = 'ახალი რეკორდი';
-  $('stats').innerHTML = [['გაძელი', mmss(t)], ['დამარცხებული მტერი', G.kills], ['დონე', G.lvl], ['აფეთქება', b.length], ['საშუალო ზომა აფეთქებისას', avg], ['ყველაზე მეტი ერთ აფეთქებაში', G.top]]
+  $('endTitle').textContent = win ? 'You survived!' : 'Defeated';
+  $('note').hidden = !(rec && old); $('note').textContent = 'New record';
+  $('stats').innerHTML = [['Survived', mmss(t)], ['Enemies defeated', G.kills], ['Hero level', G.lvl], ['Blasts', b.length], ['Average size when blasting', avg], ['Most in one blast', G.top]]
     .map(([a, v]) => `<div><dt>${a}</dt><dd>${v}</dd></div>`).join('');
   $('hud').hidden = $('burst').hidden = true;
   const run = G; setTimeout(() => { if (G === run) show('end'); }, 850);
@@ -692,11 +692,11 @@ const text = (el, v) => el.textContent = v;
 function hud() {
   put1('clock', mmss(max(0, Math.ceil(BAL.time - G.t))), text);
   put1('kills', G.kills, text);
-  put1('lvl', `დონე ${G.lvl}`, text);
+  put1('lvl', `Level ${G.lvl}`, text);
   put1('xp', round(clamp(G.xp / G.need, 0, 1) * 200) / 200, (el, v) => el.firstElementChild.style.transform = `scaleX(${v})`);
   put1('hearts', `${H.hp}/${H.max}`, el => {
     el.innerHTML = Array.from({ length: H.max }, (_, i) => `<svg viewBox="0 0 24 22" class="${i < H.hp ? '' : 'off'}"><path d="M12 21C5 15 1 11 1 6.500A5.600 5.600 0 0 1 12 4.500 5.600 5.600 0 0 1 23 6.500C23 11 19 15 12 21z"/></svg>`).join('');
-    el.setAttribute('aria-label', `გული ${H.hp} / ${H.max}`);
+    el.setAttribute('aria-label', `Hearts ${H.hp} / ${H.max}`);
   });
   put1('burst', round(H.s * 100), (el, v) => {
     el.style.setProperty('--p', v); el.firstElementChild.textContent = v + '%';
@@ -1164,8 +1164,8 @@ $('burst').addEventListener('pointerdown', e => { e.preventDefault(); $('burst')
 $('burst').addEventListener('click', e => { if (e.detail === 0) burst(); });
 let left = store.get('left') === '1';
 function options() {
-  $('sound').textContent = `ხმა: ${muted ? 'გამორთულია' : 'ჩართულია'}`;
-  $('hand').textContent = `აფეთქების ღილაკი: ${left ? 'მარცხნივ' : 'მარჯვნივ'}`;
+  $('sound').textContent = `Sound: ${muted ? 'Off' : 'On'}`;
+  $('hand').textContent = `Blast button: ${left ? 'Left' : 'Right'}`;
   document.body.classList.toggle('left', left);
 }
 $('sound').onclick = () => { muted = !muted; store.set('mute', muted ? '1' : '0'); audioOn(); options(); };
@@ -1177,7 +1177,7 @@ const LH = window.LH = { BAL, KIND, UP, step, start, burst, pick, render, finish
 
 reset(); resize(); options();
 document.querySelectorAll('[data-icon]').forEach(c => icon(c, c.dataset.icon));
-{ const b = JSON.parse(store.get('best') || 'null'); if (b) { $('best').hidden = false; $('best').textContent = `რეკორდი: ${mmss(b.t)}, ${b.k} მტერი`; } }
+{ const b = JSON.parse(store.get('best') || 'null'); if (b) { $('best').hidden = false; $('best').textContent = `Best: ${mmss(b.t)}, ${b.k} enemies`; } }
 
 /* გვერდის განახლებისას დაწყებული რაუნდი არ იკარგება */
 const hot = window.claude?.hot;
