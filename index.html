@@ -180,7 +180,60 @@ body.left #power{right:auto;left:max(18px,env(safe-area-inset-left,0px))}
 .dot::after{content:"";position:absolute;top:-6px;right:-4px;width:17px;height:17px;border:3px solid var(--ink);border-radius:50%;background:var(--danger)}
 #earned{display:flex;justify-content:center;align-items:center;gap:7px;font:400 21px/1 var(--num)}
 #earned svg{width:26px;height:26px}
+#earned canvas{width:29px;height:29px;margin-left:12px}
 h3{margin:4px 0 0;font:400 19px/1.2 var(--num)}
+
+/* სოფელი */
+#village{padding:0;overflow:hidden;background:none}
+#village::before,#village::after,#story::after{display:none}
+#goods{display:flex;gap:9px}
+#goods canvas{width:24px;height:24px}
+#plots{position:absolute;inset:0;pointer-events:none}
+.plot{position:absolute;padding:0;border:0;background:none;pointer-events:auto}
+.plot span{position:absolute;left:50%;top:calc(100% - 4px);width:max-content;display:grid;justify-items:center;padding:3px 10px 4px;transform:translateX(-50%);border:3px solid var(--ink);border-radius:13px;background:var(--panel);white-space:nowrap}
+.plot b{font:400 14px/1.15 var(--num)}
+.plot em{display:flex;align-items:center;gap:4px;font:400 13px/1.2 var(--num);color:#f1d9cb}
+.plot em canvas{width:18px;height:18px}
+.plot.can span{background:var(--hero);color:var(--ink);animation:beat .7s infinite alternate}
+.plot.can em{color:var(--ink)}
+.plot.dot{position:absolute}
+.plot.dot::after{content:none}
+.plot.dot span::after{content:"";position:absolute;top:-9px;right:-9px;width:17px;height:17px;border:3px solid var(--ink);border-radius:50%;background:var(--danger)}
+.plot.no{animation:no .22s}
+#bubble{position:absolute;left:0;top:0;max-width:226px;padding:7px 13px 8px;border:3px solid var(--ink);border-radius:15px;background:var(--cream);color:var(--ink);font-weight:800;font-size:14.5px;line-height:1.32;text-align:center;pointer-events:none}
+#bubble::after{content:"";position:absolute;left:calc(50% + var(--x,0px));top:100%;width:14px;height:14px;margin:-8px 0 0 -8px;transform:rotate(45deg);background:var(--cream);border:solid var(--ink);border-width:0 3px 3px 0}
+@keyframes beatup{to{transform:translateX(-50%) scale(1.07)}}
+.plot.can span{animation-name:beatup}
+
+/* ისტორია */
+#story{background:none;padding:16px 14px max(20px,env(safe-area-inset-bottom,0px));cursor:pointer;touch-action:manipulation}
+#skip{position:absolute;top:12px;right:12px;width:auto;min-height:46px;padding:4px 20px}
+#tale{width:min(440px,100%);min-height:142px;display:grid;align-content:space-between;gap:12px;padding:17px 20px 13px;border:4px solid var(--ink);border-radius:26px;background:var(--cream);color:var(--ink);box-shadow:0 8px 0 var(--ink)}
+#taleText{font-weight:800;font-size:18.5px;line-height:1.38;text-wrap:pretty}
+.taleBar{display:flex;align-items:center;justify-content:space-between;min-height:16px;font-weight:800;font-size:14px;color:#8a5a44}
+#taleDots{display:flex;gap:6px}
+#taleDots i{width:10px;height:10px;border:2.5px solid var(--ink);border-radius:50%}
+#taleDots i.on{background:#ff8b2e}
+
+/* ჯარისკაცის ბარათი */
+.pw.mate{cursor:default}
+.pw.mate:active{transform:none;box-shadow:0 6px 0 var(--ink)}
+.card.perk.mate{grid-template-columns:82px 1fr}
+.pw.mate canvas{width:82px}
+.pw.mate .head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0}
+.pw.mate p{margin:1px 0 8px}
+.acts{display:flex;gap:7px;padding:0!important}
+.pw .acts .price{flex:1 1 auto;justify-content:center;gap:4px;min-height:44px;margin:0;padding:4px 5px;font-size:14.5px;background:var(--hero);color:var(--ink);white-space:nowrap}
+.pw .acts .price.soft{background:#fff}
+.pw .acts .price.ask{background:#5df08a}
+.pw .acts .price.dim{background:#d9c4ae;color:#7d6a63}
+.pw .acts .price.with{background:var(--ink);color:var(--cream)}
+.acts .price:active{transform:translateY(2px)}
+.pw .acts .no{animation:no .22s}
+.row.three{gap:6px}
+.row.three .load{flex-direction:column;justify-content:center;gap:1px;min-height:86px;padding:4px 3px 6px;text-align:center;font-size:13.5px}
+.row.three .load small{font-size:11.5px}
+.row.three .load canvas{width:36px;height:36px}
 
 /* კომპანიის ლოგო გახსნისას */
 #splash{position:fixed;inset:0;z-index:9;display:grid;place-content:center;justify-items:center;gap:clamp(16px,4vh,34px);background:#ffd23f;color:var(--ink);clip-path:circle(150% at 50% 45%);cursor:pointer;touch-action:none}
@@ -276,8 +329,10 @@ h2{font:400 33px/1.15 var(--num);text-align:center}
   .goals{gap:4px}
   .goals svg{width:26px;height:26px}
   .how{gap:3px;font-size:14.5px;line-height:1.28}
+  .row.three .load{min-height:74px;gap:0;padding:2px 3px 4px;line-height:1.15}
+  .row.three .load canvas{width:28px;height:28px}
 }
-@media (prefers-reduced-motion:reduce){#power.full,#power.no,.node.cur,.perk.no,#splash svg,#splash g,#studio i,#menu.in h1,#menu.in .btns{animation:none}#splash.out{opacity:0;clip-path:none;transition:opacity .3s}#toast{transition:none}}
+@media (prefers-reduced-motion:reduce){#power.full,#power.no,.node.cur,.perk.no,.plot.no,.plot.can span,.acts .no,#splash svg,#splash g,#studio i,#menu.in h1,#menu.in .btns{animation:none}#splash.out{opacity:0;clip-path:none;transition:opacity .3s}#toast{transition:none}}
 </style>
 </head>
 <body>
@@ -307,7 +362,7 @@ h2{font:400 33px/1.15 var(--num);text-align:center}
     <div class="tiles">
       <button id="toHeroes" class="tile"><canvas width="120" height="120"></canvas>Heroes</button>
       <button id="toPowers" class="tile"><canvas width="120" height="120"></canvas>Powers</button>
-      <button id="toShop" class="tile"><canvas data-icon="might" width="120" height="120"></canvas>Upgrades</button>
+      <button id="toShop" class="tile"><canvas data-icon="village" width="120" height="120"></canvas>Village</button>
       <button id="toDaily" class="tile"><canvas data-icon="daily" width="120" height="120"></canvas>Daily</button>
       <button id="toEndless" class="tile"><canvas data-icon="endless" width="120" height="120"></canvas>Endless</button>
     </div>
@@ -331,16 +386,31 @@ h2{font:400 33px/1.15 var(--num);text-align:center}
     <div id="briefFoes" class="foes" role="img"></div>
     <p id="briefNew"></p>
     <ul id="briefStars" class="goals"></ul>
-    <div class="row"><button id="briefHero" class="alt load"></button><button id="briefPower" class="alt load"></button></div>
+    <div id="briefRow" class="row"><button id="briefHero" class="alt load"></button><button id="briefPower" class="alt load"></button><button id="briefMate" class="alt load"></button></div>
     <button id="go" class="main">Start</button>
     <button id="briefBack" class="alt">Back</button>
   </div>
 </section>
 
+<section id="village" class="screen" hidden>
+  <header class="bar">
+    <button id="villageBack" class="back" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8"/></svg></button>
+    <h2>Village</h2>
+    <div id="goods"></div>
+    <div class="tally"><svg class="coin" viewBox="0 0 24 24" aria-label="Coins"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="5" fill="#ffd97a" stroke-width="1.8"/></svg><span class="coins">0</span></div>
+  </header>
+  <div id="plots"></div><div id="bubble" role="status" hidden></div>
+</section>
+
+<section id="story" class="screen" hidden>
+  <button id="skip" class="alt">Skip</button>
+  <div id="tale"><p id="taleText" role="status"></p><div class="taleBar"><div id="taleDots"></div><span>Tap to continue</span></div></div>
+</section>
+
 <section id="shop" class="screen" hidden>
   <header class="bar">
     <button id="shopBack" class="back" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8"/></svg></button>
-    <h2>Upgrades</h2>
+    <h2>Workshop</h2>
     <div class="tally"><svg class="coin" viewBox="0 0 24 24" aria-label="Coins"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="5" fill="#ffd97a" stroke-width="1.8"/></svg><span class="coins">0</span></div>
   </header>
   <div id="perks" class="list"></div>
@@ -396,7 +466,7 @@ h2{font:400 33px/1.15 var(--num);text-align:center}
     <p id="earned"></p>
     <button id="news" class="alt load news" hidden></button>
     <button id="next" class="main"></button>
-    <div class="row"><button id="again" class="alt">Replay</button><button id="endShop" class="alt">Upgrades</button><button id="leave" class="alt"></button></div>
+    <div class="row"><button id="again" class="alt">Replay</button><button id="endShop" class="alt">Village</button><button id="leave" class="alt"></button></div>
   </div>
 </section>
 
@@ -453,6 +523,7 @@ const BAL = {
   },
   dig:   { r: 52, time: [3.2, 1.5] },   // რკოს ამოთხრა: დიდი გმირი უფრო სწრაფად თხრის
   petals: 12,                           // გვირილის სიცოცხლე
+  bloom: { r: [150, 250], dmg: [18, 90], petals: [2, 4] },   // დაცვის სტეიჯზე ძალის ტალღა დასაცავი ნივთიდან: [25%-იანი ზომით, სრული ზომით]
   coins: { win: 20, perStage: 5, kills: 10, star: 30, daily: 100 },   // მონეტები: მოგება, დონის ნომერი, ყოველ 10 მტერზე 1, ახალი ვარსკვლავი, დღის გამოწვევა
 };
 /* ═════════ მტრები ═════════
@@ -605,6 +676,54 @@ const HERO = {
   snail:    { name: 'Snail', cost: 450, speed: .9, text: 'When big, its shell takes the hits. A bit slower.' },
   ladybug:  { name: 'Ladybug', cost: 700, hearts: -1, text: 'Flies over enemies after each power. 1 heart less.' },
 };
+/* ჯარისკაცები: სტეიჯზე ერთი მოდის გმირთან ერთად. cost: ფასი; hp: რამდენ დარტყმას უძლებს; პირველი უფასოა და ყაზარმასთან ერთად მოდის */
+const MATE = {
+  ant:      { name: 'Ant Guard', cost: 0, hp: 13, v: 165, dmg: 4, every: 1.4, reach: 44, push: 130, text: 'Stands in front and holds the crowd back.' },
+  squirrel: { name: 'Squirrel Archer', cost: 600, hp: 8, v: 175, dmg: 7, every: 1.2, reach: 260, text: 'Shoots nuts from afar. Goes for bosses first.' },
+  hedgehog: { name: 'Hedgehog', cost: 900, hp: 10, v: 170, dmg: 10, every: 2.9, reach: 300, text: 'Rolls through the crowd and knocks it over.' },
+};
+const TRAIN = [250, 500], SQUAD = { rest: 10, big: 3, grow: .45, rank: .3 };   // წვრთნის ფასი; rest: რამდენ წამში დგება, big: ძალის შემდეგ რამდენ ხანს არის გიგანტი, grow: ძლიერდება წუთში, rank: ძლიერდება წვრთნაზე
+/* კოსტიუმები: მხოლოდ სილამაზისთვის, ყველა გმირს უხდება */
+const SUIT = {
+  flowers: { name: 'Flower Crown', cost: 200, text: 'Fresh from the garden.' },
+  shades:  { name: 'Cool Shades', cost: 300, text: 'Too cool to run away.' },
+  pirate:  { name: 'Pirate Hat', cost: 450, text: 'There is treasure in every acorn.' },
+  wizard:  { name: 'Wizard Hat', cost: 600, text: 'The stars on it are real. Probably.' },
+  crown:   { name: 'Golden Crown', cost: 1000, text: 'Three kings are jealous.' },
+  space:   { name: 'Space Helmet', cost: 1500, text: 'Ready for the Toy Room rocket.' },
+};
+/* სოფელი: need [რომელი სამყაროს ნივთი, რამდენი]; at ადგილი ეკრანზე 0..1; size სიდიდე; only: მხოლოდ სილამაზისთვის */
+const HOUSE = {
+  work:     { name: 'Workshop', need: ['g', 3], at: [.215, .565], size: 1, text: 'upgrades that last forever' },
+  camp:     { name: 'Barracks', need: ['g', 10], at: [.785, .6], size: 1, text: 'a soldier fights by your side' },
+  tailor:   { name: 'Tailor', need: ['g', 15], at: [.23, .86], size: 1, text: 'costumes for your heroes' },
+  lamps:    { name: 'Street Lamps', need: ['s', 12], at: [.92, .775], size: .7, only: 'lamp' },
+  fir:      { name: 'Winter Tree', need: ['s', 20], at: [.47, .715], size: .8, only: 'firlit' },
+  balloons: { name: 'Balloons', need: ['t', 12], at: [.075, .385], size: .78, only: 'balloons' },
+  castle:   { name: 'Toy Castle', need: ['t', 20], at: [.8, .9], size: .84, only: 'castle' },
+};
+const LOOT = 3;   // რამდენ ნივთს იძლევა ყოველი მოგება, ამოთხრილის გარდა
+/* ისტორია: [სურათი, წინადადება]. ყოველი ნაწილი ერთხელ ჩნდება */
+const STORY = {
+  intro: [['home', 'Everyone in Acorn Hollow used to be big. The Great Seed on the old tree kept them that way.'],
+    ['kings', 'One night three kings broke the Seed and each took a piece. Everyone shrank.'],
+    ['crumbs', 'But its crumbs still glow green. Collect them and you will grow!']],
+  g10: [['piece', 'The first piece is home! The old tree opened one eye.']],
+  s: [['snow', 'The second piece is hidden in the snow. The Ornament King rolls around it all night long.']],
+  s10: [['piece', 'Two pieces! The old tree is awake, and the birds are back.']],
+  t: [['toys', 'The last piece fell into the Toy Room. The Robot King thinks it is a battery.']],
+  t10: [['end', 'The Great Seed is whole, and Acorn Hollow is big again!'], ['crumbs', 'But green crumbs still fall every night. Who keeps breaking new seeds?']],
+};
+/* რას ამბობენ სოფლის მცხოვრებლები, როცა შეეხები */
+const CHAT = {
+  acorn: ['I used to look down at that tree!', 'Three kings, three pieces. Easy.', 'Green crumbs taste like lime.'],
+  mushroom: ['People used to live under my hat.', 'My clouds smell like old socks. Sorry.'],
+  snail: ['I came as fast as I could.', 'Big or small, I am always at home.'],
+  ladybug: ['From up there I can see the snow.', 'My spots? I count kings with them.'],
+  ant: ['Stay behind me!', 'I carry ten times my weight. Twelve on Sundays.', 'Use your power and I grow too.'],
+  squirrel: ['I never miss. Almost never.', 'I forgot where I buried half my arrows.'],
+  hedgehog: ['Hugs? Only from big friends.', 'I do not run. I roll.'],
+};
 /* დღის გამოწვევა: ყოველდღე ახალი წესი */
 const MODS = [
   { k: 'swarm', name: 'Swarm', text: 'Twice as many enemies, half as tough.' },
@@ -642,7 +761,8 @@ const store = {
   get(k) { try { return localStorage.getItem('lh.' + k); } catch { return null; } },
   set(k, v) { try { localStorage.setItem('lh.' + k, v); } catch { /* მეხსიერება მიუწვდომელია */ } },
 };
-const blank = () => ({ stars: {}, coins: 0, up: {}, own: ['roll', 'acorn'], power: 'roll', hero: 'acorn', seen: [], daily: 0 });   // own: ნაყიდი ძალები და გმირები; seen: რისი ყიდვაც შეეძლო და უკვე ნახა; daily: ბოლოს მოგებული დღე
+const blank = () => ({ stars: {}, coins: 0, up: {}, own: ['roll', 'acorn'], power: 'roll', hero: 'acorn', seen: [], daily: 0,
+  built: {}, items: { g: 0, s: 0, t: 0 }, mate: 'ant', rank: {}, trial: '', tried: [], suit: '', tale: [] });   // own: ყველაფერი ნაყიდი; seen: რისი ყიდვაც შეეძლო და უკვე ნახა; daily: ბოლოს მოგებული დღე; trial: ვინ მოდის ერთხელ უფასოდ; tale: რომელი ისტორია ნახა
 const save = blank();   // პროგრესი ამ ტელეფონზე ინახება
 try {
   const s = JSON.parse(store.get('save'));
@@ -652,6 +772,12 @@ try {
       const n = Object.values(save.stars).reduce((a, b) => a + (b & 1) + (b >> 1 & 1) + (b >> 2 & 1), 0), won = id => (save.stars[id] || 0) & 1;
       save.own = ['roll', 'acorn', ...[['frost', n >= 3], ['bees', n >= 7], ['bolt', n >= 12], ['wind', n >= 18], ['mushroom', won('g5')], ['snail', won('g8')], ['ladybug', won('g10')]].filter(q => q[1]).map(q => q[0])];
       delete save.met; delete save.metHero;
+    }
+    if (!s.built) {   // სოფლამდე დაწყებული თამაში: უკვე გავლილი სტეიჯების ნივთები მოთამაშეს ხვდება, სახელოსნო კი თავიდანვე უდგას
+      const won = STAGES.filter(q => (save.stars[q.id] || 0) & 1);
+      for (const q of won) save.items[q.world.id] += LOOT + (q.goal === 'collect' ? q.n : 0);
+      if (won.length || Object.keys(save.up).length) { save.built = { work: 1 }; save.items.g = max(0, save.items.g - HOUSE.work.need[1]); }
+      save.tale = [...won.filter(q => STORY[q.id]).map(q => q.id), ...['s', 't'].filter(w => won.some(q => q.world.id === w))];
     }
   }
 } catch { /* დაზიანებული ჩანაწერი */ }
@@ -669,6 +795,7 @@ const buzz = ms => { if (!calmHand) try { navigator.vibrate?.(ms); } catch { /* 
 
 /* ═════════ მდგომარეობა ═════════ */
 let G, H, U, E, S, X, F, P, W, T, C, spits, pools;   // თამაში, გმირი, გაძლიერებები, მტრები, ჭურვები, XP, ცეცხლი, ნაწილაკები, ტალღები, ტექსტები, მოქმედი ძალები, მტრის ნასროლი, გუბეები
+let A = null;   // ჯარისკაცი, რომელიც გმირს ახლავს
 let camX = 0, camY = 0, clock = 0, toastAt = 0;
 const view = { w: 390, h: 780, z: 1 };
 const seen = new Set();
@@ -676,11 +803,11 @@ const seen = new Set();
 const prog = () => G.t / G.st.time;
 function reset(st = ENDLESS) {
   const who = hero(), hearts = st.mod === 'solo' ? 1 : BAL.hero.hearts + perk('heart') + (HERO[who].hearts || 0);
-  G = { who, cut: 0, mode: 'menu', st, events: (st.events || []).slice(), n: 0, petals: BAL.petals, petalCd: 0, acorn: null, t: 0, kills: 0, lvl: 1, xp: 0, need: BAL.need(1), spawn: 0, shake: 0, slow: 0, ramp: 0, casts: [], top: 0, offer: [], lock: 0 };
+  G = { who, cut: 0, mode: 'menu', st, events: (st.events || []).slice(), n: 0, petals: BAL.petals, petalCd: 0, acorn: null, t: 0, kills: 0, lvl: 1, xp: 0, need: BAL.need(1), spawn: 0, shake: 0, slow: 0, ramp: 0, casts: [], top: 0, offer: [], lock: 0, helped: 0 };   // helped: რამდენი დაამარცხა ჯარისკაცმა
   H = { x: 0, y: 0, vx: 0, vy: 0, s: 0, vs: 0, r: BAL.hero.r[0], hp: hearts, max: hearts, face: 1, cd: .4, safe: 0, dash: 0, ouch: 0, gulp: 0, trail: 0, step: 0, roll: 0, ball: null, fly: 0 };
   U = { blade: st.mod === 'bare' ? 2 : 0, rapid: 0, fire: 0, might: 0, magnet: 0, heart: 0, blaze: 0, homing: 0, pull: 0, guard: 0 };
   E = []; S = []; X = []; F = []; P = []; W = []; T = []; C = []; spits = []; pools = [];
-  camX = camY = 0;
+  camX = camY = 0; A = null;
 }
 
 /* ═════════ მართვა ═════════ */
@@ -713,6 +840,7 @@ addEventListener('keydown', e => {
   if (DIR[e.code]) { keys.add(e.code); if (G.mode === 'play') e.preventDefault(); }
   if (e.repeat) return;
   if (e.code === 'Space' && G.mode === 'play') { e.preventDefault(); cast(); }
+  else if (e.code === 'Space' && G.mode === 'story') { e.preventDefault(); turnPage(); }
   else if (e.code === 'Escape' || e.code === 'KeyP') { if (G.mode === 'play') pause(); else if (G.mode === 'pause') resume(); }
   else if (G.mode === 'level' && /^(Digit|Numpad)[123]$/.test(e.code)) pick(+e.code.slice(-1) - 1);
 });
@@ -738,7 +866,7 @@ function spawn(kind, x, y, o = {}) {
   const hp = k.hp * (1 + G.t / 60 * BAL.grow * (G.st.goal === 'defend' ? .4 : 1)) * G.st.hp * (o.hp || 1);
   const e = { kind, x, y, r, k: r / k.r, hp, hp0: hp, xp: k.xp, v: k.v * rand(.88, 1.14) * (1 + G.t * .0016) * (G.st.mod === 'quick' ? 1.3 : 1),
     ph: rand(0, TAU), hz: rand(6, 9), pal: floor(random() * 3), face: 1, flash: 0, kx: 0, ky: 0,
-    st: 0, tm: rand(0, .8), cd: rand(.5, 1.5), ax: 0, ay: 0, z: 0, up: 0, down: k.ai === 'burrow', spin: 0, turn: 0, mv: '', loot: 0, hype: 0, lead: o.lead || null, shield: !!k.plate, clank: 0, bl: 0, ice: 0, iceBy: null, air: 0, hit: 0,
+    st: 0, tm: rand(0, .8), cd: rand(.5, 1.5), ax: 0, ay: 0, z: 0, up: 0, held: 0, down: k.ai === 'burrow', spin: 0, turn: 0, mv: '', loot: 0, hype: 0, lead: o.lead || null, shield: !!k.plate, clank: 0, bl: 0, ice: 0, iceBy: null, air: 0, hit: 0,
     boss, land: k.land, daisy: G.st.goal === 'defend' && random() < (GUESTS[k.ai] || 0),
     born: o.born || 0, born0: o.born || 1, dead: false };
   E.push(e);
@@ -815,7 +943,7 @@ function goalText(s) {
   return s.goal === 'survive' ? `Survive for ${mmss(s.time)}.`
     : s.goal === 'hunt' ? `Defeat ${s.n} ${s.kind ? KIND[s.kind].many.toLowerCase() : 'enemies'} in ${mmss(s.time)}.`
     : s.goal === 'collect' ? `Dig up ${s.n} ${s.world.item[1]} in ${mmss(s.time)}. Stay in the circle until each one pops out. A big hero digs faster.`
-    : s.goal === 'defend' ? `Protect the ${s.world.guard[0]} for ${mmss(s.time)}. Every enemy that reaches it ${s.world.guard[3]} a ${s.world.guard[2]}.`
+    : s.goal === 'defend' ? `Protect the ${s.world.guard[0]} for ${mmss(s.time)}. Every enemy that reaches it ${s.world.guard[3]} a ${s.world.guard[2]}. Your power brings some back.`
     : `Defeat ${s.boss === 'jack' ? '' : 'the '}${KIND[s.boss].name} in ${mmss(s.time)}.`;
 }
 function goalLine() {
@@ -901,7 +1029,8 @@ function cast() {
   const kind = power(), B = BAL.power[kind], k = sizeK(s), v = hypot(H.vx, H.vy);
   const c = { kind, k, t: 0, life: B.time ? mix(B.time, k) * wide() : 9, dmg: mix(B.dmg, k) * hard(), kills: 0, x: H.x, y: H.y,
     dx: v > 20 ? H.vx / v : H.face, dy: v > 20 ? H.vy / v : 0, r: B.r ? mix(B.r, k) * (kind === 'roll' ? 1 : wide()) : 0 };
-  G.casts.push(s); C.push(c);
+  G.casts.push(s); C.push(c); if (A && A.out <= 0) A.big = SQUAD.big;   // ჯარისკაციც იზრდება
+  if (G.st.goal === 'defend') bloom(c);
   for (const q of spits) if (hypot(q.x - H.x, q.y - H.y) < 110 + 150 * k) { q.l = 0; puff(q.x, q.y, SHOT[q.kind], 3, 90); }   // ძალა ახლო ნასროლსაც ანადგურებს
   H.s = 0; H.dash = mix(BAL.power.safe, s); H.safe = max(H.safe, H.dash);
   G.slow = .05; G.shake = max(G.shake, 2 + 3 * s);
@@ -912,6 +1041,11 @@ function cast() {
   if (G.who === 'mushroom') C.push({ kind: 'spores', k, t: 0, life: 4.2, dmg: (5 + 7 * k) * hard(), kills: 0, x: H.x, y: H.y, r: 62 + 58 * k, tick: 0 });
   if (G.who === 'ladybug') { H.fly = 2 + (kind === 'roll' ? c.life : 0); H.safe = max(H.safe, H.fly + .35); }
   buzz(25 + 35 * s | 0);
+}
+function bloom(c) {   // დაცვის სტეიჯზე ძალა დასაცავ ნივთსაც აღვიძებს: ტალღა მტრებს უკან ყრის და ფურცლები ბრუნდება
+  const B = BAL.bloom, R = mix(B.r, c.k) * wide(); W.push({ x: DAISY.x, y: DAISY.y - 12, r: 16, R }); sfx.heal(); puff(DAISY.x, DAISY.y - 40, '#ffe28a', 12, 150);
+  G.petals = min(BAL.petals, G.petals + round(mix(B.petals, c.k)));
+  for (const e of E) { const dx = e.x - DAISY.x, dy = e.y - DAISY.y, d = hypot(dx, dy) || 1; if (free(e) && d < R + e.r) strike(c, e, mix(B.dmg, c.k) * hard(), dx / d * 480, dy / d * 480); }
 }
 const START = {
   roll(c) { H.roll = c.life; H.ball = c; c.spin = 0; H.safe = max(H.safe, c.life + .5); puff(H.x, H.y, '#d08c4a', 10, 170); sfx.roll(c.life); },
@@ -1054,6 +1188,7 @@ function step(dt) {
   if (G.st.goal === 'collect') dig(dt);
   powers(dt);
   hazards(dt); if (G.mode !== 'play') return;
+  if (A) mateStep(dt);
 
   // მტრები
   const n = E.length, fx = view.w / 2 + 230, fy = view.h / 2 + 230;
@@ -1074,7 +1209,7 @@ function step(dt) {
     if (!e.daisy && !e.lead && (abs(dx) > fx || abs(dy) > fy)) { [e.x, e.y] = edge(e.boss ? 80 : 34); e.st = 0; e.z = e.up = e.ax = e.ay = 0; if (kd.ai === 'burrow') e.down = true; continue; }
     const gx = e.daisy ? DAISY.x - e.x : dx, gy = e.daisy ? DAISY.y - e.y : dy, gd = hypot(gx, gy) || 1;   // ზოგი გმირისკენ მოდის, ზოგი გვირილისკენ
     if (e.st !== 2) e.face = gx < 0 ? -1 : 1;
-    const v0 = e.v; if (e.hype > 0) e.v *= 1.45;   // დოლი აჩქარებს
+    const v0 = e.v; if (e.hype > 0) e.v *= 1.45; if (e.held > 0) { e.held -= dt; e.v *= .6; }   // დოლი აჩქარებს, ჭიანჭველა აკავებს
     const mv = AI[kd.ai](e, gx / gd, gy / gd, gd, dt); e.v = v0;
     if (G.mode !== 'play') return;
     if (e.dead) continue;
@@ -1111,7 +1246,7 @@ function step(dt) {
   // ჭურვები
   for (let i = S.length; i--;) {
     const s = S[i];
-    if (U.homing) {   // მარცვალი უახლოესი მტრისკენ უხვევს
+    if (U.homing && !s.nut) {   // მარცვალი უახლოესი მტრისკენ უხვევს
       let e = null, bd = 170; for (const q of E) { if (!free(q) || q === s.last) continue; const d = hypot(q.x - s.x, q.y - s.y) - q.r; if (d < bd) { bd = d; e = q; } }
       if (e) { const w = atan2(e.y - s.y, e.x - s.x) - s.a, v = BAL.shot.speed; s.a += clamp(atan2(sin(w), cos(w)), -9 * dt, 9 * dt); s.vx = cos(s.a) * v; s.vy = sin(s.a) * v; }
     }
@@ -1121,7 +1256,7 @@ function step(dt) {
       if (!free(e) || e === s.last) continue;
       const dx = e.x - s.x, dy = e.y - s.y, rr = e.r + s.r;
       if (dx * dx + dy * dy > rr * rr) continue;
-      hurt(e, s.dmg, 'shot', s.vx * .22, s.vy * .22);
+      if (s.nut) { const was = G.kills; hurt(e, s.dmg, 'mate', s.vx * .3, s.vy * .3); G.helped += G.kills - was; } else hurt(e, s.dmg, 'shot', s.vx * .22, s.vy * .22);
       s.last = e;
       if (--s.n <= 0) { gone = true; break; }
     }
@@ -1181,6 +1316,64 @@ function eat(xp) {
   else if (was < BAL.size.big && H.s >= BAL.size.big) sfx.ready(1.35);
   else if (was < 1 && H.s >= 1) sfx.ready(1.8);
 }
+
+/* ═════════ ჯარისკაცი ═════════
+   A: ერთადერთი დამხმარე სტეიჯზე. hp 0-ზე წევს SQUAD.rest წამი და ისევ დგება. გმირის ძალა მასაც აგიგანტებს */
+const mateOwned = k => !!save.built.camp && (k === 'ant' || owned(k));
+const mate = () => save.trial || (mateOwned(save.mate) ? save.mate : '');
+const rankOf = k => save.rank[k] || 1;
+function mateIn(kind = mate()) {
+  A = !MATE[kind] ? null : { kind, x: H.x - 38, y: H.y + 26, vx: 0, vy: 0, r: 13, face: 1, hp: MATE[kind].hp, hp0: MATE[kind].hp, out: 0, big: 0, vb: 0, cd: 1, tick: 0, st: 0, tm: 0, ax: 1, ay: 0, act: 0, ouch: 0, spin: 0, hit: null };
+  if (A && kind !== 'ant') A.x = H.x - 44;
+}
+const matePower = () => (1 + SQUAD.rank * (rankOf(A.kind) - 1)) * (1 + G.t / 60 * SQUAD.grow) * G.st.hp * (A.big > 0 ? 1.7 : 1);
+function mateHit(e, dmg, kx, ky) { const was = G.kills; hurt(e, dmg * matePower(), 'mate', kx, ky); G.helped += G.kills - was; }
+function mateStep(dt) {
+  const a = A, k = MATE[a.kind], big = a.big > 0; a.big -= dt; a.act = max(0, a.act - dt); a.ouch -= dt; a.vb += ((big ? 1 : 0) - a.vb) * (1 - exp(-10 * dt)); a.r = 13 * (1 + .75 * a.vb);
+  if (a.out > 0) { if ((a.out -= dt) <= 0) { a.hp = a.hp0; a.x = H.x - H.face * 40; a.y = H.y + 20; puff(a.x, a.y, '#ffe28a', 10, 140); sfx.heal(); } return; }
+  const go = (x, y, v = k.v, near = 6) => { const dx = x - a.x, dy = y - a.y, d = hypot(dx, dy), s = d < near ? 0 : min(v * (d > 220 ? 1.9 : 1), d * 5), q = 1 - exp(-12 * dt); a.vx += (dx / (d || 1) * s - a.vx) * q; a.vy += (dy / (d || 1) * s - a.vy) * q; };
+  if (hypot(H.x - a.x, H.y - a.y) > 520) { a.x = H.x - H.face * 40; a.y = H.y + 20; }
+  WORK[a.kind](a, dt, go, big);
+  a.x += a.vx * dt; a.y += a.vy * dt; if (abs(a.vx) > 14) a.face = a.vx < 0 ? -1 : 1;
+  // ვინც ეხება, ღლის; გიგანტს და გორგალს ვერაფერს აკლებს
+  if ((a.tick -= dt) > 0) return; a.tick = .5;
+  let n = 0; for (const e of E) if (free(e) && !e.up && e.ice <= 0 && e.z <= 0 && near2(e, a.x, a.y, a.r + e.r + 4)) n += e.boss ? 4 : 1;
+  if (!n) { a.hp = min(a.hp0, a.hp + .35); return; }
+  if (big || a.st === 2) return;
+  a.hp -= min(2.5, n * .55) * (G.st.mod === 'solo' ? 1.5 : 1); a.ouch = .2;
+  if (a.hp <= 0) { a.out = SQUAD.rest; a.st = 0; a.vx = a.vy = 0; sfx.petal(); puff(a.x, a.y, '#fff3dc', 8, 120); tip('mateout', `${k.name} needs a short rest. Back in ${SQUAD.rest} seconds`); }
+}
+const WORK = {
+  ant(a, dt, go, big) {   // დგება ბრბოსა და გმირს (ან დასაცავ ნივთს) შორის, ამაგრებს და ფარით უბიძგებს
+    const c = G.st.goal === 'defend' ? DAISY : H, off = c === H ? H.r + 40 : 62, q0 = MATE.ant, R = q0.reach * (1 + .6 * a.vb); let sx = 0, sy = 0, w = 0;
+    for (const e of E) { if (!free(e) || c !== H && !e.daisy) continue; const dx = e.x - c.x, dy = e.y - c.y, d = hypot(dx, dy) || 1; if (d < 250) { const q = 1 / (20 + d); sx += dx / d * q; sy += dy / d * q; w += q; } }
+    if (w) { const l = hypot(sx, sy) || 1; go(c.x + sx / l * off, c.y + sy / l * off * .9); } else go(c.x - (c === H ? H.face : 1) * 40, c.y + 24);
+    for (const e of E) if (free(e) && !e.boss && near2(e, a.x, a.y, R + e.r)) e.held = .12;
+    if ((a.cd -= dt) > 0) return;
+    let hit = 0; for (const e of E) { if (!free(e) || !near2(e, a.x, a.y, R + e.r)) continue; const dx = e.x - a.x, dy = e.y - a.y, d = hypot(dx, dy) || 1; mateHit(e, q0.dmg, dx / d * q0.push, dy / d * q0.push); if (!hit++) a.face = dx < 0 ? -1 : 1; }
+    a.cd = hit ? q0.every : .12; if (hit) { a.act = .3; sfx.clank(); }
+  },
+  squirrel(a, dt, go, big) {   // ჩამორჩება გმირს და ისვრის: ჯერ ბოსი, მერე უახლოესი
+    go(H.x - H.face * (H.r + 34), H.y + 16, MATE.squirrel.v, 10);
+    if ((a.cd -= dt) > 0) return;
+    let q = null, bd = MATE.squirrel.reach; for (const e of E) { if (!free(e)) continue; const d = hypot(e.x - a.x, e.y - a.y) - e.r - (e.boss ? 160 : 0) + (e.shield ? 120 : 0); if (d < bd) { bd = d; q = e; } }
+    if (!q) return; a.cd = MATE.squirrel.every; a.act = .3; a.face = q.x < a.x ? -1 : 1;
+    const t = atan2(q.y - a.y, q.x - a.x), v = 380; for (const s of big ? [-.16, 0, .16] : [0]) S.push({ x: a.x + cos(t) * 12, y: a.y - 4 + sin(t) * 12, vx: cos(t + s) * v, vy: sin(t + s) * v, a: t + s, l: .9, r: big ? 8 : 6, dmg: MATE.squirrel.dmg * matePower(), n: big ? 3 : 1, last: null, nut: true });
+    sfx.shot();
+  },
+  hedgehog(a, dt, go, big) {   // მოიკუნტება და სქელ ბრბოში გაგორდება
+    if (a.st === 2) {
+      a.tm -= dt; a.vx = a.ax * 430; a.vy = a.ay * 430; a.spin += dt * 24 * (a.ax < 0 ? -1 : 1);
+      for (const e of E) { if (!free(e) || a.hit.has(e) || !near2(e, a.x, a.y, a.r + e.r + 7)) continue; a.hit.add(e); const s = (e.x - a.x) * -a.ay + (e.y - a.y) * a.ax < 0 ? -1 : 1; mateHit(e, MATE.hedgehog.dmg, -a.ay * s * 330 + a.ax * 140, a.ax * s * 330 + a.ay * 140); sfx.stomp(); }
+      if (random() < .5) puff(a.x, a.y + 8, look.dirt[1], 1, 70); if (a.tm <= 0) { a.st = 0; a.cd = MATE.hedgehog.every * (big ? .3 : 1); a.vx *= .2; a.vy *= .2; } return;
+    }
+    if (a.st === 1) { a.vx *= .8; a.vy *= .8; a.spin += dt * 9; if ((a.tm -= dt) <= 0) { a.st = 2; a.tm = .78; a.hit = new Set(); sfx.roll(.5); } return; }
+    go(H.x - H.face * (H.r + 32), H.y + 18, MATE.hedgehog.v, 10);
+    if ((a.cd -= dt) > 0) return;
+    let best = 0, bx = 0, by = 0; for (let i = 0; i < 12; i++) { const t = i / 12 * TAU, x = cos(t), y = sin(t); let n = 0; for (const e of E) { if (!free(e)) continue; const dx = e.x - a.x, dy = e.y - a.y, f = dx * x + dy * y; if (f > 0 && f < MATE.hedgehog.reach && abs(dx * y - dy * x) < 24 + e.r) n += e.boss ? 3 : 1; } if (n > best) { best = n; bx = x; by = y; } }
+    if (best < 2) { a.cd = .25; return; } a.st = 1; a.tm = .28; a.ax = bx; a.ay = by; a.face = bx < 0 ? -1 : 1;
+  },
+};
 
 /* ═════════ მტრების ქცევა ═════════
    აბრუნებს სიჩქარეს მიზნისკენ (0: თვითონ მოძრაობს). ux, uy მიმართულება და d მანძილი: გმირამდე ან იმ ნივთამდე, რომელსაც ვიცავთ */
@@ -1322,11 +1515,11 @@ function fx2(dt) {   // ტალღები, ნაწილაკები, �
 }
 
 /* ═════════ მსვლელობა ═════════ */
-const SCREENS = ['menu', 'map', 'brief', 'shop', 'powers', 'settings', 'level', 'pause', 'end'];
+const SCREENS = ['menu', 'map', 'brief', 'village', 'story', 'shop', 'powers', 'settings', 'level', 'pause', 'end'];
 function show(name) {
   for (const id of SCREENS) $(id).hidden = id !== name;
   $('hud').hidden = !(!name || name === 'level' || name === 'pause');
-  $('shade').hidden = G.mode === 'menu';
+  $('shade').hidden = ['menu', 'village', 'story'].includes(G.mode);
   $('power').hidden = !!name;
   if (name) { $('toast').className = ''; toastAt = 0; }
 }
@@ -1336,6 +1529,7 @@ function play(st) {
   dress(st.look); for (const k of castOf(st)) foe(k);
   for (let i = 0; i < 6; i++) { const a = i / 6 * TAU + rand(-.3, .3); spawn(st.world.base, cos(a) * 190, sin(a) * 210); }
   if (st.goal === 'defend') H.y = camY = 62;
+  mateIn(); if (A) tip('mate' + A.kind, `${MATE[A.kind].name} is with you and grows when you use your power`);
   if (st === STAGES[0] || st.id === 'endless') say('Drag to move, collect XP', 3.6);
 }
 function pause() { if (G.mode === 'play') { G.mode = 'pause'; show('pause'); } }
@@ -1352,7 +1546,7 @@ const purse = () => {
   document.querySelectorAll('.coins').forEach(c => c.textContent = save.coins);
   document.querySelectorAll('.starsum').forEach(c => c.textContent = `${starSum()}/${STAGES.length * 3}`);
   const fresh = list => inReach(list).some(k => !save.seen.includes(k));   // წითელი წერტილი: უკვე შეუძლია რამის ყიდვა
-  $('toPowers').classList.toggle('dot', fresh(POWER)); $('toHeroes').classList.toggle('dot', fresh(HERO)); $('toDaily').classList.toggle('dot', save.daily !== dayNo());
+  $('toPowers').classList.toggle('dot', fresh(POWER)); $('toHeroes').classList.toggle('dot', fresh(HERO)); $('toShop').classList.toggle('dot', villageNews()); $('toDaily').classList.toggle('dot', save.daily !== dayNo());
 };
 const GAP = 112, nodeAt = i => [vw / 2 + sin(i * 1.05 + .4) * min(vw * .27, 140), 84 + i * GAP];   // x, სიმაღლე ბილიკის ძირიდან
 
@@ -1379,7 +1573,7 @@ function drawTrail() {
   }).join('');
 }
 let chosen = STAGES[0];
-function brief(i) { card(STAGES[i], `${STAGES[i].world.name}, stage ${STAGES[i].no}`); $('map').hidden = false; }   // რუკა უკან ჩანს
+function brief(i) { tell(STAGES[i].world.id, () => { if (G.mode === 'story') goMap(i); card(STAGES[i], `${STAGES[i].world.name}, stage ${STAGES[i].no}`); $('map').hidden = false; }); }   // ახალ სამყაროს ისტორია ხსნის; რუკა უკან ჩანს
 function goDaily() { G.mode = 'menu'; card(dailyStage(), 'Daily challenge'); }
 const back = s => { const i = STAGES.indexOf(s); if (i < 0) return goDaily(); goMap(i); brief(i); };
 function card(s, small) {
@@ -1390,24 +1584,44 @@ function card(s, small) {
   $('briefFoes').innerHTML = foes.map(k => `<i class="${k === who ? 'new' : ''}"><canvas width="112" height="112" data-foe="${k}"></canvas></i>`).join(''); $('briefFoes').querySelectorAll('canvas').forEach(c => foeIcon(c, c.dataset.foe));
   $('briefFoes').setAttribute('aria-label', 'Enemies: ' + foes.map(k => KIND[k].name).join(', ')); $('briefNew').hidden = !who; if (who) $('briefNew').innerHTML = `<b>${KIND[who].name}</b> ${KIND[who].tip}`;
   loadout($('briefHero'), hero(), 'Hero', HERO[hero()].name); loadout($('briefPower'), power(), 'Power', POWER[power()].name);
+  const m = mate(), camp = !!save.built.camp; $('briefMate').hidden = !camp; $('briefRow').classList.toggle('three', camp); if (camp) loadout($('briefMate'), m || 'none', save.trial ? 'Free try' : 'Soldier', m ? MATE[m].name : 'Nobody');
   show('brief');
 }
 function loadout(b, ico, small, name, act) { b.innerHTML = `<canvas width="126" height="126"></canvas><span><small>${small}</small>${name}</span>${act ? `<em>${act}</em>` : ''}`; icon(b.firstElementChild, ico); }
-/* გმირისა და ძალის არჩევა ერთი და იმავე სიით */
+/* გმირის, ძალის, ჯარისკაცისა და კოსტიუმის არჩევა ერთი და იმავე სიით */
+const SHELF = { power: [POWER, 'Powers', power], hero: [HERO, 'Heroes', hero], mate: [MATE, 'Barracks', mate], suit: [SUIT, 'Tailor', () => save.suit] };   // [რა იყიდება, სათაური, რა არის არჩეული]
 let pickBack = goMenu, pickKind = 'power', armed = '';   // armed: რომელ ბარათს შეეხნენ ერთხელ; მეორე შეხება ყიდულობს
 const goPowers = back => goPick('power', back), goHeroes = back => goPick('hero', back);
 function goPick(kind, back) {
-  pickKind = kind; pickBack = back; armed = ''; G.mode = 'menu';
-  save.seen = [...new Set([...save.seen, ...inReach(kind === 'hero' ? HERO : POWER)])]; keep(); purse();
-  $('pickTitle').textContent = kind === 'hero' ? 'Heroes' : 'Powers'; drawPicks(); show('powers'); $('powerList').scrollTop = 0;
+  pickKind = kind; pickBack = back; armed = ''; G.mode = 'menu'; const [list, title] = SHELF[kind];
+  save.seen = [...new Set([...save.seen, ...inReach(list)])]; keep(); purse();
+  $('pickTitle').textContent = title; drawPicks(); show('powers'); $('powerList').scrollTop = 0;
 }
 function drawPicks() {
-  const isHero = pickKind === 'hero', now = isHero ? hero() : power();
-  $('powerList').innerHTML = Object.entries(isHero ? HERO : POWER).map(([k, p]) => {
-    const has = owned(k), on = k === now, short = has ? 0 : max(0, p.cost - save.coins), ask = !has && k === armed;
-    return `<button class="card perk pw${on ? ' on' : short ? ' shut' : has ? '' : ' sale'}${ask ? ' ask' : ''}" data-k="${k}" aria-label="${p.name}${on ? ', in use' : has ? '' : `, costs ${p.cost} coins`}"><canvas width="140" height="184"></canvas><div><b>${p.name}</b><p>${p.text}</p>${short ? `<small>${short} more coins needed</small>` : ask ? '<small>Tap again to buy</small>' : ''}</div><span class="price">${on ? 'In use' : has ? 'Use' : ask ? 'Buy' : COIN + p.cost}</span></button>`;
+  const [list, , pick] = SHELF[pickKind], now = pick();
+  $('powerList').innerHTML = pickKind === 'mate' ? Object.keys(MATE).map(mateCard).join('') : Object.entries(list).map(([k, p]) => {
+    const has = owned(k), on = k === now, short = has ? 0 : max(0, p.cost - save.coins), ask = !has && k === armed, suit = pickKind === 'suit';
+    return `<button class="card perk pw${on ? ' on' : short ? ' shut' : has ? '' : ' sale'}${ask ? ' ask' : ''}" data-k="${k}" aria-label="${p.name}${on ? ', in use' : has ? '' : `, costs ${p.cost} coins`}"><canvas width="140" height="184"></canvas><div><b>${p.name}</b><p>${p.text}</p>${short ? `<small>${short} more coins needed</small>` : ask ? '<small>Tap again to buy</small>' : on && suit ? '<small>Tap to take it off</small>' : ''}</div><span class="price">${on ? suit ? 'On' : 'In use' : has ? suit ? 'Wear' : 'Use' : ask ? 'Buy' : COIN + p.cost}</span></button>`;
   }).join('');
-  $('powerList').querySelectorAll('canvas').forEach(c => icon(c, c.parentNode.dataset.k));
+  $('powerList').querySelectorAll('canvas').forEach(c => icon(c, c.closest('.pw').dataset.k));
+}
+function mateCard(k) {   // ჯარისკაცი: წაიყვანე, უფასოდ სცადე, იყიდე ან გაწვრთენი
+  const p = MATE[k], has = mateOwned(k), on = mate() === k, rank = rankOf(k), poor = c => save.coins < c ? ' dim' : '', fee = TRAIN[rank - 1], tried = save.tried.includes(k);
+  const b = (act, cls, text) => `<button class="price ${cls}" data-do="${act}">${text}</button>`;
+  return `<div class="card perk pw mate${on ? ' on' : ''}" data-k="${k}"><canvas width="172" height="230"></canvas><div><div class="head"><b>${p.name}</b>${has ? `<span class="pips" role="img" aria-label="Training ${rank} of 3">${[1, 2, 3].map(n => `<i class="${n <= rank ? 'has' : ''}"></i>`).join('')}</span>` : ''}</div><p>${p.text}</p><div class="acts">${
+    has ? b('take', on ? 'with' : '', on ? 'With you' : 'Take') + (fee ? b('train', 'soft' + poor(fee), `Train ${COIN}${fee}`) : b('full', 'dim', 'Fully trained'))
+      : b('buy', armed === k ? 'ask' : poor(p.cost), armed === k ? `Buy ${COIN}${p.cost}` : COIN + p.cost) + (save.trial === k ? b('try', 'with', 'Next stage') : tried ? '' : b('try', 'soft', 'Try free'))}</div></div></div>`;
+}
+function drill(k, act, b) {
+  const cost = act === 'train' ? TRAIN[rankOf(k) - 1] : act === 'buy' ? MATE[k].cost : 0;
+  if (act === 'full' || cost > save.coins) { b.classList.remove('no'); void b.offsetWidth; b.classList.add('no'); sfx.no(); return; }
+  if (act === 'buy' && armed !== k) { armed = k; drawPicks(); sfx.clank(); return; }
+  save.coins -= cost; armed = '';
+  if (act === 'buy') { save.own.push(k); save.mate = k; save.trial = ''; sfx.level(); }
+  else if (act === 'train') { save.rank[k] = rankOf(k) + 1; sfx.level(); }
+  else if (act === 'try') { save.trial = save.trial === k ? '' : k; sfx.pick(); }
+  else { save.mate = mate() === k ? '' : k; save.trial = ''; sfx.pick(); }
+  keep(); purse(); drawPicks();
 }
 let shopFrom = goMenu;
 function goShop(from) { shopFrom = from; G.mode = 'menu'; purse(); drawPerks(); show('shop'); }
@@ -1453,7 +1667,7 @@ function pick(i) {
 const mmss = s => `${s / 60 | 0}:${String(floor(s % 60)).padStart(2, '0')}`;
 function finish(win, why) {
   G.mode = 'end';
-  const st = G.st, i = STAGES.indexOf(st), endless = st.id === 'endless', daily = st.id === 'daily', pay = BAL.coins;
+  const st = G.st, i = STAGES.indexOf(st), endless = st.id === 'endless', daily = st.id === 'daily', pay = BAL.coins, W0 = st.world.id;
   const reachNow = () => [...inReach(HERO), ...inReach(POWER)], had = reachNow(), doors = openWorlds().length; C.length = spits.length = 0; H.roll = H.fly = 0;
   let coins = floor(G.kills / pay.kills), note = '', shown = 0;
   if (endless) {
@@ -1466,26 +1680,31 @@ function finish(win, why) {
     else note = why === 'petals' ? `The ${guard[0]} lost its last ${guard[2]}` : why === 'time' ? 'Time ran out' : 'Your hero ran out of hearts';
     shown = was | got; const door = openWorlds()[doors]; if (door) note = `${door.name} is open! A new place is waiting`;
   }
-  save.coins += coins; keep();
+  const ready = canBuild(), wants = useful(W0), loot = endless ? 0 : (win ? LOOT : 0) + (st.goal === 'collect' ? min(G.n, st.n) : 0), tried = A && save.trial === A.kind ? A.kind : '';   // ამოთხრილი ნივთი წაგებისასაც რჩება
+  if (tried) { save.trial = ''; save.tried.push(tried); }
+  save.items[W0] += loot; save.coins += coins; keep(); if (A) { A.st = A.vx = A.vy = 0; }
   if (win) {
     for (const e of E) puff(e.x, e.y, KIND[e.kind].c[0], 4, 200);
     E.length = 0; W.push({ x: H.x, y: H.y, r: H.r, R: 620 }); sfx.win();
   } else sfx.lose();
-  const home = () => i < 0 ? goMenu() : goMap(i), fresh = reachNow().filter(k => !had.includes(k)).pop();   // ამ რაუნდის მონეტებით უკვე ყიდვადი ძალა ან გმირი
-  $('news').hidden = !fresh;
-  if (fresh) { const isHero = !!HERO[fresh], q = (isHero ? HERO : POWER)[fresh]; loadout($('news'), fresh, `You can buy a new ${isHero ? 'hero' : 'power'}`, q.name, COIN + q.cost); $('news').onclick = () => (isHero ? goHeroes : goPowers)(home); }
+  const plot = canBuild().find(k => !ready.includes(k)), after = fn => win ? tell(st.id, fn) : fn();   // ბოსის შემდეგ ისტორია გრძელდება
+  const home = () => after(() => i < 0 ? goMenu() : goMap(i)), fresh = reachNow().filter(k => !had.includes(k)).pop();   // ამ რაუნდის მონეტებით უკვე ყიდვადი ძალა ან გმირი
+  $('news').hidden = !fresh && !plot && !tried;
+  if (tried) { const q = MATE[tried]; loadout($('news'), tried, 'Keep your helper?', q.name, COIN + q.cost); $('news').onclick = () => after(() => goPick('mate', home)); }
+  else if (plot) { loadout($('news'), 'village', 'You can build', HOUSE[plot].name); $('news').onclick = () => after(() => goVillage(home)); }
+  else if (fresh) { const isHero = !!HERO[fresh], q = (isHero ? HERO : POWER)[fresh]; loadout($('news'), fresh, `You can buy a new ${isHero ? 'hero' : 'power'}`, q.name, COIN + q.cost); $('news').onclick = () => after(() => (isHero ? goHeroes : goPowers)(home)); }
   const b = G.casts, avg = b.length ? round(b.reduce((x, y) => x + y, 0) / b.length * 100) + '%' : '–';
   $('endTitle').textContent = endless ? 'Run over' : win ? 'Stage cleared!' : 'Defeated';
   $('note').hidden = !note; $('note').textContent = note;
   $('endStars').hidden = i < 0; $('endStars').innerHTML = i < 0 ? '' : starList(st, shown);
-  $('stats').innerHTML = [[endless ? 'Survived' : 'Time', mmss(G.t)], ['Enemies defeated', G.kills], ['Most with one power', G.top], ['Average size when used', avg]]
+  $('stats').innerHTML = [[endless ? 'Survived' : 'Time', mmss(G.t)], ['Enemies defeated', G.kills], ['Most with one power', G.top], A ? [`Defeated by ${MATE[A.kind].name}`, G.helped] : ['Average size when used', avg]]
     .map(([a, v]) => `<div><dt>${a}</dt><dd>${v}</dd></div>`).join('');
-  $('earned').innerHTML = `${COIN}<span>+${coins}</span>`;
+  $('earned').innerHTML = `${COIN}<span>+${coins}</span>${loot && wants ? itemPic(W0) + `<span>+${loot}</span>` : ''}`; paintItems($('earned'));
   const more = win && !daily && i + 1 < STAGES.length;
   $('next').textContent = more ? STAGES[i + 1].world !== st.world ? `Go to ${STAGES[i + 1].world.name}` : 'Next stage' : daily && win ? 'Done' : win ? 'Back to map' : 'Try again';
-  $('next').onclick = () => { if (!win) return play(st); if (daily) return goMenu(); goMap(more ? i + 1 : i); if (more) brief(i + 1); };
+  $('next').onclick = () => { if (!win) return play(st); if (daily) return goMenu(); after(() => { goMap(more ? i + 1 : i); if (more) brief(i + 1); }); };
   $('again').hidden = !win; $('leave').textContent = i < 0 ? 'Menu' : 'Map'; $('leave').onclick = home;
-  $('endShop').onclick = () => goShop(home);
+  $('endShop').onclick = () => after(() => goVillage(home));
   $('hud').hidden = $('power').hidden = true;
   const run = G; setTimeout(() => { if (G === run && G.mode === 'end') show('end'); }, 850);
 }
@@ -1761,6 +1980,7 @@ function drawHero(c, o) {   // o: t დრო, run 0..1, face ±1, s ზომ�
   else { c.beginPath(); c.moveTo(.22, .44); c.quadraticCurveTo(.37, .58, .52, .43); line(c, lw * .75); }
   k.hat(c, lw, t);
   if (big && !o.ouch) { c.beginPath(); c.moveTo(-.12, -.2); c.lineTo(.24, -.06); c.moveTo(.86, -.2); c.lineTo(.5, -.06); line(c, lw * .95); }
+  const who = o.who || hero(), suit = o.suit ?? (who === hero() ? save.suit : ''); if (WEAR[suit]) WEAR[suit](c, lw, t, BROW[who]);
   c.restore();
 }
 function drawCrown(c, lw) {
@@ -2354,6 +2574,118 @@ const ICON = {
   drag: c => { ell(c, 0, 0, 40); fill(c, 'rgba(255,243,220,.22)'); line(c, 4, '#fff3dc'); ell(c, 14, -14, 19); fill(c, '#fff3dc'); line(c, 4); },
 };
 for (const [k, m] of Object.entries(MERGE)) ICON[k] = c => { for (const [n, x, y] of [[m.of[0], -15, -17], [m.of[1], 16, 17]]) { c.save(); c.translate(x, y); c.scale(.66, .66); ICON[n](c); c.restore(); } };
+/* ═════════ ჯარისკაცების, კოსტიუმებისა და სოფლის ნახატები ═════════
+   ჯარისკაცი: ერთეული = სხეულის რადიუსი, იყურება მარჯვნივ. o: t, run, face, act (ურტყამს 1..0), out (წევს), blink */
+const eyes2 = (c, lw, o, y = .04) => { for (const x of [.1, .62]) { if (o.out) { c.beginPath(); c.moveTo(x - .12, y - .1); c.lineTo(x + .12, y + .12); c.moveTo(x + .12, y - .1); c.lineTo(x - .12, y + .12); line(c, lw * .85); } else if (o.blink) { c.beginPath(); c.moveTo(x - .13, y); c.lineTo(x + .13, y); line(c, lw * .9); } else { dot(c, x, y, .125, .19, INK); dot(c, x + .04, y - .08, .05, .065, '#fff'); } } };
+const soles = (c, lw, f, col) => { for (const [x, p] of [[-.36, f], [.36, -f]]) { ell(c, x + p * .12, .95 - max(0, p) * .24, .28, .18); fill(c, col); line(c, lw * .9); } };
+const NUTCAP = trace('M-1.06 -.24 C-1.06 -.98 -.56 -1.24 0 -1.24 C.56 -1.24 1.06 -.98 1.06 -.24 C.6 -.42 -.6 -.42 -1.06 -.24 Z');
+const TAIL = trace('M-.42 .84 C-1.5 1 -2.2 .1 -1.92 -.76 C-1.7 -1.42 -.98 -1.5 -.74 -1.02 C-.62 -.7 -.96 -.56 -1.1 -.4 C-1.2 -.1 -.8 .1 -.4 .2 Z');
+const HOOD = trace('M-1 -.3 C-1 -.94 -.5 -1.12 -.04 -1.12 C.5 -1.12 .92 -.86 1.34 -.36 C.7 -.5 -.4 -.5 -1 -.3 Z');
+const spikes = (c, r0, r1, n, from, to, col, lw) => { c.beginPath(); for (let i = 0; i <= n * 2; i++) { const a = lerp(from, to, i / (n * 2)), r = i % 2 ? r1 : r0; c.lineTo(cos(a) * r, sin(a) * r * .96); } c.closePath(); fill(c, col); if (lw) line(c, lw); };
+const TROOP = {
+  ant(c, lw, o) {
+    const f = sin(o.t * 15) * o.run, j = o.act * .5;
+    form(c, disc(-.98, .4, .62, .47), '#c2513f', '#8d322f', lw, -1.1, .28, .6, .44); c.beginPath(); c.arc(-1.02, .4, .4, -1.1, 1.1); line(c, lw * .7, '#8d322f');
+    c.save(); c.translate(-.55 + j, .2); c.rotate(.42 + j * .5); c.beginPath(); c.moveTo(0, .9); c.lineTo(0, -1.7); line(c, lw * 2.1); line(c, lw * .9, '#c98f5c'); poly(c, [[-.17, -1.62], [0, -2.16], [.17, -1.62]]); fill(c, '#eef3f6'); line(c, lw * .85); c.restore();
+    soles(c, lw, f, '#8d322f'); c.translate(0, -abs(f) * .07); horns(c, lw, o.t, '#e2705a', -.92);
+    form(c, heroShape, '#e2705a', '#b3443c', lw, -.2, -.2, 1.08, 1.04); eyes2(c, lw, o, .1);
+    c.beginPath(); c.moveTo(-.06, -.24); c.lineTo(.24, -.13); c.moveTo(.84, -.24); c.lineTo(.54, -.13); line(c, lw * .9); c.beginPath(); c.moveTo(.2, .47); c.lineTo(.54, .45); line(c, lw * .75);
+    form(c, NUTCAP, '#d9b36b', '#a97f3f', lw, -.24, -.62, 1.02, .7); c.beginPath(); c.moveTo(0, -1.2); c.lineTo(0, -.4); line(c, lw * .7, '#8a6430'); ell(c, -.5, -.86, .18, .09, -.6); fill(c, '#f6dfa8');
+    c.save(); c.translate(1.02 + j, .56); form(c, disc(0, 0, .48, .54), '#5b9be0', '#3a6cb0', lw, -.1, -.1, .5, .55); star5(c, 0, .02, .28, .13); fill(c, '#ffe28a'); line(c, lw * .5); c.restore();
+  },
+  squirrel(c, lw, o) {
+    const f = sin(o.t * 15) * o.run, w = sin(o.t * 4) * .05, pull = o.act;
+    c.save(); c.rotate(w); form(c, TAIL, '#f2954a', '#c4682a', lw, -1.3, -.3, .66, 1.2); c.beginPath(); c.moveTo(-.7, .62); c.bezierCurveTo(-1.5, .6, -1.86, -.2, -1.52, -.84); line(c, lw * 1.5, '#ffd9a8'); c.restore();
+    soles(c, lw, f, '#a85a26'); c.translate(0, -abs(f) * .07);
+    for (const [x, d] of [[-.52, -.1], [.34, .14]]) { poly(c, [[x - .24, -.72], [x + d, -1.5], [x + .3, -.8]]); fill(c, '#f2954a'); line(c, lw); poly(c, [[x - .06, -.86], [x + d * .9, -1.24], [x + .15, -.88]]); fill(c, '#ffb9a0'); }
+    form(c, heroShape, '#f2954a', '#c4682a', lw, -.2, -.2, 1.08, 1.04); c.save(); heroShape(c); c.clip(); dot(c, .42, .56, .56, .4, '#fff0d8'); c.restore(); heroShape(c); line(c, lw);
+    eyes2(c, lw, o); dot(c, .38, .33, .1, .07, INK); c.beginPath(); c.moveTo(.24, .5); c.quadraticCurveTo(.38, .6, .52, .49); line(c, lw * .7); poly(c, [[.31, .54], [.45, .54], [.44, .7], [.32, .7]]); fill(c, '#fff'); line(c, lw * .5);
+    form(c, HOOD, '#6bb06a', '#437e48', lw, -.1, -.86, 1.1, .5); c.beginPath(); c.moveTo(-.5, -.94); c.quadraticCurveTo(-1, -1.4, -1.24, -1.86); line(c, lw * 2.6); line(c, lw * 1.4, '#ff6a5a');
+    c.save(); c.translate(1.06, .24); c.beginPath(); c.arc(-.34, 0, .84, -1.12, 1.12); line(c, lw * 2.3); line(c, lw * 1.05, '#c98f5c'); c.beginPath(); c.moveTo(.03, -.76); c.lineTo(-.1 - pull * .45, 0); c.lineTo(.03, .76); line(c, lw * .5, '#fff3dc'); ell(c, .44 - pull * .3, 0, .22, .15); fill(c, '#c98a4a'); line(c, lw * .8); c.restore();
+  },
+  hedgehog(c, lw, o) {
+    const f = sin(o.t * 15) * o.run; soles(c, lw, f, '#b98a63'); c.translate(0, -abs(f) * .07);
+    spikes(c, 1.12, 1.58, 9, PI * .62, PI * 1.86, '#5d4450', lw); spikes(c, .96, 1.3, 8, PI * .68, PI * 1.84, '#8a6a70');
+    form(c, heroShape, '#f6d9b2', '#d3a97c', lw, -.1, -.2, 1.08, 1.04);
+    c.save(); heroShape(c); c.clip(); poly(c, [[-1.2, -1.2], [.8, -1.2], [.52, -.56], [.26, -.74], [.1, -.4], [-.16, -.56], [-.24, -.16], [-.5, -.22], [-.44, .22], [-.72, .22], [-.6, .6], [-1.2, .7]]); fill(c, '#8a6a70'); line(c, lw * .7, '#5d4450'); c.restore(); heroShape(c); line(c, lw);
+    eyes2(c, lw, o); dot(c, .98, .22, .2, .16, INK); dot(c, .94, .17, .06, .04, '#fff'); c.beginPath(); c.moveTo(.4, .44); c.quadraticCurveTo(.6, .56, .8, .42); line(c, lw * .75); dot(c, -.06, .36, .13, .075, '#ff9f86');
+    c.beginPath(); c.moveTo(-.86, .52); c.quadraticCurveTo(0, .98, .84, .6); line(c, lw * 3); line(c, lw * 1.7, '#5b9be0'); poly(c, [[-.7, .56], [-1.28, .72], [-1.1, 1.06], [-.6, .8]]); fill(c, '#5b9be0'); line(c, lw * .8);
+  },
+};
+function drawMate(c, kind, o) {
+  const lw = o.lw ?? .15; o.run ??= 0; o.act ??= 0; c.save(); c.scale(o.face || 1, 1); c.lineJoin = c.lineCap = 'round';
+  if (o.ball) { c.rotate(o.ball); spikes(c, 1.02, 1.42, 13, 0, TAU, '#5d4450', lw); spikes(c, .74, 1.08, 11, .2, TAU + .2, '#8a6a70'); dot(c, .34, .1, .42, .4, '#f6d9b2'); dot(c, .62, .12, .12, .1, INK); c.beginPath(); c.moveTo(.16, -.06); c.lineTo(.4, -.02); line(c, lw * .8); }
+  else { if (o.out) { c.translate(0, .3); c.rotate(-1.35); } TROOP[kind](c, lw, o); }
+  c.restore();
+}
+const nutShape = c => ell(c, 0, 0, 1.25, .85);
+function drawNut(c) { c.scale(5.6, 5.6); form(c, nutShape, '#c98a4a', '#92602c', .36, -.2, -.2, 1.2, .8); c.beginPath(); c.moveTo(-1.2, 0); c.lineTo(-.5, 0); line(c, .5, '#6d4227'); }
+
+/* კოსტიუმი იხატება გმირის ქუდის ზემოდან. BROW: [სად ზის ქუდი, სად არის წარბების ხაზი, სიგანე] */
+const BROW = { acorn: [-1.2, -.28, 1.02], mushroom: [-1.42, -.3, 1.32], snail: [-.86, -.62, .74], ladybug: [-1.04, -.44, .96] };
+const WIZ = trace('M-.72 .06 C-.44 -.5 -.3 -1.1 .3 -1.72 C.34 -1.4 .3 -1.22 .5 -1.1 C.34 -1.08 .3 -.98 .34 -.84 C.42 -.5 .58 -.2 .72 .06 Z'), TRICORN = trace('M-1.16 -.02 C-1.02 -.7 -.5 -.94 0 -.94 C.5 -.94 1.02 -.7 1.16 -.02 C.6 -.3 -.6 -.3 -1.16 -.02 Z');
+const WEAR = {
+  flowers(c, lw, t, [, y, w]) { c.beginPath(); c.moveTo(-w, y - .04); c.quadraticCurveTo(0, y + .3, w, y - .04); line(c, lw * 1.5, '#4f8f4a'); [['#ff8fb0', -.86], ['#fff3dc', -.5], ['#ffd23f', -.12], ['#ff8fb0', .26], ['#c9a0ff', .6], ['#fff3dc', .9]].forEach(([col, k], i) => { const x = k * w, Y = y + .15 * (1 - k * k) - .02; for (let p = 0; p < 5; p++) { const a = p / 5 * TAU + i; dot(c, x + cos(a) * .15, Y + sin(a) * .15, .13, .13, INK); } for (let p = 0; p < 5; p++) { const a = p / 5 * TAU + i; dot(c, x + cos(a) * .15, Y + sin(a) * .15, .095, .095, col); } dot(c, x, Y, .08, .08, col === '#ffd23f' ? '#c4682a' : '#ffb02e'); }); },
+  shades(c, lw) { c.beginPath(); c.moveTo(-.22, .04); c.lineTo(-1, -.06); line(c, lw * 1.1); for (const x of [.06, .64]) { c.beginPath(); c.roundRect(x - .27, -.1, .54, .4, .14); fill(c, '#2c2340'); line(c, lw * .8); c.beginPath(); c.moveTo(x - .14, .16); c.lineTo(x + .02, -.02); line(c, lw * .55, '#8f86ee'); } c.beginPath(); c.moveTo(.3, .02); c.lineTo(.42, .02); line(c, lw); },
+  pirate(c, lw, t, [y, , w]) { c.save(); c.translate(0, y + .42); c.scale(w * .98, 1); form(c, TRICORN, '#40364f', '#2a2238', lw, -.2, -.5, 1.1, .6); c.beginPath(); c.moveTo(-1.08, -.1); c.bezierCurveTo(-.94, -.66, -.5, -.86, 0, -.86); c.bezierCurveTo(.5, -.86, .94, -.66, 1.08, -.1); line(c, lw * .55, '#ffd23f'); c.save(); c.translate(.06, -.52); c.scale(.2, .2); heartShape(c); fill(c, '#fff3dc'); c.restore(); c.restore(); dot(c, .63, .12, .22, .23, '#2a2238'); c.beginPath(); c.moveTo(.46, -.06); c.lineTo(-.3, -.42); line(c, lw * .7, '#2a2238'); },
+  wizard(c, lw, t, [y, , w]) { c.save(); c.translate(0, y + .3); c.rotate(sin(t * 3) * .03); form(c, disc(0, .06, w * 1.08, .22), '#7b5fd0', '#5a41a4', lw, -.2, 0, 1, .18); form(c, WIZ, '#8d70e0', '#6248b4', lw, -.2, -.5, .7, 1.2); c.beginPath(); c.moveTo(-.66, -.06); c.quadraticCurveTo(0, .16, .66, -.06); line(c, lw * 1.3, '#ffd23f'); for (const [a, b, r] of [[-.14, -.48, .15], [.18, -.86, .11], [.3, -.32, .1]]) { star5(c, a, b, r, r * .42); fill(c, '#ffe28a'); } c.restore(); },
+  crown(c, lw, t, [y, , w]) { c.save(); c.translate(-.04, y + 1.08); c.scale(1.12, 1.05); drawCrown(c, lw * .85); dot(c, .05, -1.0, .1, .12, '#ff5a6e'); dot(c, -.26, -.96, .07, .08, '#6fc3ff'); dot(c, .36, -.96, .07, .08, '#6fc3ff'); c.restore(); },
+  space(c, lw, t, [y, , w]) { const R = max(1.46, w + .3), Y = -.32 + (y + 1.2) * .3, s = disc(0, Y, R, R * 1.02); s(c); fill(c, 'rgba(190,228,255,.24)'); line(c, lw * 1.5); line(c, lw * .6, '#f4faff'); c.beginPath(); c.arc(0, Y, R * .82, -2.8, -2); line(c, lw * 1.1, 'rgba(255,255,255,.9)'); dot(c, -R * .42, Y - R * .72, .07, .07, '#fff'); c.beginPath(); c.moveTo(R * .5, Y - R * .86); c.lineTo(R * .72, Y - R * 1.3); line(c, lw * 1.4); dot(c, R * .72, Y - R * 1.34, .15, .15, INK); dot(c, R * .72, Y - R * 1.34, .1, .1, (t * 2 | 0) & 1 ? '#ff6a6a' : '#a8485a'); c.beginPath(); c.moveTo(-.9, .72); c.quadraticCurveTo(0, 1.06, .9, .72); line(c, lw * 2.7); line(c, lw * 1.4, '#e6edf6'); },
+};
+
+/* სოფელი: ერთეული px, ძირი (0,0); [სიგანე, სიმაღლე, ნახატი] */
+const plankSign = (c, x, y, k, fn) => { c.save(); c.translate(x, y); c.scale(k, k); mass(c, slab(-17, -13, 34, 26, 5), '#fff0d2', '#d6bd94', -4, -3); fn(c); c.restore(); };
+const BUILD = {
+  work: [172, 168, c => {   // ხის კუნძი რკოს სახურავით
+    mass(c, slab(26, -150, 17, 46, 3), '#a5665a', '#7a4446', -5, 0); bar(c, 23, -152, 23, 7, 2, EDGE); bar(c, 25, -150.500, 19, 4, 1, '#c98a78');
+    const b = trace('M-58 3 C-46 -18 -48 -48 -45 -72 L45 -72 C48 -48 46 -18 58 3 C40 8 28 -1 14 2 C-6 7 -34 -2 -58 3 Z'); mass(c, b, '#c08a58', '#8f5f3a', -11, 0);
+    c.save(); b(c); c.clip(); c.beginPath(); for (const [x, y0, y1] of [[-34, -60, -20], [-24, -30, 0], [30, -62, -36], [38, -26, 0], [22, -18, 2]]) { c.moveTo(x, y0); c.quadraticCurveTo(x + 4, (y0 + y1) / 2, x - 1, y1); } line(c, 3, 'rgba(94,54,30,.45)'); c.restore();
+    mass(c, trace('M-15 3 L-15 -30 C-15 -48 15 -48 15 -30 L15 3 Z'), '#7a4a34', '#563024', -6, 0); c.beginPath(); c.moveTo(0, -42); c.lineTo(0, 1); line(c, 2, 'rgba(40,16,16,.5)'); dot(c, 8, -18, 2.4, 2.4, '#ffd23f');
+    halo(c, -31, -44, 24, '255,214,110', .55); dot(c, -31, -44, 10.500, 10.500, EDGE); dot(c, -31, -44, 8, 8, '#ffe28f'); bar(c, -32, -52, 2, 16, 0, '#7a4a34'); bar(c, -39, -45, 16, 2, 0, '#7a4a34');
+    const r = trace('M-68 -66 C-70 -116 -36 -138 0 -138 C36 -138 70 -116 68 -66 C44 -52 -44 -52 -68 -66 Z'); mass(c, r, '#d9954e', '#a7662f', -12, -7); c.save(); r(c); c.clip(); c.beginPath(); for (let i = -5; i < 7; i++) { c.moveTo(i * 22 - 34, -146); c.quadraticCurveTo(i * 22, -100, i * 22 + 14, -48); c.moveTo(i * 22 + 34, -146); c.quadraticCurveTo(i * 22, -100, i * 22 - 14, -48); } line(c, 2.8, 'rgba(94,48,24,.45)'); c.restore(); r(c); line(c, 2.6, EDGE); dot(c, -34, -110, 13, 6, '#f6c98c', -.6);
+    c.beginPath(); c.moveTo(0, -136); c.quadraticCurveTo(1, -150, 11, -157); line(c, 9, EDGE); line(c, 5, '#8a5a34');
+    plankSign(c, 0, -62, .92, c => { c.save(); c.rotate(-.6); bar(c, -2.500, -4, 5, 17, 2, '#a9744a'); c.beginPath(); c.roundRect(-10, -10, 20, 9, 2.500); fill(c, '#8aa0b4'); line(c, 2, EDGE); c.restore(); });
+  }],
+  camp: [182, 168, c => {   // ჭიანჭველების ციხესიმაგრე
+    for (const x of [-52, 44]) mass(c, slab(x - 8, -118, 24, 60, 4), '#c98f60', '#96623f', -6, 0); for (const x of [-52, 44]) for (const k of [-10, 0, 10]) mass(c, slab(x + 4 + k - 4, -126, 8, 11, 2), '#d9a372', '#a66e48', -2, -2);
+    const b = trace('M-78 3 C-70 -46 -58 -78 -44 -92 L44 -92 C58 -78 70 -46 78 3 C50 9 -50 9 -78 3 Z'); mass(c, b, '#cf9665', '#985f40', -13, 0); c.save(); b(c); c.clip(); for (const [x, y, r] of [[-52, -22, 7], [-40, -60, 5], [44, -64, 6], [54, -26, 8], [26, -80, 4], [-20, -80, 4]]) { dot(c, x, y, r, r * .7, 'rgba(94,48,30,.4)'); dot(c, x - 1, y + 1.500, r * .8, r * .45, 'rgba(255,224,180,.35)'); } c.restore();
+    for (let i = -3; i < 4; i++) mass(c, slab(i * 14 - 5.500, -102, 11, 14, 2), '#d9a372', '#a66e48', -3, -2);
+    halo(c, 0, -20, 40, '255,206,110', .4); mass(c, trace('M-22 4 L-22 -34 C-22 -58 22 -58 22 -34 L22 4 Z'), '#6b4438', '#4a2c2a', -8, 0); c.beginPath(); for (const x of [-11, 0, 11]) { c.moveTo(x, -48 + abs(x) * .5); c.lineTo(x, 3); } line(c, 2.200, 'rgba(30,10,14,.5)'); for (const y of [-34, -10]) bar(c, -21, y, 42, 4, 0, '#8fa0ae');
+    for (const s of [-1, 1]) { c.save(); c.translate(s * 44, -36); mass(c, disc(0, 0, 13, 15), '#5b9be0', '#3a6cb0', -4, -3); star5(c, 0, 0, 8, 3.600); fill(c, '#ffe28a'); c.restore(); }
+    c.beginPath(); c.moveTo(0, -100); c.lineTo(0, -160); line(c, 6, EDGE); line(c, 3, '#f3e2c4'); trace('M2 -158 C16 -164 24 -150 40 -157 L40 -132 C24 -126 16 -140 2 -134 Z')(c); fill(c, '#e2504a'); line(c, 2.400, EDGE); star5(c, 20, -146, 7, 3); fill(c, '#ffe28a');
+  }],
+  tailor: [168, 164, c => {   // ძაფის კოჭა
+    const cap = trace('M-44 -98 C-48 -142 48 -142 44 -98 Z'); mass(c, cap, '#8f7ce6', '#6450b4', -10, -5); for (const [x, y, col] of [[-22, -118, '#ffd23f'], [8, -128, '#ff8fb0'], [26, -112, '#8fe0b4']]) { c.beginPath(); c.moveTo(x, y); c.lineTo(x - 5, y - 15); line(c, 2.400, '#e6edf6'); dot(c, x - 5, y - 16, 5, 5, EDGE); dot(c, x - 5, y - 16, 3.600, 3.600, col); }
+    mass(c, slab(-45, -88, 90, 78, 6), '#ff9db6', '#d8688c', -12, 0); c.save(); slab(-45, -88, 90, 78, 6)(c); c.clip(); c.beginPath(); for (let y = -82; y < -8; y += 7) { c.moveTo(-48, y); c.quadraticCurveTo(0, y + 5, 48, y - 1); } line(c, 2.200, 'rgba(150,40,90,.35)'); c.restore();
+    mass(c, slab(-57, -103, 114, 17, 7), '#d9a86c', '#a6753f', 0, -6); mass(c, slab(-60, -13, 120, 17, 7), '#d9a86c', '#a6753f', 0, -6);
+    mass(c, trace('M-14 -12 L-14 -40 C-14 -58 14 -58 14 -40 L14 -12 Z'), '#7d4a6a', '#58304c', -5, 0); dot(c, 7, -28, 2.400, 2.400, '#ffd23f');
+    halo(c, 31, -52, 24, '255,214,110', .5); dot(c, 31, -52, 12, 12, EDGE); dot(c, 31, -52, 9.500, 9.500, '#ffe28f'); for (const [x, y] of [[-3, -3], [3, -3], [-3, 3], [3, 3]]) dot(c, 31 + x, -52 + y, 1.700, 1.700, '#a6753f');
+    c.beginPath(); c.moveTo(-66, 2); c.lineTo(-30, -84); line(c, 6.500, EDGE); line(c, 3.400, '#e6edf6'); c.beginPath(); c.moveTo(-32, -78); c.bezierCurveTo(-66, -100, -72, -52, -56, -40); line(c, 2.600, '#ff5a7e');
+  }],
+  ruin: [150, 84, c => { for (const [x, y, w, h, a] of [[-40, 0, 54, 12, -.24], [34, -2, 58, 11, .3], [-6, -14, 62, 11, -.08], [14, -30, 44, 10, .62]]) { c.save(); c.translate(x, y - 6); c.rotate(a); mass(c, slab(-w / 2, -h / 2, w, h, 3), '#b08a6c', '#7d5f4c', 0, -3); c.restore(); } mass(c, lobes([-50, -6, 11], [-34, -2, 9]), '#b9aeb0', '#857c86', -4, -4); mass(c, lobes([46, -6, 12], [30, 0, 8]), '#b9aeb0', '#857c86', -4, -4); c.beginPath(); c.moveTo(-14, -28); c.lineTo(-10, -58); line(c, 8, EDGE); line(c, 5, '#b08a6c'); mass(c, slab(-28, -76, 36, 24, 4), '#fff0d2', '#d6bd94', -4, -3); c.beginPath(); c.moveTo(-10, -71); c.lineTo(-10, -57); c.moveTo(-17, -64); c.lineTo(-3, -64); line(c, 4.500, '#6fae4e'); }],
+};
+/* ბებერი ხე: n ნაჭერი უკვე დაბრუნებულია */
+function drawTree(c, n) {
+  const bark = n ? '#a8744e' : '#8f7668', dk = n ? '#744a32' : '#65524c';
+  for (const [x0, y0, x1, y1, w] of [[-8, -130, -86, -196, 17], [8, -136, 88, -204, 17], [0, -140, -26, -236, 14], [2, -140, 36, -246, 13], [-50, -170, -112, -170, 9], [54, -178, 116, -176, 9]]) { c.beginPath(); c.moveTo(x0, y0); c.quadraticCurveTo((x0 + x1) / 2, y0 - 6, x1, y1); line(c, w + 5, EDGE); line(c, w, dk); }
+  const b = trace('M-62 6 C-34 -24 -40 -92 -32 -150 L32 -150 C40 -92 34 -24 62 6 C40 -2 30 10 14 2 C0 8 -16 8 -26 1 C-36 9 -50 0 -62 6 Z'); mass(c, b, bark, dk, -11, 0);
+  c.save(); b(c); c.clip(); c.beginPath(); for (const [x, y0, y1] of [[-22, -140, -108], [24, -136, -100], [-26, -40, -8], [22, -34, -4], [0, -26, 0]]) { c.moveTo(x, y0); c.quadraticCurveTo(x + 5, (y0 + y1) / 2, x - 2, y1); } line(c, 3.400, 'rgba(60,30,24,.4)'); c.restore();
+  const leaf = [['#93a06a', '#69764c'], ['#a5c25c', '#75913f'], ['#8fc655', '#5f9440'], ['#8fd45c', '#57a045']][n];
+  const crown = [[[-92, -196, 17], [94, -206, 15], [-26, -240, 16]], [[-86, -200, 32], [88, -208, 32], [-28, -240, 34], [34, -246, 32], [-116, -172, 18], [118, -178, 18]], [[-92, -196, 42], [94, -204, 42], [-36, -240, 44], [40, -246, 44], [0, -206, 40], [-126, -168, 24], [128, -176, 24]], [[-96, -192, 48], [98, -200, 48], [-42, -242, 52], [46, -248, 52], [2, -206, 48], [0, -270, 40], [-136, -164, 30], [138, -172, 30]]][n];
+  lump(c, crown, leaf[0], leaf[1]); if (n > 1) for (const [x, y] of [[-100, -206], [-52, -258], [52, -262], [104, -214], [6, -222], [-20, -196], [70, -190]].slice(0, n * 2 + 1)) { for (let p = 0; p < 5; p++) dot(c, x + cos(p / 5 * TAU) * 5, y + sin(p / 5 * TAU) * 5, 4.200, 4.200, n > 2 ? '#ffd1e0' : '#fff3dc'); dot(c, x, y, 3, 3, '#ffb02e'); }
+  // სახე: ნაჭრებთან ერთად იღვიძებს
+  for (const s of [-1, 1]) { const x = s * 13, y = -92; if (!n || n === 1 && s > 0) { c.beginPath(); c.arc(x, y - 2, 6.500, .25, PI - .25); line(c, 3); } else { dot(c, x, y, 7.500, 8.500, '#fff6e4'); line(c, 2.200); dot(c, x + 1, y + 1.500, 3.800, 4.800, INK); dot(c, x + 2.200, y - .8, 1.400, 1.600, '#fff'); } }
+  c.beginPath(); if (!n) { c.moveTo(-7, -66); c.quadraticCurveTo(0, -70, 7, -66); } else c.arc(0, -76, 9 + n, .35, PI - .35); line(c, 3.200); if (n > 1) for (const s of [-1, 1]) dot(c, s * 23, -78, 5.500, 3.400, 'rgba(255,150,120,.6)');
+}
+function drawSeedStone(c, n, t, r) {   // დიდი თესლი: სამი ნაჭერი, ნაპოვნი ანათებს
+  const s = trace('M0 -1.2 C.72 -.72 .94 .1 .74 .56 C.5 1.06 -.5 1.06 -.74 .56 C-.94 .1 -.72 -.72 0 -1.2 Z'), cut = [[[-2, -2], [0, -2], [.06, -.1], [-2, .5]], [[0, -2], [2, -2], [2, .5], [.06, -.1]], [[-2, .5], [.06, -.1], [2, .5], [2, 2], [-2, 2]]];
+  c.save(); c.scale(r, r); if (n) { const k = .5 + .12 * sin(t * 2.6); halo(c, 0, 0, 2.6, '120,255,160', k * (.4 + n * .2)); } s(c); fill(c, 'rgba(42,18,32,.5)'); s(c); c.save(); c.clip(); cut.forEach((p, i) => { if (i < n) { poly(c, p); fill(c, ['#7df5a0', '#4fdd82', '#35c46c'][i]); } }); if (n) dot(c, -.3, -.34, .13, .3, '#e8fff0', .4); for (const p of cut) { poly(c, p); line(c, .09, n > 2 ? '#d8ffe4' : INK); } c.restore(); s(c); if (n < 3) c.setLineDash(n ? [] : [.2, .16]); line(c, .15); c.setLineDash([]); c.restore();
+}
+ICON.village = c => { c.translate(0, 38); c.scale(.56, .56); BUILD.work[2](c); };
+ICON['item-g'] = c => { c.translate(0, 1); c.scale(38, 38); drawAcorn(c, .15); }; ICON['item-s'] = c => { c.translate(0, 2); c.scale(37, 37); drawGift(c, .13); }; ICON['item-t'] = c => { c.scale(34, 34); drawPiece(c, .14); };
+for (const k in MATE) ICON[k] = c => { c.translate(k === 'ant' ? 0 : k === 'squirrel' ? 7 : 5, k === 'ant' ? 14 : 12); c.scale(k === 'squirrel' ? 21 : 23, k === 'squirrel' ? 21 : 23); drawMate(c, k, { t: 0, lw: .16 }); };
+for (const k in SUIT) ICON[k] = c => { c.translate(2, k === 'space' ? 9 : 17); const z = k === 'space' ? 23 : 25; c.scale(z, z); drawHero(c, { t: .3, run: .1, face: 1, s: .3, lw: .15, suit: k }); };
+ICON.none = c => { ell(c, 0, 0, 30); line(c, 7, 'rgba(255,243,220,.6)'); c.beginPath(); c.moveTo(-20, 20); c.lineTo(20, -20); line(c, 7, 'rgba(255,243,220,.6)'); };
 function icon(el, name) { const c = el.getContext('2d', CPU), k = min(el.width, el.height) / 104; c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, el.width, el.height); c.setTransform(k, 0, 0, k, el.width / 2, el.height / 2); c.lineJoin = c.lineCap = 'round'; ICON[name](c); }
 
 /* ═════════ წინასწარ დახატული სპრაიტები ═════════ */
@@ -2375,11 +2707,12 @@ function buildSprites(k) {
   sprK = k; wardrobe.clear();
   const sc = (r, fn) => c => { c.scale(r, r); fn(c); };
   SP = {
-    foe: {}, shot: {},
+    foe: {}, shot: {}, vil: {},
     cap: make(42, sc(20, c => drawCap(c, .11)), true),
     gem: [6.5, 8.5, 11].map(r => make(r * 3, sc(r, c => drawGem(c, 2 / r)))),
     heart: make(30, sc(11, c => drawHeart(c, .19))),
     seed: make(22, c => drawSeed(c, 5)),
+    nut: make(24, drawNut),
     sword: make(46, drawSword),
     flame: make(56, drawFlame),
     bee: [0, 1].map(i => make(38, c => drawBee(c, i))),
@@ -2455,7 +2788,7 @@ function resize() {
   VS = clamp(sqrt(vw * vh) / 560, .7, 2.6);   // ყველა ტელეფონზე ერთნაირი ფართობი ჩანს
   if (abs(dpr * VS / (sprK || 99) - 1) > .06) buildSprites(dpr * VS);
 }
-addEventListener('resize', () => { resize(); fit = null; if (G.mode === 'map') drawTrail(); });
+addEventListener('resize', () => { resize(); fit = null; if (G.mode === 'map') drawTrail(); if (G.mode === 'village') drawPlots(); });
 
 let K = 1, OX = 0, OY = 0;
 function put(s, x, y, sx = 1, sy = sx, rot = 0, img = s.c) {
@@ -2500,6 +2833,8 @@ function pointer(q) {   // ისარი, თუ მიზანი ეკრ�
 function render(real) {
   if (G.mode === 'menu') return poster(clock);
   if (G.mode === 'map') return trailView(clock);
+  if (G.mode === 'village') { villageTick(real); villageView(clock); return drawBubble(); }
+  if (G.mode === 'story') return storyView(clock);
   const h = H, ease = 1 - exp(-8 * real);
   camX += (h.x + h.vx * .14 - camX) * ease; camY += (h.y + h.vy * .14 - camY) * ease;
   K = VS * lerp(1, .8, h.vs) * dpr;
@@ -2553,7 +2888,8 @@ function render(real) {
   const vr = h.roll > 0 ? h.ball.r : lerp(BAL.hero.r[0], BAL.hero.r[1], h.vs);
   put(SP.shadow, h.x + vr * .12, h.y + vr * .98, vr / 18 * (h.fly > 0 ? .7 : 1));
   E.sort((a, b) => a.y + a.r - b.y - b.r);
-  const later = [[h.y + vr, () => heroNow(vr)]];   // გმირი და გვირილა მტრებს შორის სწორ სიღრმეზე იხატება
+  const later = [[h.y + vr, () => heroNow(vr)]];   // გმირი, ჯარისკაცი და გვირილა მტრებს შორის სწორ სიღრმეზე იხატება
+  if (A) { mateRing(); later.push([A.y + A.r, mateNow]); }
   if (G.st.goal === 'defend') { put(SP.shadow, 2, 7, 1.7); later.push([8, () => { world(); g.save(); WARD[G.st.world.id](g, max(0, G.petals), clock); g.restore(); }]); }
   standing(x0, y0, x1, y1, (s, x, y, ph) => {   // დიდი ნივთები; გმირი თუ უკან დგას, გამჭვირვალე ხდება
     const d = h.y + vr < y ? hypot((h.x - x) / (s.W * .5 + 34), (h.y - y + s.H * .45) / (s.H * .5 + 34)) : 9; later.push([y, () => putStand(s, x, y, ph, clamp((d - .55) * 2, .38, 1))]);
@@ -2567,7 +2903,7 @@ function render(real) {
   for (const s of spits) put(shotOf(s.kind), s.x, s.y, 1, 1, s.kind === 'drop' ? s.a || .001 : clock * 4);
 
   if (U.blade && G.mode !== 'end') for (let i = 0, m = U.blade + 1, R = bladeR(); i < m; i++) { const a = G.t * 2.9 + i / m * TAU; if (U.blaze) put(SP.flame, h.x + cos(a) * R, h.y + sin(a) * R + 9, 1.25 + .4 * h.vs, 1.35 + .4 * h.vs + .15 * sin(clock * 20 + i)); put(SP.sword, h.x + cos(a) * R, h.y + sin(a) * R, 1 + .5 * h.vs, 1 + .5 * h.vs, a + PI / 2 + .35); }
-  for (const s of S) put(SP.seed, s.x, s.y, s.r / 5, s.r / 5, s.a || .001);
+  for (const s of S) put(s.nut ? SP.nut : SP.seed, s.x, s.y, s.r / 5, s.r / 5, s.a || .001);
 
   // ფუტკრები, ელვა, ქარბორბალა
   for (const c of C) {
@@ -2662,6 +2998,154 @@ function heroNow(vr) {
   drawHero(g, { who: G.who, up: lift > 0, t: clock, run: clamp(hypot(h.vx, h.vy) / 90, 0, 1), face: h.face, s: h.s, lw: lerp(.17, .085, h.vs), ouch: h.ouch > 0 || G.mode === 'end' && h.hp <= 0, blink: clock % 3.4 < .1 });
 }
 
+function mateRing() {   // ყვითელი რგოლი: ეს მეგობარია. რგოლი ძალასთან ერთად ილევა და დასვენებისას ისევ ივსება
+  const a = A, r = a.r, k = a.out > 0 ? 1 - a.out / SQUAD.rest : a.hp / a.hp0; put(SP.shadow, a.x + 2, a.y + r * .94, r / 17); world(); g.lineCap = 'round';
+  ell(g, a.x, a.y + r * .9, r * 1.45, r * .58); line(g, 4.500, 'rgba(42,18,32,.45)'); g.beginPath(); g.ellipse(a.x, a.y + r * .9, r * 1.45, r * .58, 0, -PI / 2, -PI / 2 + TAU * clamp(k, .02, 1)); line(g, 2.600, a.out > 0 ? 'rgba(255,243,220,.75)' : '#ffe28a');
+}
+function mateNow() {
+  const a = A, r = a.r * (1 + max(0, a.act) * .3), roll = a.st > 0 && a.kind === 'hedgehog', jig = a.ouch > 0 ? sin(clock * 70) * 1.2 : 0;
+  g.setTransform(K * r, 0, 0, K * r, OX + (a.x + jig) * K, OY + (a.y - (a.st === 2 ? 3 : 0)) * K);
+  drawMate(g, a.kind, { t: clock, run: a.out > 0 ? 0 : clamp(hypot(a.vx, a.vy) / 90, 0, 1), face: roll ? 1 : a.face, act: clamp(a.act / .3, 0, 1), lw: lerp(.17, .11, a.vb), out: a.out > 0, ball: roll ? a.spin + .001 : 0, blink: (clock + 1.7) % 3.9 < .1 });
+}
+
+/* ═════════ სოფელი ═════════ */
+const treeLevel = () => STAGES.filter(s => s.no === PER && starsOf(s) & 1).length;   // რამდენი ნაჭერია დაბრუნებული
+const plots = () => Object.keys(HOUSE).filter(k => save.built[k] || isOpen(WORLDS.findIndex(w => w.id === HOUSE[k].need[0])));
+const lacks = k => max(0, HOUSE[k].need[1] - save.items[HOUSE[k].need[0]]);
+const canBuild = () => plots().filter(k => !save.built[k] && !lacks(k));
+const useful = w => Object.keys(HOUSE).some(k => HOUSE[k].need[0] === w && !save.built[k]);   // აქვს თუ არა ნივთს კიდევ დანიშნულება
+const itemName = (w, n) => WORLDS.find(q => q.id === w).item[n === 1 ? 0 : 1];
+const paintItems = el => el.querySelectorAll('canvas[data-item]').forEach(c => icon(c, 'item-' + c.dataset.item));
+const itemPic = w => `<canvas data-item="${w}" width="66" height="66"></canvas>`;
+const freshIn = k => k === 'camp' ? inReach(MATE).some(q => q !== 'ant' && !save.seen.includes(q)) : k === 'tailor' ? inReach(SUIT).some(q => !save.seen.includes(q)) : k === 'work' ? Object.keys(PERK).every(q => !perk(q)) && save.coins >= COST[0] : false;
+const villageNews = () => canBuild().length > 0 || Object.keys(HOUSE).some(k => save.built[k] && freshIn(k));
+let folk = [], bubble = null, dust = [], raised = {}, villageBack = goMenu, meadow = null, YARD = {};
+function goVillage(back = villageBack) { villageBack = back; tell('intro', () => { G.mode = 'village'; bubble = null; purse(); settle(); show('village'); drawPlots(); }); }
+const WALK = [[.5, .58], [.52, .8], [.64, .81], [.45, .93], [.6, .95], [.76, .74], [.42, .8], [.37, .68], [.92, .66], [.64, .66]];
+function settle() {   // ვინ სეირნობს სოფელში
+  const all = [hero(), ...heroes().filter(k => k !== hero()), ...Object.keys(MATE).filter(mateOwned)];
+  folk = all.map((k, i) => { const old = folk.find(f => f.k === k); return old || { k, x: WALK[i][0], y: WALK[i][1], tx: WALK[i][0], ty: WALK[i][1], wait: 1 + i * .8, face: i % 2 ? -1 : 1, run: 0, n: 0 }; });
+}
+function speak(k, text, sec = 3.4) { bubble = { k: folk.some(f => f.k === k) ? k : folk[0].k, text, at: clock + sec }; }
+const yard = (top = 64, bottom = vh - 14) => { const H = bottom - top; return { top, H, u: clamp(min(vw / 390, H / 640), .5, 1.7) }; };
+const spot = (Y, [x, y]) => { const w = min(vw, 620); return [(vw - w) / 2 + x * w, Y.top + y * Y.H]; };
+function drawPlots() {
+  const Y = yard(); $('goods').innerHTML = WORLDS.map(w => w.id).filter(w => useful(w) && isOpen(WORLDS.findIndex(q => q.id === w))).map(w => `<span class="tally">${itemPic(w)}<span>${save.items[w]}</span></span>`).join('');
+  $('plots').innerHTML = plots().filter(k => !(HOUSE[k].only && save.built[k])).map(k => {
+    const h = HOUSE[k], has = save.built[k], [x, y] = spot(Y, h.at), q = Y.u * h.size, W = (h.only ? 104 : 150) * q, T = (has ? 140 : h.only ? 60 : 84) * q;
+    return `<button class="plot${has ? '' : lacks(k) ? ' wait' : ' can'}${has && freshIn(k) || !has && !lacks(k) ? ' dot' : ''}" data-k="${k}" style="left:${x - W / 2}px;top:${y - T}px;width:${W}px;height:${T}px" aria-label="${has ? h.name : `Build ${h.name}, ${h.need[1]} ${itemName(...h.need)}`}"><span style="left:${clamp(x, 62, vw - 62) - x + W / 2}px"><b>${h.name}</b>${has ? '' : `<em>${itemPic(h.need[0])}${min(save.items[h.need[0]], h.need[1])}/${h.need[1]}</em>`}</span></button>`; }).join('');
+  paintItems($('village'));
+}
+function visit(b) {
+  const k = b.dataset.k, h = HOUSE[k];
+  if (!save.built[k]) {
+    if (lacks(k)) { const n = lacks(k); b.classList.remove('no'); void b.offsetWidth; b.classList.add('no'); sfx.no(); return speak(hero(), `${h.name}${h.text ? ': ' + h.text : ''}. Win ${WORLDS.find(w => w.id === h.need[0]).name} stages for ${n} more ${itemName(h.need[0], n)}!`); }
+    save.items[h.need[0]] -= h.need[1]; save.built[k] = 1; if (k === 'camp' && !save.mate) save.mate = 'ant'; keep(); raised[k] = clock; purse(); settle(); drawPlots(); sfx.win(); buzz(40);
+    const [x, y] = spot(yard(), h.at); for (let i = 0; i < 26; i++) { const a = rand(0, TAU), v = rand(40, 190); dust.push({ x: x + rand(-40, 40), y: y - rand(0, 40), vx: cos(a) * v, vy: sin(a) * v - 50, l: rand(.4, .9), l0: .9, r: rand(3, 8), c: ['#ffe28a', '#fff3dc', '#cfa67c'][i % 3] }); }
+    return speak(k === 'camp' ? 'ant' : hero(), { work: 'The Workshop is ready! Coins make us stronger here.', camp: 'Reporting for duty! I will fight by your side.', tailor: 'New costumes! Who wants a hat?' }[k] || 'Look how pretty our village is now!', 4);
+  }
+  const back = () => goVillage(); if (k === 'work') goShop(back); else if (k === 'camp') goPick('mate', back); else goPick('suit', back);
+}
+function chatAt(px, py) { const Y = yard(); let best = null, bd = 46; for (const f of folk) { const [x, y] = spot(Y, [f.x, f.y]), d = hypot(px - x, py - y + 8); if (d < bd) { bd = d; best = f; } } if (!best) return; const l = CHAT[best.k]; speak(best.k, l[best.n++ % l.length]); best.wait = 3.4; best.tx = best.x; best.ty = best.y; sfx.pick(); }
+
+function paintMeadow(c, w, h, top, H, n, night) {
+  const hor = top + H * .33, sky = c.createLinearGradient(0, 0, 0, hor), S = night ? ['#1f1a48', '#6a4688'] : [['#8ea6b8', '#d9d2c4'], ['#7fc0de', '#ffe7bd'], ['#6cc2e8', '#ffeebd'], ['#58bdf0', '#fff1b8']][n];
+  sky.addColorStop(0, S[0]); sky.addColorStop(1, S[1]); c.fillStyle = sky; c.fillRect(0, 0, w, hor + 60);
+  if (night) { for (let i = 0; i < 46; i++) dot(c, hash(i, 1) * w, hash(i, 2) * hor, .8 + hash(i, 3) * 1.4, .8 + hash(i, 3) * 1.4, 'rgba(255,246,214,.8)'); dot(c, w * .8, top + H * .1, 26, 26, '#fff1c4'); dot(c, w * .8 - 9, top + H * .1 - 5, 23, 23, '#3a2c66'); }
+  else { halo(c, w * .16, hor - H * .2, H * .3, '255,240,180', .75); for (const [x, y, k] of [[.14, .1, 1], [.84, .07, 1.2], [.68, .19, .7]]) for (const [a, b, r] of [[-22, 4, 15], [0, -4, 20], [22, 4, 14], [0, 8, 14]]) dot(c, x * w + a * k, top + y * H + b * k, r * k * 1.15, r * k * .8, 'rgba(255,255,255,.62)'); }
+  const hill = (y, a, f, col) => { c.beginPath(); c.moveTo(0, hor + 80); for (let x = 0; x <= w + 12; x += 12) c.lineTo(x, y - sin(x / w * f + 1.2) * a - sin(x / w * f * 2.2) * a * .3); c.lineTo(w + 12, hor + 80); c.closePath(); fill(c, col); };
+  const G1 = night ? ['#443468', '#372a58', '#33284f', '#1d1738'] : [['#9aa98a', '#869a76', '#8a9a68', '#5d6e47'], ['#a8c98a', '#8fbc6c', '#93b85a', '#5f8a3f'], ['#a5d58a', '#88c667', '#92c858', '#5b963e'], ['#a2dd88', '#80cf66', '#90d457', '#519c3e']][n];
+  hill(hor - H * .03, H * .045, 6, G1[0]); hill(hor + H * .015, H * .035, 8, G1[1]);
+  const gr = c.createLinearGradient(0, hor, 0, h); gr.addColorStop(0, G1[2]); gr.addColorStop(1, G1[3]); c.fillStyle = gr; c.beginPath(); c.moveTo(0, h); for (let x = 0; x <= w + 12; x += 12) c.lineTo(x, hor + H * .06 + sin(x * .012 + 1) * 5); c.lineTo(w + 12, h); c.closePath(); c.fill();
+  // ბილიკი ხიდან სახლებისკენ
+  const Y = { top, H }, p = (x, y) => spot(Y, [x, y]), road = (pts, wd, col) => { c.beginPath(); c.moveTo(...p(...pts[0])); for (let i = 1; i + 1 < pts.length; i += 2) c.quadraticCurveTo(...p(...pts[i]), ...p(...pts[i + 1])); c.lineCap = 'round'; line(c, wd, col); };
+  const net = [[[.5, .5], [.44, .72], [.52, 1.05]], [[.22, .59], [.3, .7], [.49, .68]], [[.78, .63], [.7, .72], [.49, .74]], [[.23, .885], [.4, .94], [.5, .88]], [[.86, .93], [.7, .96], [.5, .88]]], cols = night ? ['#4c3b62', '#5d4a74'] : [['#a49a80', '#bdb195'], ['#c9ab7c', '#e6cf9f'], ['#d1b07a', '#f0d8a2'], ['#d6b274', '#f6dda2']][n], q = H / 640;
+  for (const [k, col] of [[40, cols[0]], [31, cols[1]]]) for (const r of net) road(r, k * q, col);
+  for (let i = 0; i < 90; i++) { const x = hash(i, 41) * w, y = hor + H * .08 + hash(i, 42) * (h - hor - H * .08), r = hash(i, 43); if (r < .5) { c.beginPath(); for (const d of [-4, 0, 4]) { c.moveTo(x, y); c.quadraticCurveTo(x + d * .4, y - 6, x + d, y - 8 - r * 6); } line(c, 2, night ? 'rgba(110,90,150,.5)' : n ? 'rgba(66,120,50,.55)' : 'rgba(80,92,66,.5)'); } else if (n && r < .5 + n * .09) { for (let k = 0; k < 5; k++) dot(c, x + cos(k / 5 * TAU) * 3.200, y + sin(k / 5 * TAU) * 3, 2.400, 2.300, ['#fff', '#ffd1e0', '#ffe28a'][i % 3]); dot(c, x, y, 1.800, 1.800, '#ffb02e'); } }
+}
+const villageSprite = name => SP.vil[name] || (SP.vil[name] = (() => { const [W, h, fn] = name.startsWith('tree') ? [360, 330, c => drawTree(c, +name[4])] : BUILD[name], H = h + 28; return { ...make(W, c => { c.translate(0, H / 2 - 16); fn(c); }, false, H), W, H }; })());
+const decoSprite = name => SP.vil[name] || (SP.vil[name] = (() => { const [W, h, n, fps, , fn] = STAND[name], H = h + 28; return { W, H, fps, f: Array.from({ length: n }, (_, i) => make(W, c => { c.translate(0, H / 2 - 16); fn(c, i); }, false, H)) }; })());
+function stamp(s, x, y, k, pop = 1) { const f = s.f ? s.f[s.fps ? floor(clock * s.fps) % s.f.length : 0] : s, a = dpr * k; g.setTransform(dpr, 0, 0, dpr, 0, 0); ell(g, x + 3 * k, y + 1, s.W * .4 * k * pop, 9 * k); fill(g, 'rgba(30,24,20,.25)'); g.setTransform(a * (2 - pop), 0, 0, a * pop, x * dpr, y * dpr); g.drawImage(f.c, -f.w / 2, 16 - (f.h + s.H) / 2, f.w, f.h); }
+/* o: top, bottom არეალი; n ხის დონე; has(k) აშენებულია; crew მცხოვრებლები; big ყველა დიდია; rays სხივები ხის უკან */
+function villageView(t, o = {}) {
+  const Y = YARD = yard(o.top, o.bottom), { top, H, u } = Y, n = o.n ?? treeLevel(), key = [vw, vh, dpr, top, H, n, !!o.night].join(), has = o.has || (k => save.built[k]), crew = o.crew || folk;
+  if (meadow?.key !== key) { const c = document.createElement('canvas'), x = c.getContext('2d', CPU); c.width = cv.width; c.height = cv.height; x.setTransform(dpr, 0, 0, dpr, 0, 0); x.lineJoin = x.lineCap = 'round'; paintMeadow(x, vw, vh, top, H, n, o.night); meadow = { key, c: bitmap(c) }; }
+  g.setTransform(dpr, 0, 0, dpr, 0, 0); g.lineJoin = g.lineCap = 'round'; g.drawImage(meadow.c, 0, 0, vw, vh);
+  const [tx, ty] = spot(Y, [.5, .475]), tk = .76 * u, sy = ty - 208 * tk;
+  if (o.rays) { g.fillStyle = 'rgba(190,255,190,.2)'; g.beginPath(); for (let i = 0; i < 12; i++) { const a = i / 12 * TAU + t * .12; g.moveTo(tx, sy); g.lineTo(tx + cos(a) * 900, sy + sin(a) * 900); g.lineTo(tx + cos(a + .24) * 900, sy + sin(a + .24) * 900); g.closePath(); } g.fill(); }
+  if (n > 1 && !o.night) for (let i = 0; i < n; i++) { const p = (t * .035 * (1 + i * .3) + i * .37) % 1.2 - .1, x = p * vw, y = top + H * (.06 + i * .055) + sin(t * 1.4 + i) * 6, f = sin(t * 9 + i * 2) * 5; g.beginPath(); g.moveTo(x - 9, y - f); g.quadraticCurveTo(x - 4, y - 4, x, y); g.quadraticCurveTo(x + 4, y - 4, x + 9, y - f); line(g, 2.600, 'rgba(60,50,90,.75)'); }
+  const list = [[ty, () => { stamp(villageSprite('tree' + n), tx, ty, tk); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.save(); g.translate(tx, sy + sin(t * 1.6) * 2); drawSeedStone(g, n, t, 25 * tk * (1 + n * .1)); g.restore(); }]];
+  for (const k in HOUSE) {
+    const h = HOUSE[k], [x, y] = spot(Y, h.at), q = u * h.size, on = has(k); if (!on && (o.crew || !plots().includes(k))) continue;
+    const p = clamp((clock - (raised[k] ?? -9)) / .55, 0, 1), pop = p < 1 ? 1 + sin(p * PI * 1.5) * (1 - p) * .6 - (1 - p) * .8 : 1;
+    list.push([y, () => { if (!on) { stamp(villageSprite('ruin'), x, y, q * (h.only ? .62 : .95)); return; } stamp(h.only ? decoSprite(h.only) : villageSprite(k), x, y, q, pop); if (k === 'work') for (let i = 0; i < 3; i++) { const s = (t * .32 + i / 3) % 1; g.setTransform(dpr, 0, 0, dpr, 0, 0); g.globalAlpha = (1 - s) * .5; ell(g, x + (35 + s * 14 + sin(t + i) * 4) * q, y - (152 + s * 46) * q, (5 + s * 9) * q); fill(g, '#fff'); g.globalAlpha = 1; } }]);
+  }
+  if (has('lamps')) for (const at of [[.06, .72], [.64, .5]]) { const [x, y] = spot(Y, at); list.push([y, () => stamp(decoSprite('lamp'), x, y, u * .66)]); }
+  for (const f of crew) { const [x, y] = spot(Y, [f.x, f.y]); f.px = x; f.py = y; list.push([y, () => person(f, x, y, u * (o.big ? f.size || 40 : MATE[f.k] ? 15 : 16.5), t)]); }
+  list.sort((a, b) => a[0] - b[0]); for (const q of list) q[1]();
+  g.setTransform(dpr, 0, 0, dpr, 0, 0); for (const d of dust) { ell(g, d.x, d.y, d.r * d.l / d.l0); fill(g, d.c); }
+}
+function person(f, x, y, r, t) {
+  const j = f.run > 0 ? 0 : max(0, sin(t * 2.2 + x)) * r * .08; g.setTransform(dpr, 0, 0, dpr, 0, 0); ell(g, x, y + r * .2, r * 1.05, r * .28); fill(g, 'rgba(30,24,20,.3)');
+  g.save(); g.translate(x, y - r * .78 - j); g.scale(r, r); const o = { t, run: f.run, face: f.face, s: .3, lw: .14, blink: (t + x * .013) % 3.7 < .11, who: f.k }; if (MATE[f.k]) drawMate(g, f.k, o); else drawHero(g, o); g.restore();
+}
+function villageTick(dt) {
+  for (const f of folk) {
+    const dx = f.tx - f.x, dy = f.ty - f.y, d = hypot(dx, dy);
+    if (d > .012) { const v = .075 * dt; f.x += dx / d * v; f.y += dy / d * v; f.run = .55; f.face = dx < 0 ? -1 : 1; }
+    else { f.run = 0; if ((f.wait -= dt) < 0) { const q = WALK[floor(random() * WALK.length)]; if (hypot(q[0] - f.x, q[1] - f.y) < .42) { f.tx = clamp(q[0] + rand(-.03, .03), .06, .94); f.ty = q[1] + rand(-.015, .015); } f.wait = rand(2, 6); } }
+  }
+  for (let i = dust.length; i--;) { const d = dust[i]; if ((d.l -= dt) <= 0) { dust.splice(i, 1); continue; } d.x += d.vx * dt; d.y += d.vy * dt; d.vy += 260 * dt; d.vx *= 1 - 2 * dt; }
+}
+function drawBubble() {
+  const b = $('bubble'), f = bubble && clock < bubble.at && folk.find(f => f.k === bubble.k); b.hidden = !f; if (!f) { bubble = null; return; }
+  if (b.textContent !== bubble.text) b.textContent = bubble.text;
+  const w = b.offsetWidth / 2, x = clamp(f.px, w + 7, vw - w - 7); b.style.setProperty('--x', clamp(f.px - x, 18 - w, w - 18) + 'px'); b.style.transform = `translate(${round(x - w)}px,${round(f.py - 46 * YARD.u - b.offsetHeight - 9)}px)`;
+}
+
+/* ═════════ ისტორია ═════════ */
+let tale = null;   // { id, pages, i, at, then }
+function tell(id, then) {   // თუ ეს ნაწილი უკვე ნახა, პირდაპირ აგრძელებს
+  if (!STORY[id] || save.tale.includes(id)) return then();
+  tale = { id, pages: STORY[id], i: -1, at: 0, then }; G.mode = 'story'; show('story'); turnPage();
+}
+function turnPage(skip) {
+  if (!tale) return; if (skip || ++tale.i >= tale.pages.length) { const { id, then } = tale; tale = null; save.tale.push(id); keep(); return then(); }
+  const [scene, text] = tale.pages[tale.i]; tale.at = clock; $('taleText').textContent = text; $('taleDots').innerHTML = tale.pages.length > 1 ? tale.pages.map((_, i) => `<i class="${i === tale.i ? 'on' : ''}"></i>`).join('') : ''; $('skip').hidden = tale.pages.length < 2 || tale.i === tale.pages.length - 1;
+  if (scene === 'snow') dress('s4'); if (scene === 'toys') dress('t10'); if (tale.i) sfx.pick();
+}
+const CROWD = [['acorn', .36, .66, 46, 1], ['squirrel', .74, .7, 34, -1], ['snail', .14, .72, 34, 1], ['ant', .56, .82, 38, -1], ['hedgehog', .63, .95, 34, -1], ['mushroom', .22, .92, 42, 1]].map(([k, x, y, size, face]) => ({ k, x, y, size, face, run: 0 }));
+function kingAt(kind, x, y, r, t, face, piece) {
+  const s = foe(kind)[0], R = KIND[kind].r, k = r / R, q = 1 + sin(t * 2.4 + x) * .025; g.setTransform(dpr, 0, 0, dpr, 0, 0); ell(g, x, y + r * .9, r * .95, r * .2); fill(g, 'rgba(14,8,30,.5)'); g.setTransform(dpr * k * face * (2 - q), 0, 0, dpr * k * q, x * dpr, (y - (q - 1) * r) * dpr); g.drawImage(s.c, -s.w / 2, -s.h / 2, s.w, s.h);
+  if (piece) { g.setTransform(dpr, 0, 0, dpr, 0, 0); const Y = y - r * 1.62 + sin(t * 2 + x) * 4; halo(g, x, Y, 34, '120,255,160', .75); g.save(); g.translate(x, Y); g.rotate(sin(t + x) * .3); g.scale(15, 15); poly(g, [[-.7, .5], [-.3, -.9], [.8, -.4], [.6, .8]]); fill(g, '#6df29a'); line(g, .16); poly(g, [[-.4, .2], [-.2, -.6], [.1, -.5]]); fill(g, '#e0ffe9'); g.restore(); }
+}
+const SCENE = {
+  home(t, h) { villageView(t, { top: 0, bottom: h, n: 3, has: k => k !== 'fir' && k !== 'castle' && k !== 'lamps' && k !== 'balloons', crew: CROWD, big: true }); },
+  end(t, h) { villageView(t, { top: 0, bottom: h, n: 3, has: () => true, crew: CROWD, big: true, rays: true }); },
+  piece(t, h) { villageView(t, { top: 0, bottom: h, n: max(1, treeLevel()), has: k => save.built[k], crew: CROWD.slice(0, 4).map(f => ({ ...f, size: 18 })), big: true, rays: true }); },
+  kings(t, h) {
+    villageView(t, { top: 0, bottom: h, n: 0, night: true, has: () => false, crew: [] }); const u = min(vw / 390, h / 600), c = vw / 2;
+    kingAt('bauble', c - 118 * u, h * .73, 48 * u, t, 1, true); kingAt('robot', c + 118 * u, h * .72, 50 * u, t + 1, -1, true); kingAt('king', c, h * .77, 68 * u, t + 2, 1, true);
+    person({ k: 'acorn', run: 0, face: 1 }, c - 60 * u, h * .945, 12 * u, t); person({ k: 'snail', run: 0, face: -1 }, c + 62 * u, h * .94, 12 * u, t);
+  },
+  crumbs(t, h) {
+    const p = (t - tale.at) % 5 / 5, grow = clamp(p * 1.35, 0, 1), c = vw / 2, y = h * .82, r = min(vw, h) * lerp(.045, .15, grow * grow * (3 - 2 * grow)), gr = g.createLinearGradient(0, 0, 0, h); g.setTransform(dpr, 0, 0, dpr, 0, 0); gr.addColorStop(0, '#1d2b4e'); gr.addColorStop(.6, '#2f5a5a'); gr.addColorStop(1, '#3d6d3f'); g.fillStyle = gr; g.fillRect(0, 0, vw, vh);
+    for (let i = 0; i < 15; i++) { const x = (i + .5) / 15 * vw + (hash(i, 7) - .5) * 26, H1 = h * (.34 + hash(i, 8) * .36), s = sin(t * 1.1 + i) * 7, w = 9 + hash(i, 9) * 9; if (abs(x - c) < vw * .1) continue; g.beginPath(); g.moveTo(x - w, y + 30); g.quadraticCurveTo(x - w * .6, y - H1 * .5, x + s, y - H1); g.quadraticCurveTo(x + w * .7, y - H1 * .45, x + w, y + 30); g.closePath(); fill(g, i % 2 ? '#26543a' : '#2f6644'); }
+    g.fillStyle = '#2c5236'; g.fillRect(0, y + 10, vw, vh); halo(g, c, y - r, r * 3.4, '120,255,160', .35); for (let i = 0; i < 14; i++) { const q = (t * .34 + hash(i, 12)) % 1, x = lerp(hash(i, 13) * vw, c, q * q), Y = lerp(-20, y - r * .8, q), z = (1 - q * .4) * (7 + hash(i, 14) * 6); halo(g, x, Y, z * 2.6, '120,255,160', .4); g.save(); g.translate(x, Y); g.rotate(sin(t * 2 + i) * .4); g.scale(z, z); drawGem(g, .2); g.restore(); }
+    ell(g, c, y + 8, r * 1.1, r * .26); fill(g, 'rgba(10,20,20,.45)'); g.save(); g.translate(c, y - r * .8); g.scale(r, r); drawHero(g, { t, run: .25, face: 1, s: grow, lw: lerp(.16, .1, grow), who: 'acorn' }); g.restore();
+  },
+  snow(t, h) { shot(t, h, 'bauble', [[-128, -150], [132, -128], [-150, 60], [146, 84]]); },
+  toys(t, h) { shot(t, h, 'robot', [[-138, -140], [140, -120], [-146, 70], [150, 96]]); },
+};
+function shot(t, h, boss, spots) {   // სამყაროს პირველი კადრი: ბოსი, მისი ნაჭერი და პატარა გმირი
+  const u = min(vw / 390, h / 600); K = dpr * u; OX = cv.width / 2; OY = h * .46 * dpr; ground(-OX / K - 20, -OY / K - 20, (cv.width - OX) / K + 20, (cv.height - OY) / K + 20);
+  spots.forEach(([x, y], i) => putStand(SP.stand[i % SP.stand.length], x, y, i * 3)); drift(); kingAt(boss, vw / 2, h * .42, 88 * u, t, 1, true); person({ k: 'acorn', run: 0, face: 1 }, vw / 2 - 26 * u, h * .83, 16 * u, t); if (save.built.camp) person({ k: 'ant', run: 0, face: 1 }, vw / 2 - 66 * u, h * .86, 14 * u, t);
+}
+function storyView(t) {
+  if (!tale) return; const h = max(vh * .5, $('tale').getBoundingClientRect().top + 14); SCENE[tale.pages[max(0, tale.i)][0]](t, h);
+  const a = 1 - clamp((t - tale.at) / .4, 0, 1); if (a > 0) { g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = `rgba(30,12,24,${a})`; g.fillRect(0, 0, cv.width, cv.height); }
+}
+
 /* საწყისი ეკრანი: პატარა გმირი უზარმაზარი ლორწოს წინაშე */
 let fit = null, poked = -9;   // სცენა ეტევა სათაურსა და ღილაკებს შორის; poked: როდის შეეხნენ გიგანტს
 const FLUFF = Array.from({ length: 16 }, (_, i) => [hash(i, 21), hash(i, 22), .5 + hash(i, 23) * .8, hash(i, 24) * TAU]);
@@ -2749,8 +3233,14 @@ function frame(now) {
 }
 
 /* ═════════ ღილაკები ═════════ */
-$('toMap').onclick = () => { audioOn(); goMap(); };
-$('toShop').onclick = () => { audioOn(); goShop(goMenu); };
+const newbie = () => !save.tale.includes('intro') && !save.coins && !Object.keys(save.stars).length;   // პირველად ხსნის: ისტორია და პირდაპირ პირველი სტეიჯი
+const begin = () => tell('intro', () => play(STAGES[0]));
+$('toMap').onclick = () => { audioOn(); if (newbie()) begin(); else goMap(); };
+$('toShop').onclick = () => { audioOn(); goVillage(goMenu); };
+$('villageBack').onclick = () => villageBack();
+$('village').onclick = e => { const b = e.target.closest('.plot'); if (b) visit(b); else if (!e.target.closest('.bar')) chatAt(e.clientX, e.clientY); };
+$('story').onclick = e => { audioOn(); if (e.target.closest('#skip')) turnPage(true); else if (clock - tale?.at > .3) turnPage(); };
+$('briefMate').onclick = () => { const s = chosen; goPick('mate', () => back(s)); };
 $('toPowers').onclick = () => { audioOn(); goPowers(goMenu); };
 $('toHeroes').onclick = () => { audioOn(); goHeroes(goMenu); };
 $('toDaily').onclick = () => { audioOn(); goDaily(); };
@@ -2759,14 +3249,14 @@ $('briefHero').onclick = () => { const s = chosen; goHeroes(() => back(s)); };
 $('briefBack').onclick = () => chosen.id === 'daily' ? goMenu() : goMap(STAGES.indexOf(chosen));
 $('powersBack').onclick = () => pickBack();
 $('powerList').onclick = e => {
-  const b = e.target.closest('.pw'); if (!b) return;
-  const k = b.dataset.k, cost = (pickKind === 'hero' ? HERO : POWER)[k].cost;
+  const b = e.target.closest('.pw'); if (!b) return; const k = b.dataset.k, cost = SHELF[pickKind][0][k].cost;
+  if (pickKind === 'mate') { const q = e.target.closest('[data-do]'); if (q) drill(k, q.dataset.do, q); return; }
   if (!owned(k)) {
     if (cost > save.coins) { b.classList.remove('no'); void b.offsetWidth; b.classList.add('no'); sfx.no(); return; }
     if (armed !== k) { armed = k; drawPicks(); sfx.clank(); return; }   // პირველი შეხება კითხულობს, მეორე ყიდულობს
     save.coins -= cost; save.own.push(k); purse(); sfx.level();
   } else sfx.pick();
-  armed = ''; save[pickKind] = k; keep(); drawPicks();
+  armed = ''; save[pickKind] = pickKind === 'suit' && save.suit === k ? '' : k; keep(); drawPicks();   // კოსტიუმს მეორე შეხება ხდის
 };
 $('toEndless').onclick = () => play(endlessStage());
 $('toSettings').onclick = () => { wipeArmed = false; options(); show('settings'); };
@@ -2806,7 +3296,7 @@ function splash() {
   const s = $('splash'); let gone = false;
   s.setAttribute('aria-label', STUDIO.join(' '));
   $('studio').innerHTML = STUDIO.map((w, n) => `<span>${[...w].map((c, i) => `<i class="${i % 2 ? 'even' : 'odd'}" style="animation-delay:${(.72 + n * .3 + i * .045).toFixed(2)}s">${c}</i>`).join('')}</span>`).join('');
-  const leave = () => { if (gone) return; gone = true; fit = null; if (G.mode === 'menu') poster(clock); s.className = 'out'; $('menu').classList.add('in'); setTimeout(() => $('menu').classList.remove('in'), 1100); setTimeout(() => s.remove(), 460); };
+  const leave = () => { if (gone) return; gone = true; fit = null; if (G.mode === 'menu' && newbie()) { begin(); render(0); } else if (G.mode === 'menu') poster(clock); s.className = 'out'; $('menu').classList.add('in'); setTimeout(() => $('menu').classList.remove('in'), 1100); setTimeout(() => s.remove(), 460); };
   s.onpointerdown = leave;   // შეხებით გამოტოვება
   setTimeout(leave, calm ? 1600 : 2700);
 }
@@ -2814,7 +3304,7 @@ function splash() {
 /* ტესტირებისთვის: კონსოლიდან LH.G, LH.H ... */
 const LH = window.LH = { BAL, KIND, UP, POWER, STAGES, ENDLESS, STAR, save, play, goMap, goMenu, goPowers, goHeroes, goDaily, dailyStage, HERO, MERGE, MODS, hero, tune, brief, step, cast, power, reach, sizeK, pick, render, finish, target, pilot: null, hold: false,
   start: id => play(id?.goal ? id : STAGES.find(s => s.id === id) || ENDLESS),
-  get G() { return G; }, get H() { return H; }, get U() { return U; }, get E() { return E; }, get X() { return X; }, get F() { return F; }, get S() { return S; }, get P() { return P; }, get C() { return C; }, get view() { return view; }, get dpr() { return dpr; }, get spits() { return spits; }, get pools() { return pools; }, get look() { return look; }, get SP() { return SP; }, spawn, gem, siege, WORLDS, LOOKS, FOE, WARD, STAND, endlessStage, dress, foe, foeIcon, openMap, openWorlds, castOf };
+  get G() { return G; }, get H() { return H; }, get U() { return U; }, get E() { return E; }, get X() { return X; }, get F() { return F; }, get S() { return S; }, get P() { return P; }, get C() { return C; }, get view() { return view; }, get dpr() { return dpr; }, get spits() { return spits; }, get pools() { return pools; }, get look() { return look; }, get SP() { return SP; }, spawn, gem, siege, WORLDS, LOOKS, FOE, WARD, STAND, get A() { return A; }, get tale() { return tale; }, get folk() { return folk; }, MATE, SUIT, HOUSE, STORY, CHAT, WEAR, BROW, SCENE, mate, mateIn, goVillage, goPick, goShop, tell, turnPage, canBuild, villageView, storyView, drawMate, drawHero, icon, keep, endlessStage, dress, foe, foeIcon, openMap, openWorlds, castOf };
 
 reset(); resize(); options(); goMenu();
 document.addEventListener('click', audioOn, { once: true });
@@ -2823,7 +3313,7 @@ document.querySelectorAll('[data-icon]').forEach(c => icon(c, c.dataset.icon));
 
 /* გვერდის განახლებისას დაწყებული რაუნდი არ იკარგება */
 const hot = window.claude?.hot;
-hot?.snapshot?.(() => !['play', 'level', 'pause'].includes(G.mode) ? {} : { run: { id: G.st.id, look: G.st.look, t: G.t, n: G.n, petals: G.petals, events: G.events, kills: G.kills, lvl: G.lvl, xp: G.xp, casts: G.casts, top: G.top, hp: H.hp, max: H.max, s: H.s, up: U } });
+hot?.snapshot?.(() => !['play', 'level', 'pause'].includes(G.mode) ? {} : { run: { id: G.st.id, look: G.st.look, t: G.t, n: G.n, petals: G.petals, events: G.events, kills: G.kills, lvl: G.lvl, xp: G.xp, casts: G.casts, top: G.top, hp: H.hp, max: H.max, s: H.s, up: U, mate: A?.kind, helped: G.helped } });
 function boot(d) {
   const r = d?.run, w = WORLDS.find(w => w.id === r?.look?.[0]), st = r && [...STAGES, { ...endlessStage(w || WORLDS[0]), look: w ? r.look : 'g1' }, dailyStage()].find(s => s.id === r.id);   // ძველი ვერსიის რაუნდს ეტაპი არ აქვს: ვიწყებთ მენიუდან
   if (st) {
@@ -2831,6 +3321,7 @@ function boot(d) {
     Object.assign(G, { t: r.t, n: r.n || 0, petals: r.petals ?? BAL.petals, events: r.events || [], kills: r.kills, lvl: r.lvl, xp: r.xp, need: BAL.need(r.lvl), casts: r.casts || [], top: r.top, mode: 'pause' });
     icon($('power').firstElementChild, power());
     Object.assign(H, { hp: r.hp, max: r.max, s: r.s, vs: r.s }); Object.assign(U, r.up);
+    mateIn(r.mate || ''); G.helped = r.helped || 0;
     if (G.st.goal === 'boss' && !G.events.length) G.events.push([G.t + 1, G.st.boss]);
     $('splash').remove(); show('pause');
   } else splash();
@@ -2844,7 +3335,7 @@ function fresh() {
   fetch(location.pathname, { method: 'HEAD', cache: 'no-store' }).then(r => {
     const on = r.ok && r.headers.get('last-modified');
     if (!on || Date.parse(on) - Date.parse(document.lastModified) < 2000) return;
-    if (!['menu', 'map'].includes(G.mode) || sessionStorage.getItem('lh.fresh') === on) return;
+    if (!['menu', 'map', 'village'].includes(G.mode) || sessionStorage.getItem('lh.fresh') === on) return;
     sessionStorage.setItem('lh.fresh', on); location.reload();
   }).catch(() => {});
 }
